@@ -1,0 +1,1125 @@
+---
+// Fourth completed service demo. Same two-column shape, stage proportions
+// and activation lifecycle as the other three — one fictional product
+// (Northfield Coffee Co.'s "Dawn Roast") carried through a single campaign:
+// a product shot becomes a finished creative, that creative adapts to four
+// platforms, it earns a real interaction on a phone, then rolls up into an
+// illustrative results view.
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Coffee from '@lucide/astro/icons/coffee';
+import Heart from '@lucide/astro/icons/heart';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Send from '@lucide/astro/icons/send';
+
+const stages = [
+	{
+		number: '01',
+		name: 'Create',
+		description: 'A product photograph becomes a fully designed campaign — headline, offer and brand, composed together.',
+	},
+	{
+		number: '02',
+		name: 'Publish',
+		description: 'The same creative adapts natively to Instagram, Stories, Facebook and Google Ads — sized for each.',
+	},
+	{
+		number: '03',
+		name: 'Engage',
+		description: 'It appears in a customer’s feed, earns a like and a comment, and sends them straight to the site.',
+	},
+	{
+		number: '04',
+		name: 'Measure',
+		description: 'Reach, engagement, clicks and conversions roll up into one illustrative view of what it achieved.',
+	},
+];
+
+const brand = {
+	name: 'Northfield Coffee Co.',
+	handle: 'northfieldcoffee',
+	domain: 'northfieldcoffee.com',
+	product: 'Dawn Roast',
+	price: '$19',
+	headline: 'Wake up different.',
+	caption: 'New small-batch Dawn Roast, in stock now.',
+};
+
+const kpis = [
+	{ label: 'Reach', target: 24800, format: (n: number) => `${(n / 1000).toFixed(1)}K`, change: '+18%' },
+	{ label: 'Engagement', target: 5.2, format: (n: number) => `${n.toFixed(1)}%`, change: '+4%' },
+	{ label: 'Clicks', target: 1340, format: (n: number) => Math.round(n).toLocaleString('en-US'), change: '+22%' },
+	{ label: 'Conversions', target: 96, format: (n: number) => Math.round(n).toString(), change: '+31%' },
+];
+
+const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
+---
+
+<div class="dm-section" data-dm-section>
+	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
+		<div class="lg:sticky lg:top-32 lg:self-start" data-dm-text>
+			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Digital Marketing</p>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From attention to action.</h2>
+			<p class="mt-3 text-base leading-relaxed text-white/60">
+				We turn a single product shot into a complete campaign — designed once, adapted everywhere it needs
+				to appear, then measured so you know what it earned.
+			</p>
+
+			<ol class="mt-5 flex flex-col gap-3" data-dm-stage-list>
+				{stages.map((stage, index) => (
+					<li class="dm-stage-item" data-dm-stage={index}>
+						<div class="dm-stage-row">
+							<span class="dm-stage-number">{stage.number}</span>
+							<span class="dm-stage-name">{stage.name}</span>
+						</div>
+						<p class="dm-stage-desc">{stage.description}</p>
+					</li>
+				))}
+			</ol>
+
+			<a href="/services/digital-marketing" class="dm-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+				Explore Service
+				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
+			</a>
+		</div>
+
+		<div class="relative" data-dm-stage-wrap>
+			<div class="dm-stage" data-dm-stage-area>
+				<div class="dm-studio" data-dm-studio>
+					<div class="dm-chrome">
+						<span class="dm-dot"></span>
+						<span class="dm-dot"></span>
+						<span class="dm-dot"></span>
+						<span class="dm-chrome-label" data-dm-chrome-label>Creative Studio</span>
+					</div>
+
+					<div class="dm-viewport">
+						<div class="dm-scene dm-scene--photo" data-dm-photo aria-hidden="true">
+							<div class="dm-bag">
+								<span class="dm-bag-shadow"></span>
+								<span class="dm-bag-leaf"></span>
+								<span class="dm-bag-bean dm-bag-bean--a"></span>
+								<span class="dm-bag-bean dm-bag-bean--b"></span>
+								<span class="dm-bag-fold"></span>
+								<span class="dm-bag-body"></span>
+								<span class="dm-bag-mark"><Coffee class="h-3 w-3" aria-hidden="true" stroke-width={2} /></span>
+							</div>
+						</div>
+
+						<div class="dm-scene dm-scene--poster" data-dm-poster aria-hidden="true">
+							<span class="dm-poster-logo">NORTHFIELD</span>
+							<h3 class="dm-poster-headline">{brand.headline}</h3>
+							<div class="dm-bag dm-bag--poster">
+								<span class="dm-bag-shadow"></span>
+								<span class="dm-bag-leaf"></span>
+								<span class="dm-bag-bean dm-bag-bean--a"></span>
+								<span class="dm-bag-bean dm-bag-bean--b"></span>
+								<span class="dm-bag-fold"></span>
+								<span class="dm-bag-body"></span>
+								<span class="dm-bag-mark"><Coffee class="h-3 w-3" aria-hidden="true" stroke-width={2} /></span>
+							</div>
+							<div class="dm-poster-badge">
+								<span class="dm-poster-price">{brand.product} · {brand.price}</span>
+								<span class="dm-poster-cta">Shop now</span>
+							</div>
+						</div>
+
+						<div class="dm-platforms" data-dm-platforms>
+							<div class="dm-platform-card" data-dm-platform="post">
+								<div class="dm-platform-bar">Instagram · Post</div>
+								<div class="dm-platform-thumb"></div>
+								<div class="dm-platform-body">
+									<p class="dm-platform-caption"><b>{brand.handle}</b> {brand.caption}</p>
+									<div class="dm-platform-icons">
+										<Heart class="h-3 w-3" aria-hidden="true" stroke-width={2} />
+										<MessageCircle class="h-3 w-3" aria-hidden="true" stroke-width={2} />
+										<Send class="h-3 w-3" aria-hidden="true" stroke-width={2} />
+									</div>
+								</div>
+							</div>
+
+							<div class="dm-platform-card" data-dm-platform="story">
+								<div class="dm-platform-bar">Instagram · Story</div>
+								<div class="dm-platform-story">
+									<div class="dm-story-progress"><span></span><span></span><span></span></div>
+									<span class="dm-story-sticker">Shop now ↑</span>
+								</div>
+							</div>
+
+							<div class="dm-platform-card" data-dm-platform="facebook">
+								<div class="dm-platform-bar">Facebook · Ad</div>
+								<div class="dm-platform-body dm-platform-body--fb">
+									<div class="dm-fb-header">
+										<span class="dm-fb-avatar"></span>
+										<div>
+											<p class="dm-fb-name">{brand.name}</p>
+											<p class="dm-fb-sponsored">Sponsored</p>
+										</div>
+									</div>
+									<div class="dm-platform-thumb dm-platform-thumb--sm"></div>
+									<span class="dm-fb-button">Shop Now</span>
+								</div>
+							</div>
+
+							<div class="dm-platform-card" data-dm-platform="google">
+								<div class="dm-platform-bar">Google · Search ad</div>
+								<div class="dm-platform-body">
+									<span class="dm-google-ad-badge">Ad</span>
+									<p class="dm-google-headline">{brand.product} Coffee – {brand.name}</p>
+									<p class="dm-google-url">{brand.domain}</p>
+									<p class="dm-google-desc">Small-batch single-origin coffee. Free shipping over $30.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="dm-dashboard" data-dm-dashboard>
+							<div class="dm-dash-body">
+								<p class="dm-dash-eyebrow">Illustrative campaign data</p>
+								<div class="dm-dash-grid">
+									{kpis.map((kpi) => (
+										<div class="dm-dash-tile">
+											<span class="dm-dash-label">{kpi.label}</span>
+											<span class="dm-dash-value" data-dm-kpi={kpi.label}>{kpi.format(0)}</span>
+											<span class="dm-dash-change">{kpi.change}</span>
+										</div>
+									))}
+								</div>
+								<div class="dm-dash-chart">
+									<div class="dm-chart-bars" data-dm-chart>
+										{chartBars.map((h) => (
+											<span class="dm-chart-bar" style={`--h:${h}`}></span>
+										))}
+									</div>
+									<span class="dm-chart-caption">Last 7 days</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="dm-phone" data-dm-phone>
+					<div class="dm-phone-notch"></div>
+					<div class="dm-phone-screen">
+						<div class="dm-feed-header">
+							<span class="dm-feed-avatar"></span>
+							<span class="dm-feed-handle">{brand.handle}</span>
+						</div>
+						<div class="dm-feed-thumb">
+							<span class="dm-heart-outline" data-dm-heart-outline>
+								<Heart class="h-5 w-5" aria-hidden="true" stroke-width={2} />
+							</span>
+							<span class="dm-heart-fill" data-dm-heart-fill>
+								<Heart class="h-5 w-5" aria-hidden="true" fill="currentColor" stroke-width={2} />
+							</span>
+						</div>
+						<p class="dm-feed-caption"><b>{brand.handle}</b> {brand.caption}</p>
+						<p class="dm-feed-comment" data-dm-comment>“Love this!”</p>
+						<span class="dm-feed-toast" data-dm-toast>Visiting {brand.domain}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.dm-section {
+		overflow: hidden;
+	}
+
+	.dm-cta {
+		transition: opacity 0.2s ease;
+	}
+
+	.dm-cta:hover {
+		opacity: 0.75;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dm-cta :global(svg) {
+			transition: none;
+		}
+	}
+
+	.dm-stage-item {
+		padding-left: 0.85rem;
+		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		transition: border-color 0.3s ease;
+	}
+
+	.dm-stage-item.is-active {
+		border-left-color: #fff;
+	}
+
+	.dm-stage-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.dm-stage-number {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.45);
+		transition: color 0.3s ease;
+	}
+
+	.dm-stage-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.75);
+		transition: color 0.3s ease;
+	}
+
+	.dm-stage-item.is-active .dm-stage-number,
+	.dm-stage-item.is-active .dm-stage-name {
+		color: #fff;
+	}
+
+	.dm-stage-desc {
+		margin-top: 0.2rem;
+		max-width: 32ch;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease;
+	}
+
+	.dm-stage-item.is-active .dm-stage-desc {
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.dm-stage {
+		position: relative;
+		aspect-ratio: 4 / 3.1;
+	}
+
+	@media (min-width: 1024px) {
+		.dm-stage {
+			aspect-ratio: 16 / 11;
+		}
+	}
+
+	.dm-studio {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.875rem;
+		background: #fff;
+		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+		transform-origin: 50% 50%;
+	}
+
+	.dm-chrome {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.7rem 1rem;
+		background: #f0f0f0;
+		border-bottom: 1px solid #e4e4e4;
+	}
+
+	.dm-dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: #d2d2d2;
+	}
+
+	.dm-chrome-label {
+		margin-left: 0.4rem;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+		color: #6b6b6b;
+	}
+
+	.dm-viewport {
+		position: relative;
+		flex: 1;
+		overflow: hidden;
+	}
+
+	.dm-scene {
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(circle at 50% 42%, rgba(193, 85, 44, 0.1) 0%, rgba(193, 85, 44, 0) 55%),
+			linear-gradient(180deg, #faf7f2 0%, #efe8dc 100%);
+	}
+
+	.dm-scene--photo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.dm-scene--poster {
+		opacity: 0;
+		padding: clamp(0.9rem, 2.8vw, 1.6rem);
+	}
+
+	/* A warmer, more photographic product shot — a coffee bag with a
+	   grounded shadow, a sprig of greenery and a couple of loose beans
+	   beside it, in a brighter rust/cream/green palette rather than a
+	   single flat tone. Still abstracted rather than a literal photo,
+	   same spirit as the other demos' abstracted subjects. */
+	.dm-bag {
+		position: relative;
+		width: clamp(3.4rem, 9vw, 5rem);
+		height: clamp(4.4rem, 12vw, 6.5rem);
+	}
+
+	.dm-bag-shadow {
+		position: absolute;
+		left: 50%;
+		bottom: -8%;
+		width: 92%;
+		height: 20%;
+		transform: translateX(-50%);
+		border-radius: 50%;
+		background: radial-gradient(ellipse at center, rgba(40, 25, 15, 0.38) 0%, rgba(40, 25, 15, 0) 72%);
+	}
+
+	.dm-bag-leaf {
+		position: absolute;
+		left: -20%;
+		top: 2%;
+		width: 30%;
+		height: 42%;
+		border-radius: 0 100% 0 100%;
+		background: linear-gradient(155deg, #7fac7a, #3f6b4f);
+		transform: rotate(-16deg);
+		opacity: 0.95;
+	}
+
+	.dm-bag-bean {
+		position: absolute;
+		width: 10%;
+		aspect-ratio: 1.6;
+		border-radius: 50%;
+		background: linear-gradient(155deg, #5a3a22, #2b1a0f);
+	}
+
+	.dm-bag-bean--a {
+		left: -8%;
+		bottom: 2%;
+		transform: rotate(20deg);
+	}
+
+	.dm-bag-bean--b {
+		left: 6%;
+		bottom: -6%;
+		transform: rotate(-14deg);
+	}
+
+	.dm-bag-body {
+		position: absolute;
+		inset: 15% 0 0 0;
+		border-radius: 0.4rem 0.4rem 0.9rem 0.9rem;
+		background: linear-gradient(160deg, #e3b979 0%, #c1552c 55%, #7a3c1d 100%);
+		box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.35);
+	}
+
+	.dm-bag-fold {
+		position: absolute;
+		top: 0;
+		left: 8%;
+		right: 8%;
+		height: 24%;
+		background: linear-gradient(160deg, #f3e3c6, #c1552c);
+		clip-path: polygon(0 45%, 100% 45%, 86% 0, 14% 0);
+	}
+
+	.dm-bag-mark {
+		position: absolute;
+		left: 50%;
+		top: 48%;
+		transform: translate(-50%, -50%);
+		width: 42%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #c1552c;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+	}
+
+	.dm-scene--poster .dm-bag {
+		position: absolute;
+		right: 7%;
+		top: 50%;
+		transform: translateY(-50%) scale(1.15);
+	}
+
+	.dm-poster-logo {
+		position: absolute;
+		left: clamp(0.9rem, 2.8vw, 1.6rem);
+		top: clamp(0.8rem, 2.4vw, 1.3rem);
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 700;
+		font-size: clamp(0.6rem, 1.3vw, 0.75rem);
+		letter-spacing: 0.1em;
+		color: #2a2a2a;
+	}
+
+	.dm-poster-headline {
+		position: absolute;
+		left: clamp(0.9rem, 2.8vw, 1.6rem);
+		top: 32%;
+		max-width: 50%;
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 600;
+		line-height: 1.1;
+		font-size: clamp(1rem, 2.6vw, 1.5rem);
+		color: #1b1b1b;
+	}
+
+	.dm-poster-badge {
+		position: absolute;
+		left: clamp(0.9rem, 2.8vw, 1.6rem);
+		bottom: clamp(0.9rem, 2.8vw, 1.5rem);
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.dm-poster-price {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+		color: #6b6b6b;
+	}
+
+	.dm-poster-cta {
+		display: inline-flex;
+		width: fit-content;
+		padding: clamp(0.35rem, 1vw, 0.5rem) clamp(0.7rem, 2vw, 1rem);
+		border-radius: 999px;
+		background: #c1552c;
+		color: #fff;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+	}
+
+	/* The slide-in panel for Publish — same mechanic as the other demos'
+	   code/metadata panels, reskinned as four platform previews. */
+	.dm-platforms {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 64%;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: clamp(0.4rem, 1.2vw, 0.7rem);
+		padding: clamp(0.5rem, 1.6vw, 0.9rem);
+		background: #f3f3f3;
+		transform: translateX(100%);
+		box-shadow: -24px 0 50px -20px rgba(0, 0, 0, 0.25);
+	}
+
+	.dm-platform-card {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.5rem;
+		background: #fff;
+		box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	.dm-platform-bar {
+		flex: none;
+		padding: clamp(0.25rem, 0.8vw, 0.4rem) clamp(0.4rem, 1.1vw, 0.55rem);
+		background: #f7f7f8;
+		border-bottom: 1px solid #ececec;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.4rem, 0.85vw, 0.54rem);
+		color: #6b6b6b;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* A small styled flat-lay rather than a flat colour swatch — a cream
+	   mug of coffee and a hint of greenery on a warm surface, so the same
+	   creative reads as an actual photographed shot across every preview. */
+	.dm-platform-thumb {
+		flex: none;
+		position: relative;
+		aspect-ratio: 1.6;
+		overflow: hidden;
+		background:
+			radial-gradient(circle at 78% 20%, rgba(63, 107, 79, 0.45) 0%, rgba(63, 107, 79, 0) 42%),
+			radial-gradient(circle at 28% 62%, #f3e9da 0%, #f3e9da 16%, transparent 17%),
+			radial-gradient(circle at 28% 58%, #6f4726 0%, #6f4726 9%, transparent 10%),
+			linear-gradient(160deg, #e9c48d 0%, #c1552c 55%, #7a3c1d 100%);
+	}
+
+	.dm-platform-thumb--sm {
+		aspect-ratio: 2.4;
+	}
+
+	.dm-platform-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: clamp(0.2rem, 0.6vw, 0.35rem);
+		padding: clamp(0.3rem, 1vw, 0.5rem);
+		overflow: hidden;
+	}
+
+	.dm-platform-caption {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.4rem, 0.85vw, 0.54rem);
+		line-height: 1.35;
+		color: #3d3d3d;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	.dm-platform-caption b {
+		color: #0b0b0b;
+	}
+
+	.dm-platform-icons {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: #8a8a8a;
+	}
+
+	.dm-platform-story {
+		position: relative;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: clamp(0.3rem, 1vw, 0.5rem);
+		background:
+			radial-gradient(circle at 75% 24%, rgba(63, 107, 79, 0.45) 0%, rgba(63, 107, 79, 0) 42%),
+			radial-gradient(circle at 32% 58%, #f3e9da 0%, #f3e9da 15%, transparent 16%),
+			radial-gradient(circle at 32% 54%, #6f4726 0%, #6f4726 8%, transparent 9%),
+			linear-gradient(160deg, #e9c48d 0%, #c1552c 55%, #7a3c1d 100%);
+	}
+
+	.dm-story-progress {
+		position: absolute;
+		top: clamp(0.25rem, 0.8vw, 0.4rem);
+		left: clamp(0.3rem, 1vw, 0.5rem);
+		right: clamp(0.3rem, 1vw, 0.5rem);
+		display: flex;
+		gap: 0.2rem;
+	}
+
+	.dm-story-progress span {
+		flex: 1;
+		height: 2px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.45);
+	}
+
+	.dm-story-sticker {
+		width: fit-content;
+		padding: clamp(0.2rem, 0.6vw, 0.3rem) clamp(0.4rem, 1.1vw, 0.6rem);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.92);
+		color: #1b1b1b;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.4rem, 0.85vw, 0.52rem);
+	}
+
+	.dm-platform-body--fb {
+		gap: clamp(0.25rem, 0.8vw, 0.4rem);
+	}
+
+	.dm-fb-header {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+	}
+
+	.dm-fb-avatar {
+		flex: none;
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 50%;
+		background: linear-gradient(155deg, #e3b979, #c1552c);
+	}
+
+	.dm-fb-name {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.4rem, 0.85vw, 0.52rem);
+		color: #0b0b0b;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.dm-fb-sponsored {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.36rem, 0.75vw, 0.46rem);
+		color: #9a9a9a;
+	}
+
+	.dm-fb-button {
+		width: fit-content;
+		padding: clamp(0.18rem, 0.55vw, 0.28rem) clamp(0.5rem, 1.3vw, 0.7rem);
+		border-radius: 0.3rem;
+		background: #eef0f2;
+		color: #1b1b1b;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.4rem, 0.8vw, 0.5rem);
+	}
+
+	.dm-google-ad-badge {
+		width: fit-content;
+		padding: 0.05rem 0.3rem;
+		border: 1px solid #1a9e5c;
+		border-radius: 0.2rem;
+		color: #1a9e5c;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 700;
+		font-size: clamp(0.36rem, 0.7vw, 0.44rem);
+	}
+
+	.dm-google-headline {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 500;
+		font-size: clamp(0.42rem, 0.9vw, 0.56rem);
+		color: #3454d1;
+		line-height: 1.3;
+	}
+
+	.dm-google-url {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.38rem, 0.78vw, 0.48rem);
+		color: #3c6b3f;
+	}
+
+	.dm-google-desc {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.38rem, 0.78vw, 0.48rem);
+		line-height: 1.35;
+		color: #6b6b6b;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	/* The bottom-slide panel for Measure — same slide-in mechanic as the
+	   platforms panel, on the other axis, so the two beats read distinctly. */
+	.dm-dashboard {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		transform: translateY(100%);
+	}
+
+	.dm-dash-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.5rem, 1.6vw, 0.9rem);
+		padding: clamp(0.7rem, 2vw, 1.1rem);
+		overflow: hidden;
+	}
+
+	.dm-dash-eyebrow {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.6rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #9a9a9a;
+	}
+
+	.dm-dash-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: clamp(0.4rem, 1.2vw, 0.7rem);
+	}
+
+	.dm-dash-tile {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: clamp(0.5rem, 1.4vw, 0.75rem) clamp(0.45rem, 1.2vw, 0.65rem);
+		border-radius: 0.6rem;
+		background: #f7f7f8;
+	}
+
+	.dm-dash-label {
+		font-size: clamp(0.42rem, 0.85vw, 0.56rem);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+		color: #9a9a9a;
+	}
+
+	.dm-dash-value {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: clamp(0.85rem, 1.9vw, 1.2rem);
+		font-weight: 700;
+		color: #1b1b1b;
+	}
+
+	.dm-dash-change {
+		font-size: clamp(0.4rem, 0.8vw, 0.52rem);
+		font-weight: 600;
+		color: #1a9e5c;
+	}
+
+	.dm-dash-chart {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: 0.4rem;
+	}
+
+	.dm-chart-bars {
+		flex: 1;
+		display: flex;
+		align-items: flex-end;
+		gap: clamp(0.4rem, 1.2vw, 0.8rem);
+		min-height: 2.5rem;
+	}
+
+	.dm-chart-bar {
+		flex: 1;
+		height: calc(var(--h, 0.4) * 100%);
+		border-radius: 0.2rem 0.2rem 0 0;
+		background: linear-gradient(180deg, #e3b979, #c1552c);
+		transform: scaleY(0);
+		transform-origin: bottom;
+	}
+
+	.dm-chart-caption {
+		font-size: clamp(0.42rem, 0.85vw, 0.54rem);
+		color: #9a9a9a;
+	}
+
+	/* Corner phone reveal — same mechanic as WebsiteShowcase's responsive
+	   beat, showing the creative live in a feed with a real interaction. */
+	.dm-phone {
+		position: absolute;
+		right: clamp(-0.5rem, -2vw, 0.5rem);
+		bottom: clamp(-1.5rem, -4vw, -1rem);
+		width: clamp(5.5rem, 17vw, 8.5rem);
+		aspect-ratio: 9 / 19.5;
+		padding: 0.45rem 0.4rem;
+		border-radius: 1.6rem;
+		background: #111;
+		box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+		opacity: 0;
+		transform: translateY(1.5rem) scale(0.85);
+		transform-origin: 90% 100%;
+	}
+
+	.dm-phone-notch {
+		position: absolute;
+		top: 0.45rem;
+		left: 50%;
+		width: 36%;
+		height: 0.4rem;
+		border-radius: 999px;
+		background: #000;
+		transform: translateX(-50%);
+	}
+
+	.dm-phone-screen {
+		position: relative;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 1.25rem;
+		background: #fff;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 0.85rem 0.55rem 0.6rem;
+	}
+
+	.dm-feed-header {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.3rem;
+	}
+
+	.dm-feed-avatar {
+		width: 0.85rem;
+		height: 0.85rem;
+		border-radius: 50%;
+		background: linear-gradient(160deg, #e4c08c, #6f4726);
+	}
+
+	.dm-feed-handle {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: 0.55rem;
+		color: #0b0b0b;
+	}
+
+	.dm-feed-thumb {
+		position: relative;
+		flex: none;
+		aspect-ratio: 1.3;
+		overflow: hidden;
+		border-radius: 0.5rem;
+		background:
+			radial-gradient(circle at 78% 20%, rgba(63, 107, 79, 0.45) 0%, rgba(63, 107, 79, 0) 42%),
+			radial-gradient(circle at 28% 62%, #f3e9da 0%, #f3e9da 16%, transparent 17%),
+			radial-gradient(circle at 28% 58%, #6f4726 0%, #6f4726 9%, transparent 10%),
+			linear-gradient(160deg, #e9c48d 0%, #c1552c 55%, #7a3c1d 100%);
+	}
+
+	.dm-heart-outline,
+	.dm-heart-fill {
+		position: absolute;
+		right: 0.4rem;
+		bottom: 0.4rem;
+		color: #fff;
+	}
+
+	.dm-heart-fill {
+		opacity: 0;
+		color: #e0485c;
+	}
+
+	.dm-feed-caption {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: 0.5rem;
+		line-height: 1.3;
+		color: #3d3d3d;
+	}
+
+	.dm-feed-caption b {
+		color: #0b0b0b;
+	}
+
+	.dm-feed-comment {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: 0.48rem;
+		color: #6b6b6b;
+		opacity: 0;
+		transform: translateY(3px);
+	}
+
+	.dm-feed-toast {
+		margin-top: auto;
+		width: fit-content;
+		padding: 0.2rem 0.45rem;
+		border-radius: 999px;
+		background: #1b1b1b;
+		color: #fff;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: 0.42rem;
+		font-weight: 600;
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dm-stage-item,
+		.dm-stage-number,
+		.dm-stage-name,
+		.dm-stage-desc {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	const section = document.querySelector<HTMLElement>('[data-dm-section]');
+	if (section) {
+		const studio = section.querySelector<HTMLElement>('[data-dm-studio]');
+		const photoEl = section.querySelector<HTMLElement>('[data-dm-photo]');
+		const posterEl = section.querySelector<HTMLElement>('[data-dm-poster]');
+		const platformsEl = section.querySelector<HTMLElement>('[data-dm-platforms]');
+		const dashboardEl = section.querySelector<HTMLElement>('[data-dm-dashboard]');
+		const phoneEl = section.querySelector<HTMLElement>('[data-dm-phone]');
+		const heartOutlineEl = section.querySelector<HTMLElement>('[data-dm-heart-outline]');
+		const heartFillEl = section.querySelector<HTMLElement>('[data-dm-heart-fill]');
+		const commentEl = section.querySelector<HTMLElement>('[data-dm-comment]');
+		const toastEl = section.querySelector<HTMLElement>('[data-dm-toast]');
+		const chromeLabelEl = section.querySelector<HTMLElement>('[data-dm-chrome-label]');
+		const chartBarEls = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-chart] .dm-chart-bar'));
+		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-stage]'));
+		const platformCards = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-platform]'));
+		const kpiEls = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-kpi]'));
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		const kpiData = [
+			{ label: 'Reach', target: 24800, format: (n: number) => `${(n / 1000).toFixed(1)}K` },
+			{ label: 'Engagement', target: 5.2, format: (n: number) => `${n.toFixed(1)}%` },
+			{ label: 'Clicks', target: 1340, format: (n: number) => Math.round(n).toLocaleString('en-US') },
+			{ label: 'Conversions', target: 96, format: (n: number) => Math.round(n).toString() },
+		];
+
+		if (
+			!studio ||
+			!photoEl ||
+			!posterEl ||
+			!platformsEl ||
+			!dashboardEl ||
+			!phoneEl ||
+			!heartOutlineEl ||
+			!heartFillEl ||
+			!commentEl ||
+			!toastEl ||
+			!chromeLabelEl ||
+			chartBarEls.length !== 6 ||
+			platformCards.length !== 4 ||
+			kpiEls.length !== 4
+		) {
+			// Markup missing an expected part — leave the static defaults as rendered.
+		} else {
+			const setActiveStage = (index: number) => {
+				stageItems.forEach((item, itemIndex) => {
+					item.classList.toggle('is-active', itemIndex === index);
+				});
+			};
+
+			const setKpi = (index: number, value: number) => {
+				const kpi = kpiData[index];
+				kpiEls[index].textContent = kpi.format(value);
+			};
+
+			if (prefersReducedMotion) {
+				gsap.set(posterEl, { opacity: 1 });
+				gsap.set(dashboardEl, { y: '0%' });
+				gsap.set(platformsEl, { x: '100%' });
+				gsap.set(phoneEl, { opacity: 0 });
+				kpiData.forEach((kpi, index) => setKpi(index, kpi.target));
+				gsap.set(chartBarEls, { scaleY: 1 });
+				setActiveStage(3);
+			} else {
+				const buildTimeline = () => {
+					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+
+					// A long first read of the plain product shot before any
+					// motion starts — the same pause returns between loops.
+					const START = 2.2;
+					tl.call(() => setActiveStage(0), [], 0);
+
+					tl.addLabel('create', START)
+						.to(photoEl, { opacity: 0, duration: 0.6 }, START)
+						.to(posterEl, { opacity: 1, duration: 0.6 }, START);
+
+					const publishAt = START + 1.3;
+					tl.addLabel('publish', publishAt)
+						.call(() => setActiveStage(1), [], publishAt)
+						.to(studio, { x: '-6%', scale: 0.92, duration: 0.5 }, publishAt)
+						.to(platformsEl, { x: '0%', duration: 0.55, ease: 'power3.out' }, publishAt);
+
+					platformCards.forEach((card, index) => {
+						tl.to(card, { opacity: 1, y: 0, duration: 0.3 }, publishAt + 0.35 + index * 0.12);
+					});
+
+					const engageAt = publishAt + 1.5;
+					tl.addLabel('engage', engageAt)
+						.call(() => setActiveStage(2), [], engageAt)
+						.to(platformsEl, { x: '100%', duration: 0.4 }, engageAt)
+						.to(studio, { x: '0%', scale: 1, duration: 0.4 }, engageAt)
+						.to(studio, { scale: 0.88, x: '-4%', duration: 0.3 }, engageAt + 0.35)
+						.to(phoneEl, { opacity: 1, y: 0, scale: 1, duration: 0.35 }, engageAt + 0.4);
+
+					tl.to(heartFillEl, { opacity: 1, duration: 0.2, ease: 'back.out(3)' }, engageAt + 0.9)
+						.to(commentEl, { opacity: 1, y: 0, duration: 0.3 }, engageAt + 1.15)
+						.to(toastEl, { opacity: 1, y: 0, duration: 0.3 }, engageAt + 1.5);
+
+					const measureAt = engageAt + 2.1;
+					tl.addLabel('measure', measureAt)
+						.call(() => setActiveStage(3), [], measureAt)
+						.call(() => {
+							chromeLabelEl.textContent = 'Campaign results';
+						}, [], measureAt)
+						.to(phoneEl, { opacity: 0, y: 10, duration: 0.3 }, measureAt)
+						.to(dashboardEl, { y: '0%', duration: 0.55, ease: 'power3.out' }, measureAt + 0.1);
+
+					kpiEls.forEach((_el, index) => {
+						const kpi = kpiData[index];
+						const proxy = { n: 0 };
+						tl.to(
+							proxy,
+							{
+								n: kpi.target,
+								duration: 0.8,
+								ease: 'power1.out',
+								onUpdate() {
+									setKpi(index, proxy.n);
+								},
+							},
+							measureAt + 0.5 + index * 0.08,
+						);
+					});
+
+					tl.to(chartBarEls, { scaleY: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }, measureAt + 0.7);
+
+					tl.addLabel('hold', measureAt + 2.0);
+
+					tl.addLabel('reset', 'hold+=1.0')
+						.call(() => {
+							chromeLabelEl.textContent = 'Creative Studio';
+						}, [], 'reset')
+						.to(dashboardEl, { y: '100%', duration: 0.4, ease: 'power2.in' }, 'reset')
+						.to(photoEl, { opacity: 1, duration: 0.3 }, 'reset')
+						.to(posterEl, { opacity: 0, duration: 0.3 }, 'reset')
+						.set(chartBarEls, { scaleY: 0 }, 'reset+=0.1')
+						.set(heartFillEl, { opacity: 0 }, 'reset+=0.1')
+						.set([commentEl, toastEl], { opacity: 0, y: 6 }, 'reset+=0.1')
+						.call(() => kpiData.forEach((_kpi, index) => setKpi(index, 0)), [], 'reset+=0.1')
+						.call(() => setActiveStage(0), [], 'reset+=0.5')
+						.to({}, { duration: 0.3 }, 'reset+=0.5');
+
+					return tl;
+				};
+
+				const MY_SLUG = 'digital-marketing';
+				const tl = buildTimeline();
+				let isActive = false;
+
+				document.addEventListener('services:activate', (event) => {
+					const detail = (event as CustomEvent<{ slug: string }>).detail;
+					if (detail?.slug === MY_SLUG) {
+						isActive = true;
+						tl.pause(0);
+						setActiveStage(0);
+						chromeLabelEl.textContent = 'Creative Studio';
+						tl.play(0);
+					} else if (isActive) {
+						isActive = false;
+						tl.pause(0);
+						setActiveStage(0);
+						chromeLabelEl.textContent = 'Creative Studio';
+					}
+				});
+
+				document.addEventListener('services:pause', () => {
+					if (isActive) tl.pause();
+				});
+
+				document.addEventListener('services:resume', () => {
+					if (isActive) tl.resume();
+				});
+			}
+		}
+	}
+</script>

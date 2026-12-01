@@ -70,6 +70,22 @@ const ogImageURL = new URL(image, siteOrigin);
 		<script>
 			import { initLenis } from '../scripts/lenis';
 
+			// Clicking a link to the page's own current URL (e.g. the header
+			// logo/"Home" while already on "/") reloads the same history
+			// entry, and the browser's default scroll restoration then
+			// restores whatever scroll position that entry last had instead
+			// of starting at the top. Disable that and force the top only
+			// for a fresh navigation/reload — a real back/forward still
+			// restores its previous position, which is the expected behaviour.
+			if ('scrollRestoration' in history) {
+				history.scrollRestoration = 'manual';
+			}
+
+			const [navEntry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+			if (navEntry?.type !== 'back_forward') {
+				window.scrollTo(0, 0);
+			}
+
 			initLenis();
 		</script>
 	</body>

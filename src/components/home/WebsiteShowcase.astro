@@ -1,4 +1,5 @@
 ---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 import { allServices } from '../../data/services';
 
 // Reuses three real service names for the mocked-up feature cards instead of
@@ -47,18 +48,17 @@ const codeLines = [
 ];
 ---
 
-<section class="ws-section bg-[#0b0b0b] py-24 sm:py-32" data-ws-section>
-	<div class="mx-auto max-w-7xl px-6 lg:px-8">
-		<div class="grid gap-16 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-20">
+<div class="ws-section" data-ws-section>
+	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
 			<div class="lg:sticky lg:top-32 lg:self-start" data-ws-text>
 				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Website &amp; App Development</p>
 				<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From blueprint to launch</h2>
-				<p class="mt-4 text-base leading-relaxed text-white/60">
+				<p class="mt-3 text-base leading-relaxed text-white/60">
 					One build takes your site from structure to a fully coded, responsive product — no separate
 					vendors, and nothing lost in translation between design and code.
 				</p>
 
-				<ol class="mt-10 flex flex-col gap-6" data-ws-stage-list>
+				<ol class="mt-5 flex flex-col gap-3" data-ws-stage-list>
 					{stages.map((stage, index) => (
 						<li class="ws-stage-item" data-ws-stage={index}>
 							<div class="ws-stage-row">
@@ -69,6 +69,11 @@ const codeLines = [
 						</li>
 					))}
 				</ol>
+
+				<a href="/services/website" class="ws-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+					Explore Service
+					<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
+				</a>
 			</div>
 
 			<div class="relative" data-ws-stage-wrap>
@@ -169,20 +174,37 @@ const codeLines = [
 			</div>
 		</div>
 	</div>
-</section>
 
 <style>
 	.ws-section {
 		overflow: hidden;
 	}
 
+	.ws-cta {
+		transition: opacity 0.2s ease;
+	}
+
+	.ws-cta:hover {
+		opacity: 0.75;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ws-cta :global(svg) {
+			transition: none;
+		}
+	}
+
+	/* A left accent bar (rather than dimming the whole item with opacity)
+	   keeps inactive beats legible against the dark background while still
+	   making the active one unmistakable. */
 	.ws-stage-item {
-		opacity: 0.4;
-		transition: opacity 0.4s ease;
+		padding-left: 0.85rem;
+		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		transition: border-color 0.3s ease;
 	}
 
 	.ws-stage-item.is-active {
-		opacity: 1;
+		border-left-color: #fff;
 	}
 
 	.ws-stage-row {
@@ -194,23 +216,34 @@ const codeLines = [
 	.ws-stage-number {
 		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 		font-size: 0.75rem;
-		color: rgba(255, 255, 255, 0.4);
+		color: rgba(255, 255, 255, 0.45);
+		transition: color 0.3s ease;
 	}
 
 	.ws-stage-name {
 		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-size: 1.0625rem;
+		font-size: 1rem;
 		font-weight: 600;
+		color: rgba(255, 255, 255, 0.75);
+		transition: color 0.3s ease;
+	}
+
+	.ws-stage-item.is-active .ws-stage-number,
+	.ws-stage-item.is-active .ws-stage-name {
 		color: #fff;
 	}
 
 	.ws-stage-desc {
-		margin-top: 0.4rem;
-		margin-left: 1.95rem;
-		max-width: 30ch;
-		font-size: 0.875rem;
-		line-height: 1.55;
-		color: rgba(255, 255, 255, 0.55);
+		margin-top: 0.2rem;
+		max-width: 32ch;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease;
+	}
+
+	.ws-stage-item.is-active .ws-stage-desc {
+		color: rgba(255, 255, 255, 0.72);
 	}
 
 	/* The device area: a bright "product" floating on the section's dark
@@ -596,17 +629,19 @@ const codeLines = [
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.ws-stage-item {
-			opacity: 1;
+		.ws-stage-item,
+		.ws-stage-number,
+		.ws-stage-name,
+		.ws-stage-desc {
+			transition: none;
 		}
 	}
 </style>
 
 <script>
 	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-	gsap.registerPlugin(ScrollTrigger);
+	const MY_SLUG = 'website';
 
 	const section = document.querySelector<HTMLElement>('[data-ws-section]');
 	if (section) {
@@ -628,7 +663,6 @@ const codeLines = [
 			});
 		};
 
-		const stageLabels = [0, 1, 2, 3];
 		const setActiveStage = (index: number) => {
 			stageItems.forEach((item, itemIndex) => {
 				item.classList.toggle('is-active', itemIndex === index);
@@ -644,6 +678,9 @@ const codeLines = [
 			paintCode(codeFull.length);
 			setActiveStage(1);
 		} else {
+			// Driven by the showcase's tab-activation events instead of scroll
+			// position — this demo plays once, start to finish, whenever its
+			// tab becomes active, rather than scrubbing with page scroll.
 			const buildTimeline = () => {
 				const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut', duration: 0.6 } });
 
@@ -678,32 +715,31 @@ const codeLines = [
 				setActiveStage(active);
 			};
 
-			const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+			tl.eventCallback('onUpdate', onUpdate);
 
-			if (isDesktop()) {
-				ScrollTrigger.create({
-					trigger: section,
-					start: 'top top',
-					end: () => `+=${Math.round(window.innerHeight * 2.6)}`,
-					pin: true,
-					scrub: 1,
-					invalidateOnRefresh: true,
-					onUpdate: (self) => {
-						tl.progress(self.progress);
-						onUpdate();
-					},
-				});
-			} else {
-				ScrollTrigger.create({
-					trigger: stageArea,
-					start: 'top 70%',
-					once: true,
-					onEnter: () => {
-						tl.eventCallback('onUpdate', onUpdate);
-						tl.play(0);
-					},
-				});
-			}
+			let isActive = false;
+
+			document.addEventListener('services:activate', (event) => {
+				const detail = (event as CustomEvent<{ slug: string }>).detail;
+				if (detail?.slug === MY_SLUG) {
+					isActive = true;
+					tl.pause(0);
+					setActiveStage(0);
+					tl.play(0);
+				} else if (isActive) {
+					isActive = false;
+					tl.pause(0);
+					setActiveStage(0);
+				}
+			});
+
+			document.addEventListener('services:pause', () => {
+				if (isActive) tl.pause();
+			});
+
+			document.addEventListener('services:resume', () => {
+				if (isActive) tl.resume();
+			});
 		}
 	}
 </script>

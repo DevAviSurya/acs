@@ -1,0 +1,796 @@
+---
+// Fifth completed service demo. Same two-column shape, stage proportions
+// and activation lifecycle as the other four — one fictional brand
+// ("Amber & Oak") carried from a hand-built mark through a full identity,
+// production-ready artwork, and finally the same artwork lifted into
+// photorealistic printed objects — the visual highlight the brief asks for.
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const stages = [
+	{
+		number: '01',
+		name: 'Concept',
+		description: 'A precise grid and anchor points resolve into a considered mark — nothing left to chance.',
+	},
+	{
+		number: '02',
+		name: 'Design',
+		description: 'The mark becomes a full identity — type, colour and collateral, laid out in one workspace.',
+	},
+	{
+		number: '03',
+		name: 'Prepare',
+		description: 'CMYK separations, bleed guides and crop marks get the artwork production-ready and aligned.',
+	},
+	{
+		number: '04',
+		name: 'Print',
+		description: 'The same flat artwork lifts off the screen — card, brochure, letterhead and packaging, in hand.',
+	},
+];
+
+const brand = { name: 'Amber & Oak' };
+
+const items = [
+	{ id: 'card', label: 'Business card' },
+	{ id: 'brochure', label: 'Brochure' },
+	{ id: 'letter', label: 'Letterhead' },
+	{ id: 'box', label: 'Packaging' },
+];
+---
+
+<div class="gd-section" data-gd-section>
+	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
+		<div class="lg:sticky lg:top-32 lg:self-start" data-gd-text>
+			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Graphic Design &amp; Printing</p>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From imagination to impression.</h2>
+			<p class="mt-3 text-base leading-relaxed text-white/60">
+				We take a mark from first sketch to a complete, print-ready identity — then show exactly how it
+				feels once it's actually in your hands.
+			</p>
+
+			<ol class="mt-5 flex flex-col gap-3" data-gd-stage-list>
+				{stages.map((stage, index) => (
+					<li class="gd-stage-item" data-gd-stage={index}>
+						<div class="gd-stage-row">
+							<span class="gd-stage-number">{stage.number}</span>
+							<span class="gd-stage-name">{stage.name}</span>
+						</div>
+						<p class="gd-stage-desc">{stage.description}</p>
+					</li>
+				))}
+			</ol>
+
+			<a href="/services/graphic-design-printing" class="gd-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+				Explore Service
+				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
+			</a>
+		</div>
+
+		<div class="relative" data-gd-stage-wrap>
+			<div class="gd-stage" data-gd-stage-area>
+				<div class="gd-studio" data-gd-studio>
+					<div class="gd-chrome">
+						<span class="gd-dot"></span>
+						<span class="gd-dot"></span>
+						<span class="gd-dot"></span>
+						<span class="gd-chrome-label">Design Studio</span>
+					</div>
+
+					<div class="gd-viewport">
+						<svg class="gd-grid-logo" data-gd-grid-logo viewBox="0 0 100 68.75" preserveAspectRatio="none" aria-hidden="true">
+							<g class="gd-grid" data-gd-grid stroke="#000" stroke-opacity="0.08" stroke-width="0.25">
+								<line x1="10" y1="0" x2="10" y2="68.75"></line>
+								<line x1="25" y1="0" x2="25" y2="68.75"></line>
+								<line x1="40" y1="0" x2="40" y2="68.75"></line>
+								<line x1="55" y1="0" x2="55" y2="68.75"></line>
+								<line x1="0" y1="12" x2="100" y2="12"></line>
+								<line x1="0" y1="27" x2="100" y2="27"></line>
+								<line x1="0" y1="42" x2="100" y2="42"></line>
+							</g>
+							<path
+								class="gd-mark-path"
+								data-gd-path="triangle"
+								d="M32,19 L22,37 L42,37 Z"
+								fill="none"
+								stroke="#2b2824"
+								stroke-width="1.4"
+								stroke-linejoin="round"
+							></path>
+							<circle class="gd-mark-path" data-gd-path="circle" cx="36" cy="31" r="9" fill="none" stroke="#9c5a3c" stroke-width="1.4"></circle>
+							<circle class="gd-anchor" data-gd-anchor cx="32" cy="19" r="1.1"></circle>
+							<circle class="gd-anchor" data-gd-anchor cx="22" cy="37" r="1.1"></circle>
+							<circle class="gd-anchor" data-gd-anchor cx="42" cy="37" r="1.1"></circle>
+							<circle class="gd-anchor" data-gd-anchor cx="36" cy="22" r="1.1"></circle>
+							<circle class="gd-anchor" data-gd-anchor cx="45" cy="31" r="1.1"></circle>
+						</svg>
+
+						<div class="gd-toolbar" data-gd-toolbar>
+							<span class="gd-tool is-active"></span>
+							<span class="gd-tool"></span>
+							<span class="gd-tool"></span>
+							<span class="gd-tool"></span>
+						</div>
+
+						<div class="gd-specimen" data-gd-specimen>
+							<span class="gd-specimen-glyph">Aa</span>
+							<span class="gd-specimen-name">{brand.name}</span>
+							<div class="gd-specimen-swatches">
+								<span class="gd-swatch" style="background:#9c5a3c"></span>
+								<span class="gd-swatch" style="background:#4b5d44"></span>
+								<span class="gd-swatch" style="background:#f0ead9"></span>
+								<span class="gd-swatch" style="background:#2b2824"></span>
+							</div>
+						</div>
+
+						<span class="gd-crop gd-crop--tl" data-gd-mark></span>
+						<span class="gd-crop gd-crop--tr" data-gd-mark></span>
+						<span class="gd-crop gd-crop--bl" data-gd-mark></span>
+						<span class="gd-crop gd-crop--br" data-gd-mark></span>
+						<span class="gd-bleed" data-gd-mark></span>
+						<span class="gd-crosshair gd-crosshair--h" data-gd-mark></span>
+						<span class="gd-crosshair gd-crosshair--v" data-gd-mark></span>
+						<div class="gd-cmyk-bar" data-gd-mark>
+							<span style="background:#00aeef"></span>
+							<span style="background:#ec008c"></span>
+							<span style="background:#ffe800"></span>
+							<span style="background:#1b1b1b"></span>
+						</div>
+
+						{items.map((item) => (
+							<div class={`gd-item gd-item--${item.id}`} data-gd-item={item.id}>
+								<span class="gd-item-texture"></span>
+								<span class="gd-item-fold"></span>
+								<span class="gd-item-mark"></span>
+								<span class="gd-item-text">AMBER &amp; OAK</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.gd-section {
+		overflow: hidden;
+	}
+
+	.gd-cta {
+		transition: opacity 0.2s ease;
+	}
+
+	.gd-cta:hover {
+		opacity: 0.75;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gd-cta :global(svg) {
+			transition: none;
+		}
+	}
+
+	.gd-stage-item {
+		padding-left: 0.85rem;
+		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		transition: border-color 0.3s ease;
+	}
+
+	.gd-stage-item.is-active {
+		border-left-color: #fff;
+	}
+
+	.gd-stage-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.gd-stage-number {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.45);
+		transition: color 0.3s ease;
+	}
+
+	.gd-stage-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.75);
+		transition: color 0.3s ease;
+	}
+
+	.gd-stage-item.is-active .gd-stage-number,
+	.gd-stage-item.is-active .gd-stage-name {
+		color: #fff;
+	}
+
+	.gd-stage-desc {
+		margin-top: 0.2rem;
+		max-width: 32ch;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease;
+	}
+
+	.gd-stage-item.is-active .gd-stage-desc {
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.gd-stage {
+		position: relative;
+		aspect-ratio: 4 / 3.1;
+	}
+
+	@media (min-width: 1024px) {
+		.gd-stage {
+			aspect-ratio: 16 / 11;
+		}
+	}
+
+	.gd-studio {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.875rem;
+		background: #fcfaf6;
+		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+	}
+
+	.gd-chrome {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.7rem 1rem;
+		background: #f0f0f0;
+		border-bottom: 1px solid #e4e4e4;
+	}
+
+	.gd-dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: #d2d2d2;
+	}
+
+	.gd-chrome-label {
+		margin-left: 0.4rem;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+		color: #6b6b6b;
+	}
+
+	.gd-viewport {
+		position: relative;
+		flex: 1;
+		overflow: hidden;
+	}
+
+	.gd-grid-logo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	:global(.gd-anchor) {
+		fill: #9c5a3c;
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: 50% 50%;
+	}
+
+	/* A design-app toolbar sliver — four plain buttons, no icons inside,
+	   just enough to read as "a workspace" without literal icon clutter. */
+	.gd-toolbar {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		width: 6%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(0.4rem, 1.2vw, 0.7rem);
+		background: #ededed;
+		border-right: 1px solid #e0e0e0;
+		opacity: 0;
+	}
+
+	.gd-tool {
+		width: clamp(0.8rem, 2vw, 1.1rem);
+		height: clamp(0.8rem, 2vw, 1.1rem);
+		border-radius: 0.25rem;
+		background: #fff;
+		border: 1px solid #dcdcdc;
+	}
+
+	.gd-tool.is-active {
+		background: #2b2824;
+		border-color: #2b2824;
+	}
+
+	.gd-specimen {
+		position: absolute;
+		right: 4%;
+		top: 6%;
+		width: 32%;
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding: clamp(0.5rem, 1.4vw, 0.8rem);
+		border-radius: 0.5rem;
+		background: #fff;
+		box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.35);
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	.gd-specimen-glyph {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 700;
+		font-size: clamp(1rem, 2.6vw, 1.5rem);
+		line-height: 1;
+		color: #2b2824;
+	}
+
+	.gd-specimen-name {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.5rem, 1vw, 0.65rem);
+		color: #8a8a8a;
+	}
+
+	.gd-specimen-swatches {
+		display: flex;
+		gap: 0.3rem;
+		margin-top: 0.2rem;
+	}
+
+	.gd-swatch {
+		width: clamp(0.5rem, 1.2vw, 0.7rem);
+		height: clamp(0.5rem, 1.2vw, 0.7rem);
+		border-radius: 50%;
+		border: 1px solid rgba(0, 0, 0, 0.08);
+	}
+
+	/* Print-prep marks: crop ticks at the artwork's corners, a bleed
+	   guide, a centre crosshair and a CMYK swatch bar — all relative to
+	   the same zone the four items cluster in while flat. */
+	.gd-crop {
+		position: absolute;
+		width: 1rem;
+		height: 1rem;
+		opacity: 0;
+	}
+
+	.gd-crop::before,
+	.gd-crop::after {
+		content: '';
+		position: absolute;
+		background: #2b2824;
+	}
+
+	.gd-crop::before {
+		width: 100%;
+		height: 1px;
+	}
+
+	.gd-crop::after {
+		width: 1px;
+		height: 100%;
+	}
+
+	.gd-crop--tl {
+		left: 7.5%;
+		top: 27%;
+	}
+
+	.gd-crop--tr {
+		left: 57.5%;
+		top: 27%;
+	}
+
+	.gd-crop--bl {
+		left: 7.5%;
+		top: 92%;
+	}
+
+	.gd-crop--br {
+		left: 57.5%;
+		top: 92%;
+	}
+
+	.gd-crop--tl::before,
+	.gd-crop--tl::after {
+		top: 50%;
+		left: 50%;
+	}
+
+	.gd-crop--tr::before,
+	.gd-crop--tr::after {
+		top: 50%;
+		right: 50%;
+		left: auto;
+	}
+
+	.gd-crop--bl::before,
+	.gd-crop--bl::after {
+		bottom: 50%;
+		top: auto;
+		left: 50%;
+	}
+
+	.gd-crop--br::before,
+	.gd-crop--br::after {
+		bottom: 50%;
+		top: auto;
+		right: 50%;
+		left: auto;
+	}
+
+	.gd-bleed {
+		position: absolute;
+		left: 6%;
+		top: 29%;
+		width: 52%;
+		height: 65%;
+		border: 1px dashed rgba(43, 40, 36, 0.3);
+		opacity: 0;
+	}
+
+	.gd-crosshair {
+		position: absolute;
+		background: rgba(43, 40, 36, 0.28);
+		opacity: 0;
+	}
+
+	.gd-crosshair--h {
+		left: 9%;
+		top: 61.5%;
+		width: 46%;
+		height: 1px;
+	}
+
+	.gd-crosshair--v {
+		left: 31.5%;
+		top: 30%;
+		width: 1px;
+		height: 62%;
+	}
+
+	.gd-cmyk-bar {
+		position: absolute;
+		left: 9%;
+		top: 95.5%;
+		display: flex;
+		gap: 0.25rem;
+		opacity: 0;
+	}
+
+	.gd-cmyk-bar span {
+		width: clamp(0.5rem, 1.1vw, 0.65rem);
+		height: clamp(0.5rem, 1.1vw, 0.65rem);
+		border-radius: 0.15rem;
+	}
+
+	/* The four collateral pieces — flat and clustered while the identity
+	   is being laid out, then lifted into photorealistic objects on a
+	   tabletop for Print, the brief's visual highlight. */
+	.gd-item {
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		padding: clamp(0.35rem, 1vw, 0.55rem);
+		border-radius: 0.3rem;
+		background: #f0ead9;
+		color: #2b2824;
+		opacity: 0;
+		box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+	}
+
+	.gd-item--card {
+		left: 9%;
+		top: 30%;
+		width: 22%;
+		height: 16%;
+	}
+
+	.gd-item--brochure {
+		left: 35%;
+		top: 30%;
+		width: 22%;
+		height: 16%;
+		background: #4b5d44;
+		color: #f0ead9;
+	}
+
+	.gd-item--letter {
+		left: 9%;
+		top: 50%;
+		width: 22%;
+		height: 28%;
+		justify-content: flex-start;
+	}
+
+	.gd-item--box {
+		left: 35%;
+		top: 50%;
+		width: 22%;
+		height: 28%;
+		background: #9c5a3c;
+		color: #f0ead9;
+	}
+
+	.gd-item-texture {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		opacity: 0;
+		background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 3px);
+	}
+
+	.gd-item-fold {
+		position: absolute;
+		left: 50%;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: rgba(0, 0, 0, 0.12);
+	}
+
+	.gd-item--card .gd-item-fold,
+	.gd-item--letter .gd-item-fold {
+		display: none;
+	}
+
+	.gd-item--box .gd-item-fold {
+		left: 0;
+		right: 0;
+		top: 22%;
+		bottom: auto;
+		width: auto;
+		height: 1px;
+		background: rgba(0, 0, 0, 0.18);
+	}
+
+	.gd-item-mark {
+		position: relative;
+		flex: none;
+		width: clamp(0.7rem, 1.8vw, 1rem);
+		height: clamp(0.7rem, 1.8vw, 1rem);
+	}
+
+	.gd-item-mark::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+		background: currentColor;
+	}
+
+	.gd-item-mark::after {
+		content: '';
+		position: absolute;
+		width: 58%;
+		height: 58%;
+		right: -8%;
+		bottom: -8%;
+		border-radius: 50%;
+		background: currentColor;
+		opacity: 0.82;
+	}
+
+	.gd-item-text {
+		margin-top: auto;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.4rem, 0.85vw, 0.52rem);
+		letter-spacing: 0.05em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gd-stage-item,
+		.gd-stage-number,
+		.gd-stage-name,
+		.gd-stage-desc {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	const section = document.querySelector<HTMLElement>('[data-gd-section]');
+	if (section) {
+		const gridEl = section.querySelector<SVGGElement>('[data-gd-grid]');
+		const trianglePath = section.querySelector<SVGPathElement>('[data-gd-path="triangle"]');
+		const circlePath = section.querySelector<SVGCircleElement>('[data-gd-path="circle"]');
+		const anchors = Array.from(section.querySelectorAll<SVGCircleElement>('[data-gd-anchor]'));
+		const toolbarEl = section.querySelector<HTMLElement>('[data-gd-toolbar]');
+		const specimenEl = section.querySelector<HTMLElement>('[data-gd-specimen]');
+		const swatches = Array.from(section.querySelectorAll<HTMLElement>('.gd-specimen-swatches .gd-swatch'));
+		const printMarks = Array.from(section.querySelectorAll<HTMLElement>('[data-gd-mark]'));
+		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-gd-stage]'));
+
+		const itemIds = ['card', 'brochure', 'letter', 'box'] as const;
+		type ItemId = (typeof itemIds)[number];
+		const itemEls = itemIds.map((id) => section.querySelector<HTMLElement>(`[data-gd-item="${id}"]`));
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (
+			!gridEl ||
+			!trianglePath ||
+			!circlePath ||
+			!toolbarEl ||
+			!specimenEl ||
+			anchors.length !== 5 ||
+			swatches.length !== 4 ||
+			printMarks.length !== 8 ||
+			itemEls.some((el) => !el)
+		) {
+			// Markup missing an expected part — leave the static defaults as rendered.
+		} else {
+			const items = Object.fromEntries(itemIds.map((id, index) => [id, itemEls[index] as HTMLElement])) as Record<ItemId, HTMLElement>;
+
+			// Flat/clustered (Design + Prepare) vs. lifted tabletop (Print)
+			// positions for each piece — the same four elements move and
+			// restyle rather than being swapped for new ones.
+			const tablePos: Record<ItemId, { left: string; top: string; width: string; height: string; rotate: number }> = {
+				card: { left: '64%', top: '8%', width: '24%', height: '17%', rotate: -6 },
+				brochure: { left: '60%', top: '33%', width: '22%', height: '30%', rotate: 4 },
+				box: { left: '9%', top: '58%', width: '20%', height: '20%', rotate: -5 },
+				letter: { left: '34%', top: '54%', width: '24%', height: '36%', rotate: 3 },
+			};
+			const flatPos: Record<ItemId, { left: string; top: string; width: string; height: string; rotate: number }> = {
+				card: { left: '9%', top: '30%', width: '22%', height: '16%', rotate: 0 },
+				brochure: { left: '35%', top: '30%', width: '22%', height: '16%', rotate: 0 },
+				letter: { left: '9%', top: '50%', width: '22%', height: '28%', rotate: 0 },
+				box: { left: '35%', top: '50%', width: '22%', height: '28%', rotate: 0 },
+			};
+
+			const triLen = trianglePath.getTotalLength();
+			const circLen = circlePath.getTotalLength();
+			gsap.set(trianglePath, { strokeDasharray: triLen, strokeDashoffset: triLen });
+			gsap.set(circlePath, { strokeDasharray: circLen, strokeDashoffset: circLen });
+
+			const setActiveStage = (index: number) => {
+				stageItems.forEach((item, itemIndex) => {
+					item.classList.toggle('is-active', itemIndex === index);
+				});
+			};
+
+			if (prefersReducedMotion) {
+				gsap.set(trianglePath, { strokeDashoffset: 0 });
+				gsap.set(circlePath, { strokeDashoffset: 0 });
+				gsap.set(anchors, { opacity: 1, scale: 1 });
+				gsap.set(gridEl, { opacity: 0 });
+				gsap.set(toolbarEl, { opacity: 1 });
+				gsap.set(specimenEl, { opacity: 1, y: 0 });
+				gsap.set(swatches, { opacity: 1, scale: 1 });
+				gsap.set(printMarks, { opacity: 0 });
+				itemIds.forEach((id) => {
+					gsap.set(items[id], { ...tablePos[id], opacity: 1 });
+					gsap.set(items[id].querySelector('.gd-item-texture'), { opacity: 1 });
+					gsap.set(items[id], { boxShadow: '0 24px 40px -20px rgba(0,0,0,0.45)' });
+				});
+				setActiveStage(3);
+			} else {
+				const buildTimeline = () => {
+					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+
+					// A long first read of the bare grid before the mark
+					// draws — the same pause returns between loops.
+					const START = 2.4;
+					tl.call(() => setActiveStage(0), [], 0);
+
+					tl.addLabel('concept', START)
+						.to(trianglePath, { strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut' }, START)
+						.to(circlePath, { strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut' }, START + 0.25);
+
+					anchors.forEach((anchor, index) => {
+						tl.to(anchor, { opacity: 1, scale: 1.4, duration: 0.2, ease: 'back.out(3)' }, START + 0.15 + index * 0.12).to(
+							anchor,
+							{ scale: 1, duration: 0.15 },
+							START + 0.35 + index * 0.12,
+						);
+					});
+
+					const designAt = START + 1.7;
+					tl.addLabel('design', designAt)
+						.call(() => setActiveStage(1), [], designAt)
+						.to(gridEl, { opacity: 0, duration: 0.4 }, designAt)
+						.to(toolbarEl, { opacity: 1, duration: 0.35 }, designAt + 0.1)
+						.to(specimenEl, { opacity: 1, y: 0, duration: 0.35 }, designAt + 0.2);
+
+					swatches.forEach((swatch, index) => {
+						tl.fromTo(swatch, { scale: 0 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' }, designAt + 0.45 + index * 0.08);
+					});
+
+					itemIds.forEach((id, index) => {
+						tl.to(items[id], { opacity: 1, duration: 0.3 }, designAt + 0.5 + index * 0.1);
+					});
+
+					const prepareAt = designAt + 1.6;
+					tl.addLabel('prepare', prepareAt)
+						.call(() => setActiveStage(2), [], prepareAt)
+						.to(printMarks, { opacity: 1, duration: 0.3, stagger: 0.06 }, prepareAt);
+
+					const printAt = prepareAt + 1.3;
+					tl.addLabel('print', printAt)
+						.call(() => setActiveStage(3), [], printAt)
+						.to(printMarks, { opacity: 0, duration: 0.25 }, printAt);
+
+					itemIds.forEach((id, index) => {
+						const el = items[id];
+						const texture = el.querySelector('.gd-item-texture');
+						const at = printAt + 0.15 + index * 0.1;
+						tl.to(el, { ...tablePos[id], duration: 0.7, ease: 'power3.out' }, at)
+							.to(el, { boxShadow: '0 24px 40px -20px rgba(0,0,0,0.45)', duration: 0.5 }, at)
+							.to(texture, { opacity: 1, duration: 0.5 }, at + 0.2);
+					});
+
+					tl.addLabel('hold', printAt + 1.9);
+
+					tl.addLabel('reset', 'hold+=1.0')
+						.to(gridEl, { opacity: 1, duration: 0.4 }, 'reset')
+						.to(toolbarEl, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(specimenEl, { opacity: 0, y: 6, duration: 0.3 }, 'reset')
+						.set(swatches, { scale: 0 }, 'reset')
+						.to(items.card, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(items.brochure, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(items.letter, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(items.box, { opacity: 0, duration: 0.3 }, 'reset');
+
+					itemIds.forEach((id) => {
+						const el = items[id];
+						const texture = el.querySelector('.gd-item-texture');
+						tl.set(el, { ...flatPos[id], boxShadow: '0 0 0 rgba(0,0,0,0)' }, 'reset+=0.3').set(texture, { opacity: 0 }, 'reset+=0.3');
+					});
+
+					tl.set([trianglePath, circlePath], { strokeDashoffset: (_i, target) => (target === trianglePath ? triLen : circLen) }, 'reset+=0.3')
+						.set(anchors, { opacity: 0, scale: 1 }, 'reset+=0.3')
+						.call(() => setActiveStage(0), [], 'reset+=0.5')
+						.to({}, { duration: 0.3 }, 'reset+=0.5');
+
+					return tl;
+				};
+
+				const MY_SLUG = 'graphic-design-printing';
+				const tl = buildTimeline();
+				let isActive = false;
+
+				document.addEventListener('services:activate', (event) => {
+					const detail = (event as CustomEvent<{ slug: string }>).detail;
+					if (detail?.slug === MY_SLUG) {
+						isActive = true;
+						tl.pause(0);
+						setActiveStage(0);
+						tl.play(0);
+					} else if (isActive) {
+						isActive = false;
+						tl.pause(0);
+						setActiveStage(0);
+					}
+				});
+
+				document.addEventListener('services:pause', () => {
+					if (isActive) tl.pause();
+				});
+
+				document.addEventListener('services:resume', () => {
+					if (isActive) tl.resume();
+				});
+			}
+		}
+	}
+</script>

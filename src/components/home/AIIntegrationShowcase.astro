@@ -1,0 +1,916 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Clock from '@lucide/astro/icons/clock';
+
+// Stage copy mirrors WebsiteShowcase's left-column rhythm (numbered list,
+// same type scale) but describes the AI engine's four-beat loop instead of
+// a build pipeline.
+const stages = [
+	{
+		number: '01',
+		name: 'Understand',
+		description: 'The engine reads the enquiry and works out exactly what is being asked — no manual triage.',
+	},
+	{
+		number: '02',
+		name: 'Connect',
+		description: 'It reaches into inventory, pricing, CRM and delivery — the systems you already run, not a replacement for them.',
+	},
+	{
+		number: '03',
+		name: 'Automate',
+		description: 'Each system is checked and updated with the specific details this enquiry needs.',
+	},
+	{
+		number: '04',
+		name: 'Respond',
+		description: 'A personalised reply is drafted from verified data and held for a quick human approval before it sends.',
+	},
+];
+
+// One concrete scenario carried through the whole diagram — a real stock
+// and pricing enquiry — rather than generic placeholder content.
+const email = {
+	from: 'Jordan Lee',
+	address: 'jordan@brightline.co',
+	subject: 'Stock & pricing — ProLine X200',
+	body: 'Hi team — do you have the ProLine X200 in stock? Could you send pricing and let me know delivery time to Chicago?',
+};
+
+const apps = [
+	{
+		id: 'inventory',
+		name: 'Inventory',
+		item: 'ProLine X200',
+		pending: 'Checking stock…',
+		value: '42 in stock',
+		chip: 'Available',
+		chipTone: 'good',
+	},
+	{
+		id: 'pricing',
+		name: 'Pricing',
+		item: 'ProLine X200',
+		pending: 'Looking up price…',
+		value: '$1,240 / unit',
+		chip: 'Quote Q-10492',
+		chipTone: 'neutral',
+	},
+	{
+		id: 'crm',
+		name: 'CRM',
+		item: 'Jordan Lee — Brightline Co.',
+		pending: 'No active lead',
+		value: 'Source: email enquiry',
+		chip: 'New lead',
+		chipTone: 'accent',
+	},
+	{
+		id: 'delivery',
+		name: 'Delivery',
+		item: 'Chicago, IL',
+		pending: 'Checking options…',
+		value: '3–5 business days',
+		chip: 'Est. Dec 5',
+		chipTone: 'good',
+	},
+];
+
+const engineStatus = {
+	idle: 'Watching for new enquiries…',
+	understand: 'Reading the request…',
+	inventory: 'Checking inventory…',
+	pricing: 'Retrieving pricing…',
+	crm: 'Creating a CRM lead…',
+	delivery: 'Confirming delivery…',
+	respond: 'Drafting a reply…',
+	done: 'Ready for approval',
+};
+
+const reply = [
+	'Hi Jordan,',
+	'The ProLine X200 is in stock — $1,240/unit (Q-10492), delivery to Chicago in 3–5 business days.',
+];
+---
+
+<div class="ai-section" data-ai-section>
+	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
+			<div class="lg:sticky lg:top-32 lg:self-start" data-ai-text>
+				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">AI Integration &amp; Automation</p>
+				<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">One enquiry, four systems updated</h2>
+				<p class="mt-3 text-base leading-relaxed text-white/60">
+					A customer request lands once and the engine does the rest — checking stock, pricing a quote,
+					logging the lead, and confirming delivery — then drafts a reply a person approves before it goes out.
+				</p>
+
+				<ol class="mt-5 flex flex-col gap-3" data-ai-stage-list>
+					{stages.map((stage, index) => (
+						<li class="ai-stage-item" data-ai-stage={index}>
+							<div class="ai-stage-row">
+								<span class="ai-stage-number">{stage.number}</span>
+								<span class="ai-stage-name">{stage.name}</span>
+							</div>
+							<p class="ai-stage-desc">{stage.description}</p>
+						</li>
+					))}
+				</ol>
+
+				<a href="/services/ai-integration" class="ai-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+					Explore Service
+					<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
+				</a>
+			</div>
+
+			<div class="relative" data-ai-stage-wrap>
+				<div class="ai-stage" data-ai-stage-area>
+					<div class="ai-canvas" data-ai-canvas>
+						<svg class="ai-wires" data-ai-wires aria-hidden="true"></svg>
+
+						<div class="ai-window ai-email" data-ai-email>
+							<div class="ai-window-bar">
+								<span class="ai-window-dot"></span>
+								<span class="ai-window-dot"></span>
+								<span class="ai-window-dot"></span>
+								<span class="ai-window-title">Inbox</span>
+							</div>
+							<div class="ai-email-body">
+								<p class="ai-email-meta"><span class="ai-email-label">From</span> {email.from} <span class="ai-email-address">&lt;{email.address}&gt;</span></p>
+								<p class="ai-email-subject">{email.subject}</p>
+								<p class="ai-email-text">{email.body}</p>
+							</div>
+						</div>
+
+						<div class="ai-engine-zone" data-ai-engine-zone>
+							<span class="ai-engine-label">Attribute AI</span>
+							<div class="ai-engine" data-ai-engine>
+								<svg class="ai-engine-glyph" viewBox="0 0 120 120" aria-hidden="true">
+									<defs>
+										<linearGradient id="ai-engine-metal" x1="0" y1="0" x2="1" y2="1">
+											<stop offset="0%" stop-color="#3a3a3d" />
+											<stop offset="100%" stop-color="#18181a" />
+										</linearGradient>
+									</defs>
+									<rect x="12" y="12" width="96" height="96" rx="14" fill="url(#ai-engine-metal)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+									<rect x="40" y="40" width="40" height="40" rx="6" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" transform="rotate(45 60 60)" />
+									<line x1="60" y1="16" x2="60" y2="40" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" />
+									<line x1="60" y1="80" x2="60" y2="104" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" />
+									<line x1="16" y1="60" x2="40" y2="60" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" />
+									<line x1="80" y1="60" x2="104" y2="60" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" />
+									<circle cx="60" cy="60" r="15" fill="none" stroke="#8fa0ff" stroke-width="1.1" opacity="0.4" data-ai-core-ring />
+									<circle cx="60" cy="60" r="8" fill="#8fa0ff" data-ai-core />
+								</svg>
+							</div>
+							<span class="ai-engine-status" data-ai-status>{engineStatus.idle}</span>
+						</div>
+
+						{apps.map((app) => (
+							<div class={`ai-window ai-app ai-app--${app.id}`} data-ai-app={app.id}>
+								<div class="ai-window-bar">
+									<span class="ai-window-dot"></span>
+									<span class="ai-window-dot"></span>
+									<span class="ai-window-dot"></span>
+									<span class="ai-window-title">{app.name}</span>
+									<span class="ai-app-status" data-ai-app-dot></span>
+								</div>
+								<div class="ai-app-body">
+									<p class="ai-app-item">{app.item}</p>
+									<div class="ai-app-swap">
+										<p class="ai-app-pending" data-ai-app-pending>{app.pending}</p>
+										<div class="ai-app-resolved" data-ai-app-resolved>
+											<p class="ai-app-value">{app.value}</p>
+											<span class={`ai-chip ai-chip--${app.chipTone}`}>{app.chip}</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						))}
+
+						<div class="ai-window ai-response" data-ai-response>
+							<div class="ai-window-bar">
+								<span class="ai-window-dot"></span>
+								<span class="ai-window-dot"></span>
+								<span class="ai-window-dot"></span>
+								<span class="ai-window-title">Draft reply</span>
+							</div>
+							<div class="ai-response-body">
+								{reply.map((line) => (
+									<p class="ai-response-line">{line}</p>
+								))}
+							</div>
+							<div class="ai-response-badge">
+								<Clock aria-hidden="true" />
+								Awaiting your approval
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<style>
+	.ai-section {
+		overflow: hidden;
+	}
+
+	.ai-cta {
+		transition: opacity 0.2s ease;
+	}
+
+	.ai-cta:hover {
+		opacity: 0.75;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ai-cta :global(svg) {
+			transition: none;
+		}
+	}
+
+	/* A left accent bar (rather than dimming the whole item with opacity)
+	   keeps inactive beats legible against the dark background while still
+	   making the active one unmistakable. */
+	.ai-stage-item {
+		padding-left: 0.85rem;
+		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		transition: border-color 0.3s ease;
+	}
+
+	.ai-stage-item.is-active {
+		border-left-color: #fff;
+	}
+
+	.ai-stage-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.ai-stage-number {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.45);
+		transition: color 0.3s ease;
+	}
+
+	.ai-stage-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.75);
+		transition: color 0.3s ease;
+	}
+
+	.ai-stage-item.is-active .ai-stage-number,
+	.ai-stage-item.is-active .ai-stage-name {
+		color: #fff;
+	}
+
+	.ai-stage-desc {
+		margin-top: 0.2rem;
+		max-width: 32ch;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease;
+	}
+
+	.ai-stage-item.is-active .ai-stage-desc {
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	/* Same device-area proportions as WebsiteShowcase's .ws-stage, so the two
+	   sections read as one continuous product rather than two different
+	   layouts stitched together. */
+	.ai-stage {
+		position: relative;
+		aspect-ratio: 4 / 3.1;
+	}
+
+	@media (min-width: 1024px) {
+		.ai-stage {
+			aspect-ratio: 16 / 11;
+		}
+	}
+
+	.ai-canvas {
+		position: absolute;
+		inset: 0;
+	}
+
+	/* The connector layer sits beneath every window and stays visible for
+	   the whole loop — only the pulses and a brief brighten travel through
+	   it, per the brief's "keep connectors visible throughout" direction. */
+	.ai-wires {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	:global(.ai-wire) {
+		fill: none;
+		stroke: #ffffff;
+		stroke-opacity: 0.22;
+		stroke-linecap: round;
+	}
+
+	:global(.ai-pulse) {
+		fill: #8fa0ff;
+		opacity: 0;
+	}
+
+	/* Realistic application windows: a light chrome bar over a white body,
+	   matching .ws-browser / the Services panels' light SaaS-window look
+	   rather than the dark editor styling used for the Code stage. */
+	.ai-window {
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.6rem;
+		background: #fff;
+		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+	}
+
+	.ai-window-bar {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.3rem;
+		padding: clamp(0.3rem, 1vw, 0.5rem) clamp(0.4rem, 1.2vw, 0.7rem);
+		background: #f0f0f0;
+		border-bottom: 1px solid #e4e4e4;
+	}
+
+	.ai-window-dot {
+		width: clamp(0.3rem, 0.7vw, 0.42rem);
+		height: clamp(0.3rem, 0.7vw, 0.42rem);
+		border-radius: 50%;
+		background: #d2d2d2;
+		flex: none;
+	}
+
+	.ai-window-title {
+		margin-left: 0.35rem;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.55rem, 1.1vw, 0.7rem);
+		color: #5c5c5c;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.ai-email {
+		left: 3%;
+		top: 32%;
+		width: 24%;
+		height: 36%;
+	}
+
+	.ai-email-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.25rem, 0.8vw, 0.45rem);
+		padding: clamp(0.5rem, 1.6vw, 0.9rem);
+		overflow: hidden;
+	}
+
+	.ai-email-meta,
+	.ai-email-subject,
+	.ai-email-text {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.5rem, 1.05vw, 0.7rem);
+		line-height: 1.45;
+		color: #3d3d3d;
+	}
+
+	.ai-email-label {
+		color: #9a9a9a;
+		font-weight: 600;
+	}
+
+	.ai-email-address {
+		color: #9a9a9a;
+	}
+
+	.ai-email-subject {
+		font-weight: 700;
+		color: #0b0b0b;
+	}
+
+	.ai-email-text {
+		color: #6b6b6b;
+	}
+
+	/* The engine sits in a tall zone so the square glyph can stay centred
+	   and genuinely square while its label/status stack above and below
+	   it — independent of the zone's own (non-square) aspect ratio. */
+	.ai-engine-zone {
+		position: absolute;
+		left: 39%;
+		top: 22%;
+		width: 22%;
+		height: 44%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(0.4rem, 1.4vw, 0.85rem);
+	}
+
+	.ai-engine-label {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.6rem, 1.3vw, 0.85rem);
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.ai-engine {
+		width: min(100%, 9.5rem);
+		aspect-ratio: 1;
+	}
+
+	.ai-engine-glyph {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.ai-engine-status {
+		min-height: 1.4em;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: clamp(0.5rem, 1vw, 0.6875rem);
+		color: rgba(255, 255, 255, 0.55);
+		text-align: center;
+	}
+
+	.ai-app {
+		left: 74%;
+		width: 24%;
+		height: 21%;
+	}
+
+	.ai-app--inventory {
+		top: 5%;
+	}
+
+	.ai-app--pricing {
+		top: 28%;
+	}
+
+	.ai-app--crm {
+		top: 51%;
+	}
+
+	.ai-app--delivery {
+		top: 74%;
+	}
+
+	.ai-app-status {
+		margin-left: auto;
+		width: clamp(0.35rem, 0.8vw, 0.45rem);
+		height: clamp(0.35rem, 0.8vw, 0.45rem);
+		border-radius: 50%;
+		background: #d6d6d6;
+		flex: none;
+		transition: background-color 0.3s ease;
+	}
+
+	.ai-app-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: clamp(0.15rem, 0.6vw, 0.3rem);
+		padding: clamp(0.35rem, 1.2vw, 0.75rem);
+		overflow: hidden;
+	}
+
+	.ai-app-item {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.5rem, 1.05vw, 0.7rem);
+		color: #0b0b0b;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* Pending and resolved share one box and crossfade in place — stacking
+	   them in normal flow instead would add both heights together and
+	   overflow the card as the state changes. */
+	.ai-app-swap {
+		position: relative;
+		min-height: clamp(0.95rem, 2.6vw, 1.3rem);
+	}
+
+	.ai-app-pending {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.48rem, 0.95vw, 0.65rem);
+		color: #9a9a9a;
+		white-space: nowrap;
+		overflow: hidden;
+		opacity: 1;
+		transition: opacity 0.3s ease;
+	}
+
+	.ai-app-resolved {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		gap: clamp(0.3rem, 0.9vw, 0.5rem);
+		opacity: 0;
+		transform: translateY(4px);
+	}
+
+	.ai-app-value {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.48rem, 0.95vw, 0.65rem);
+		color: #0b0b0b;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.ai-chip {
+		flex: none;
+		padding: clamp(0.08rem, 0.3vw, 0.18rem) clamp(0.3rem, 0.8vw, 0.5rem);
+		border-radius: 999px;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.42rem, 0.85vw, 0.58rem);
+		white-space: nowrap;
+	}
+
+	.ai-chip--good {
+		background: rgba(26, 158, 92, 0.12);
+		color: #1a9e5c;
+	}
+
+	.ai-chip--accent {
+		background: rgba(59, 85, 217, 0.1);
+		color: #3b55d9;
+	}
+
+	.ai-chip--neutral {
+		background: #0b0b0b;
+		color: #fff;
+	}
+
+	.ai-response {
+		left: 32%;
+		top: 68%;
+		width: 36%;
+		height: 28%;
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	.ai-response-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: clamp(0.15rem, 0.5vw, 0.3rem);
+		padding: clamp(0.3rem, 1vw, 0.6rem) clamp(0.45rem, 1.3vw, 0.8rem) 0;
+		overflow: hidden;
+	}
+
+	.ai-response-line {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.44rem, 0.9vw, 0.6rem);
+		line-height: 1.4;
+		color: #3d3d3d;
+		overflow-wrap: break-word;
+	}
+
+	.ai-response-line:first-child {
+		font-weight: 600;
+		color: #0b0b0b;
+	}
+
+	.ai-response-badge {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.3rem;
+		margin: clamp(0.2rem, 0.6vw, 0.35rem) clamp(0.45rem, 1.3vw, 0.8rem) clamp(0.3rem, 0.8vw, 0.5rem);
+		padding: clamp(0.1rem, 0.35vw, 0.18rem) clamp(0.35rem, 0.9vw, 0.55rem);
+		width: fit-content;
+		border-radius: 999px;
+		background: rgba(217, 158, 59, 0.14);
+		color: #a66a1f;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.42rem, 0.85vw, 0.58rem);
+	}
+
+	.ai-response-badge :global(svg) {
+		width: 0.75em;
+		height: 0.75em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ai-stage-item,
+		.ai-stage-number,
+		.ai-stage-name,
+		.ai-stage-desc {
+			transition: none;
+		}
+
+		.ai-app-pending,
+		.ai-app-resolved,
+		.ai-response {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+
+	gsap.registerPlugin(MotionPathPlugin);
+
+	const section = document.querySelector<HTMLElement>('[data-ai-section]');
+	if (section) {
+		const canvas = section.querySelector<HTMLElement>('[data-ai-canvas]');
+		const svg = section.querySelector<SVGSVGElement>('[data-ai-wires]');
+		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-ai-stage]'));
+		const statusEl = section.querySelector<HTMLElement>('[data-ai-status]');
+		const coreEl = section.querySelector<SVGElement>('[data-ai-core]');
+		const coreRingEl = section.querySelector<SVGElement>('[data-ai-core-ring]');
+		const emailEl = section.querySelector<HTMLElement>('[data-ai-email]');
+		const responseEl = section.querySelector<HTMLElement>('[data-ai-response]');
+
+		const appIds = ['inventory', 'pricing', 'crm', 'delivery'] as const;
+		type AppId = (typeof appIds)[number];
+
+		const appEls = appIds.map((id) => section.querySelector<HTMLElement>(`[data-ai-app="${id}"]`));
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+
+		// % layout of every window, shared with the wire geometry below so a
+		// connector's elbow always lands exactly on the window edge it points
+		// at, regardless of the box's current (responsive) aspect ratio.
+		const layout = {
+			email: { right: 27, midY: 50 },
+			engine: { right: 61, left: 39, midY: 50, bottom: 66 },
+			apps: {
+				inventory: { midY: 15.5 },
+				pricing: { midY: 38.5 },
+				crm: { midY: 61.5 },
+				delivery: { midY: 84.5 },
+			} as Record<AppId, { midY: number }>,
+			appsLeft: 74,
+			response: { midX: 50, top: 68 },
+			busX: 68,
+		};
+
+		const engineStatus = {
+			idle: 'Watching for new enquiries…',
+			understand: 'Reading the request…',
+			inventory: 'Checking inventory…',
+			pricing: 'Retrieving pricing…',
+			crm: 'Creating a CRM lead…',
+			delivery: 'Confirming delivery…',
+			respond: 'Drafting a reply…',
+			done: 'Ready for approval',
+		};
+
+		if (
+			!canvas ||
+			!svg ||
+			!statusEl ||
+			!coreEl ||
+			!coreRingEl ||
+			!emailEl ||
+			!responseEl ||
+			appEls.some((el) => !el)
+		) {
+			// Markup missing an expected part — leave the static defaults as rendered.
+		} else {
+			const apps = appEls as HTMLElement[];
+
+			// A square-ish viewBox whose own aspect ratio matches the box's
+			// current CSS aspect-ratio exactly, so preserveAspectRatio="none"
+			// scales X and Y uniformly — connectors stay straight and the
+			// pulse dots stay circular instead of stretching into ellipses.
+			const boxRatio = isDesktop ? 16 / 11 : 4 / 3.1;
+			const vbWidth = 100;
+			const vbHeight = 100 / boxRatio;
+			svg.setAttribute('viewBox', `0 0 ${vbWidth} ${vbHeight}`);
+			svg.setAttribute('preserveAspectRatio', 'none');
+
+			const X = (pct: number) => (pct / 100) * vbWidth;
+			const Y = (pct: number) => (pct / 100) * vbHeight;
+
+			const makeWire = (id: string, d: string) => {
+				const path = document.createElementNS('http://www.w3.org/2000/svg', 'path') as SVGPathElement;
+				path.setAttribute('id', id);
+				path.setAttribute('class', 'ai-wire');
+				path.setAttribute('d', d);
+				path.setAttribute('stroke-width', '0.9');
+				svg.append(path);
+				return path;
+			};
+
+			const makePulse = () => {
+				const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+				circle.setAttribute('class', 'ai-pulse');
+				circle.setAttribute('r', '0.9');
+				svg.append(circle);
+				return circle;
+			};
+
+			const intakeWire = makeWire('ai-wire-intake', `M ${X(layout.email.right)} ${Y(layout.email.midY)} L ${X(layout.engine.left)} ${Y(layout.engine.midY)}`);
+			const appWires = appIds.map((id) =>
+				makeWire(
+					`ai-wire-${id}`,
+					`M ${X(layout.engine.right)} ${Y(layout.engine.midY)} L ${X(layout.busX)} ${Y(layout.engine.midY)} L ${X(layout.busX)} ${Y(layout.apps[id].midY)} L ${X(layout.appsLeft)} ${Y(layout.apps[id].midY)}`,
+				),
+			);
+			const responseWire = makeWire('ai-wire-response', `M ${X(layout.response.midX)} ${Y(layout.engine.bottom)} L ${X(layout.response.midX)} ${Y(layout.response.top)}`);
+
+			const intakePulse = makePulse();
+			const appPulses = appIds.map(() => makePulse());
+			const responsePulse = makePulse();
+
+			const setActiveStage = (index: number) => {
+				stageItems.forEach((item, itemIndex) => {
+					item.classList.toggle('is-active', itemIndex === index);
+				});
+			};
+
+			const setStatus = (text: string) => {
+				statusEl.textContent = text;
+			};
+
+			// Moves a pulse dot along `wire` over `duration`, briefly
+			// brightening the connector itself — a small, precise travel cue
+			// rather than a persistent glow.
+			const addTravel = (
+				tl: gsap.core.Timeline,
+				pulse: SVGElement,
+				wire: SVGPathElement,
+				at: number,
+				duration: number,
+			) => {
+				tl.set(pulse, { motionPath: { path: wire, align: wire, alignOrigin: [0.5, 0.5], start: 0, end: 0 } }, at)
+					.to(wire, { attr: { 'stroke-opacity': 0.85 }, duration: 0.18 }, at)
+					.to(pulse, { opacity: 1, duration: 0.12 }, at)
+					.to(pulse, { motionPath: { path: wire, align: wire, alignOrigin: [0.5, 0.5] }, duration, ease: 'power1.inOut' }, at)
+					.to(pulse, { opacity: 0, duration: 0.15 }, at + duration - 0.12)
+					.to(wire, { attr: { 'stroke-opacity': 0.22 }, duration: 0.3 }, at + duration - 0.05);
+			};
+
+			const buildTimeline = () => {
+				const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+
+				const appDurations: Record<AppId, number> = { inventory: 0.6, pricing: 0.6, crm: 0.6, delivery: 0.6 };
+				const appStart = 1.5;
+				const appStagger = 1.0;
+
+				tl.addLabel('understand', 0)
+					.call(() => setStatus(engineStatus.understand), [], 'understand')
+					.call(() => setActiveStage(0), [], 'understand')
+					.to(emailEl, { boxShadow: '0 0 0 2px rgba(143,160,255,0.55), 0 18px 40px -18px rgba(0,0,0,0.55)', duration: 0.35 }, 'understand+=0.1')
+					.to(emailEl, { boxShadow: '0 18px 40px -18px rgba(0,0,0,0.55)', duration: 0.35 }, 'understand+=0.9');
+
+				addTravel(tl, intakePulse, intakeWire, 0.35, 0.65);
+
+				tl.to(coreRingEl, { scale: 1.25, opacity: 0.1, duration: 0.4, transformOrigin: '50% 50%' }, 'understand+=1.0')
+					.to(coreRingEl, { scale: 1, opacity: 0.4, duration: 0.01 }, 'understand+=1.42')
+					.addLabel('connect', appStart - 0.2)
+					.call(() => setActiveStage(1), [], 'connect');
+
+				const statusKeys: AppId[] = ['inventory', 'pricing', 'crm', 'delivery'];
+				appIds.forEach((id, index) => {
+					const at = appStart + index * appStagger;
+					const duration = appDurations[id];
+
+					tl.call(() => setStatus(engineStatus[statusKeys[index]]), [], at - 0.15);
+					addTravel(tl, appPulses[index], appWires[index], at, duration);
+
+					const app = apps[index];
+					const pending = app.querySelector<HTMLElement>('[data-ai-app-pending]');
+					const resolved = app.querySelector<HTMLElement>('[data-ai-app-resolved]');
+					const dot = app.querySelector<HTMLElement>('[data-ai-app-dot]');
+
+					tl.call(() => setActiveStage(index === 0 ? 1 : 2), [], at + duration * 0.4)
+						.to(pending, { opacity: 0, duration: 0.25 }, at + duration)
+						.to(resolved, { opacity: 1, y: 0, duration: 0.3 }, at + duration)
+						.call(() => dot?.style.setProperty('background-color', '#1a9e5c'), [], at + duration + 0.1);
+				});
+
+				const respondAt = appStart + appIds.length * appStagger + 0.3;
+
+				tl.addLabel('respond', respondAt)
+					.call(() => {
+						setStatus(engineStatus.respond);
+						setActiveStage(3);
+					}, [], 'respond');
+
+				addTravel(tl, responsePulse, responseWire, respondAt, 0.4);
+
+				tl.to(responseEl, { opacity: 1, y: 0, duration: 0.4 }, 'respond+=0.3')
+					.call(() => setStatus(engineStatus.done), [], 'respond+=0.75')
+					.addLabel('hold', 'respond+=1.0');
+
+				// Reset back to the loop's starting frame — everything fades
+				// out together so the repeat wraps without a visible jump.
+				tl.addLabel('reset', 'hold+=0.8')
+					.to(responseEl, { opacity: 0, y: 10, duration: 0.35 }, 'reset')
+					.call(() => setStatus(engineStatus.idle), [], 'reset');
+
+				apps.forEach((app) => {
+					const pending = app.querySelector<HTMLElement>('[data-ai-app-pending]');
+					const resolved = app.querySelector<HTMLElement>('[data-ai-app-resolved]');
+					const dot = app.querySelector<HTMLElement>('[data-ai-app-dot]');
+					tl.to(resolved, { opacity: 0, y: 4, duration: 0.3 }, 'reset')
+						.to(pending, { opacity: 1, duration: 0.3 }, 'reset+=0.1')
+						.call(() => dot?.style.setProperty('background-color', '#d6d6d6'), [], 'reset+=0.1');
+				});
+
+				tl.call(() => setActiveStage(0), [], 'reset+=0.4').to({}, { duration: 0.3 }, 'reset+=0.4');
+
+				return tl;
+			};
+
+			if (prefersReducedMotion) {
+				setStatus(engineStatus.done);
+				setActiveStage(3);
+				apps.forEach((app) => {
+					const pending = app.querySelector<HTMLElement>('[data-ai-app-pending]');
+					const resolved = app.querySelector<HTMLElement>('[data-ai-app-resolved]');
+					const dot = app.querySelector<HTMLElement>('[data-ai-app-dot]');
+					gsap.set(pending, { opacity: 0 });
+					gsap.set(resolved, { opacity: 1, y: 0 });
+					dot?.style.setProperty('background-color', '#1a9e5c');
+				});
+				gsap.set(responseEl, { opacity: 1, y: 0 });
+			} else {
+				// Driven by the showcase's tab-activation events instead of the
+				// section's own scroll visibility — the loop only runs while
+				// this is the selected tab (and that tab is in view).
+				const MY_SLUG = 'ai-integration';
+				const tl = buildTimeline();
+				let isActive = false;
+
+				// Manual .call() side effects (dot colours, pending/resolved
+				// swap) aren't undone by seeking the timeline backwards, so
+				// deactivating has to restore them explicitly.
+				const resetToIdle = () => {
+					tl.pause(0);
+					setStatus(engineStatus.idle);
+					setActiveStage(0);
+					gsap.set(coreRingEl, { scale: 1, opacity: 0.4 });
+					gsap.set(responseEl, { opacity: 0, y: 10 });
+					gsap.set([intakeWire, ...appWires, responseWire], { attr: { 'stroke-opacity': 0.22 } });
+					gsap.set([intakePulse, ...appPulses, responsePulse], { opacity: 0 });
+					apps.forEach((app) => {
+						const pending = app.querySelector<HTMLElement>('[data-ai-app-pending]');
+						const resolved = app.querySelector<HTMLElement>('[data-ai-app-resolved]');
+						const dot = app.querySelector<HTMLElement>('[data-ai-app-dot]');
+						gsap.set(pending, { opacity: 1 });
+						gsap.set(resolved, { opacity: 0, y: 4 });
+						dot?.style.setProperty('background-color', '#d6d6d6');
+					});
+				};
+
+				resetToIdle();
+
+				document.addEventListener('services:activate', (event) => {
+					const detail = (event as CustomEvent<{ slug: string }>).detail;
+					if (detail?.slug === MY_SLUG) {
+						isActive = true;
+						resetToIdle();
+						tl.play(0);
+					} else if (isActive) {
+						isActive = false;
+						resetToIdle();
+					}
+				});
+
+				document.addEventListener('services:pause', () => {
+					if (isActive) tl.pause();
+				});
+
+				document.addEventListener('services:resume', () => {
+					if (isActive) tl.resume();
+				});
+			}
+		}
+	}
+</script>

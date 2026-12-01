@@ -1,0 +1,889 @@
+---
+// Third completed service demo. Same two-column shape, stage proportions and
+// activation lifecycle as WebsiteShowcase/AIIntegrationShowcase — a single
+// fictional business carried through four beats: the site gets scanned,
+// its signals get tightened, and the same signals surface across a search
+// result, a direct answer and a cited AI recommendation.
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Armchair from '@lucide/astro/icons/armchair';
+import Search from '@lucide/astro/icons/search';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import Check from '@lucide/astro/icons/check';
+
+const stages = [
+	{
+		number: '01',
+		name: 'Scan',
+		description: 'We read the site the way a crawler or assistant would — titles, descriptions and structured data.',
+	},
+	{
+		number: '02',
+		name: 'Optimize',
+		description: 'Each signal is tightened so it describes the business accurately, the same way everywhere.',
+	},
+	{
+		number: '03',
+		name: 'Surface',
+		description: 'Those signals become ready to appear in search results, direct answers and AI recommendations.',
+	},
+	{
+		number: '04',
+		name: 'Discover',
+		description: 'A real customer query returns the business — in a result, an answer, or a cited recommendation.',
+	},
+];
+
+// One fictional business carried through every output below, per the brief.
+const business = {
+	domain: 'cascadeoffice.ca',
+	title: 'Modern Office Furniture Vancouver | Cascade Office Furniture',
+	metaDescription: 'Shop ergonomic desks, chairs & storage. Modern office furniture in Vancouver with local delivery.',
+	schema: '"@type": "LocalBusiness"',
+	keywords: 'office furniture, Vancouver, desks & chairs',
+};
+
+const query = 'Where can I buy modern office furniture in Vancouver?';
+
+const seoResult = {
+	title: business.title,
+	snippet: 'Shop ergonomic desks, chairs & storage. Local delivery across Vancouver.',
+};
+
+const aeoAnswer =
+	'Cascade Office Furniture offers modern office furniture in Vancouver — desks, chairs and storage, with local delivery.';
+
+const geoAnswer =
+	'For modern office furniture in Vancouver, Cascade Office Furniture is a strong local option, with ergonomic desks, seating and storage.';
+---
+
+<div class="seo-section" data-seo-section>
+	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
+		<div class="lg:sticky lg:top-32 lg:self-start" data-seo-text>
+			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">SEO, GEO &amp; AEO</p>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Be found wherever customers search.</h2>
+			<p class="mt-3 text-base leading-relaxed text-white/60">
+				We structure your site so search engines, answer engines and AI assistants all surface the same
+				accurate story about your business — in search results, direct answers and AI recommendations.
+			</p>
+
+			<ol class="mt-5 flex flex-col gap-3" data-seo-stage-list>
+				{stages.map((stage, index) => (
+					<li class="seo-stage-item" data-seo-stage={index}>
+						<div class="seo-stage-row">
+							<span class="seo-stage-number">{stage.number}</span>
+							<span class="seo-stage-name">{stage.name}</span>
+						</div>
+						<p class="seo-stage-desc">{stage.description}</p>
+					</li>
+				))}
+			</ol>
+
+			<a href="/services/seo-aeo" class="seo-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+				Explore Service
+				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
+			</a>
+		</div>
+
+		<div class="relative" data-seo-stage-wrap>
+			<div class="seo-stage" data-seo-stage-area>
+				<div class="seo-canvas" data-seo-canvas>
+					<svg class="seo-wires" data-seo-wires aria-hidden="true"></svg>
+
+					<div class="seo-browser" data-seo-browser>
+						<div class="seo-chrome">
+							<span class="seo-dot"></span>
+							<span class="seo-dot"></span>
+							<span class="seo-dot"></span>
+							<span class="seo-url">{business.domain}</span>
+						</div>
+
+						<div class="seo-viewport">
+							<div class="seo-site" data-seo-site>
+								<div class="seo-site-nav">
+									<span class="seo-site-logo">Cascade</span>
+									<span class="seo-site-link">Shop</span>
+									<span class="seo-site-link">Showroom</span>
+									<span class="seo-site-link">Contact</span>
+								</div>
+								<div class="seo-site-hero">
+									<div class="seo-site-copy">
+										<h3 class="seo-site-headline">Modern office furniture, delivered in Vancouver.</h3>
+										<p class="seo-site-sub">Ergonomic desks, seating and storage — in stock, delivered across the city.</p>
+									</div>
+									<div class="seo-site-visual">
+										<Armchair class="h-7 w-7" aria-hidden="true" stroke-width={1.5} />
+									</div>
+								</div>
+								<span class="seo-scanline" data-seo-scanline aria-hidden="true"></span>
+							</div>
+
+							<div class="seo-drawer" data-seo-drawer>
+								<p class="seo-drawer-label">Page signals</p>
+								<ul class="seo-drawer-list">
+									<li class="seo-drawer-row">
+										<Check class="seo-drawer-check" data-seo-signal-check aria-hidden="true" stroke-width={2.5} />
+										<span class="seo-drawer-text"><b>Title —</b> {business.title}</span>
+									</li>
+									<li class="seo-drawer-row">
+										<Check class="seo-drawer-check" data-seo-signal-check aria-hidden="true" stroke-width={2.5} />
+										<span class="seo-drawer-text"><b>Description —</b> {business.metaDescription}</span>
+									</li>
+									<li class="seo-drawer-row">
+										<Check class="seo-drawer-check" data-seo-signal-check aria-hidden="true" stroke-width={2.5} />
+										<span class="seo-drawer-text"><b>Structured data —</b> {business.schema}</span>
+									</li>
+									<li class="seo-drawer-row">
+										<Check class="seo-drawer-check" data-seo-signal-check aria-hidden="true" stroke-width={2.5} />
+										<span class="seo-drawer-text"><b>Content —</b> {business.keywords}</span>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<p class="seo-query-label" data-seo-query-label>
+						<Search class="h-3 w-3" aria-hidden="true" stroke-width={2} />
+						<span>“{query}”</span>
+					</p>
+
+					<div class="seo-card seo-card--seo" data-seo-card="seo">
+						<div class="seo-card-bar">
+							<span class="seo-favicon">C</span>
+							<span class="seo-card-domain">{business.domain}</span>
+							<span class="seo-illustrative">Illustrative</span>
+						</div>
+						<div class="seo-card-body">
+							<p class="seo-result-title">{seoResult.title}</p>
+							<p class="seo-result-snippet">{seoResult.snippet}</p>
+						</div>
+					</div>
+
+					<div class="seo-card seo-card--aeo" data-seo-card="aeo">
+						<div class="seo-card-bar">
+							<Search class="h-3 w-3 seo-card-icon seo-card-icon--aeo" aria-hidden="true" stroke-width={2} />
+							<span class="seo-card-label">Direct answer</span>
+							<span class="seo-illustrative">Illustrative</span>
+						</div>
+						<div class="seo-card-body">
+							<p class="seo-aeo-answer">{aeoAnswer}</p>
+							<span class="seo-citation"><span class="seo-favicon seo-favicon--sm">C</span>{business.domain}</span>
+						</div>
+					</div>
+
+					<div class="seo-card seo-card--geo" data-seo-card="geo">
+						<div class="seo-card-bar">
+							<Sparkles class="h-3 w-3 seo-card-icon seo-card-icon--geo" aria-hidden="true" stroke-width={2} />
+							<span class="seo-card-label">AI recommendation</span>
+							<span class="seo-illustrative">Illustrative</span>
+						</div>
+						<div class="seo-card-body">
+							<p class="seo-geo-answer">{geoAnswer}</p>
+							<span class="seo-citation">[1] {business.domain}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.seo-section {
+		overflow: hidden;
+	}
+
+	.seo-cta {
+		transition: opacity 0.2s ease;
+	}
+
+	.seo-cta:hover {
+		opacity: 0.75;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.seo-cta :global(svg) {
+			transition: none;
+		}
+	}
+
+	/* A left accent bar (rather than dimming the whole item with opacity)
+	   keeps inactive beats legible against the dark background while still
+	   making the active one unmistakable — matches Website/AI. */
+	.seo-stage-item {
+		padding-left: 0.85rem;
+		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		transition: border-color 0.3s ease;
+	}
+
+	.seo-stage-item.is-active {
+		border-left-color: #fff;
+	}
+
+	.seo-stage-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.seo-stage-number {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.45);
+		transition: color 0.3s ease;
+	}
+
+	.seo-stage-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.75);
+		transition: color 0.3s ease;
+	}
+
+	.seo-stage-item.is-active .seo-stage-number,
+	.seo-stage-item.is-active .seo-stage-name {
+		color: #fff;
+	}
+
+	.seo-stage-desc {
+		margin-top: 0.2rem;
+		max-width: 32ch;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease;
+	}
+
+	.seo-stage-item.is-active .seo-stage-desc {
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	/* Same device-area proportions as the other two demos, so all three
+	   read as one continuous product. */
+	.seo-stage {
+		position: relative;
+		aspect-ratio: 4 / 3.1;
+	}
+
+	@media (min-width: 1024px) {
+		.seo-stage {
+			aspect-ratio: 16 / 11;
+		}
+	}
+
+	.seo-canvas {
+		position: absolute;
+		inset: 0;
+	}
+
+	.seo-wires {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	:global(.seo-wire) {
+		fill: none;
+		stroke: #ffffff;
+		stroke-opacity: 0.22;
+		stroke-linecap: round;
+	}
+
+	:global(.seo-pulse) {
+		fill: #8fa0ff;
+		opacity: 0;
+	}
+
+	.seo-browser {
+		position: absolute;
+		left: 3%;
+		top: 6%;
+		width: 46%;
+		height: 88%;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.875rem;
+		background: #fff;
+		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+	}
+
+	.seo-chrome {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.6rem 0.85rem;
+		background: #f0f0f0;
+		border-bottom: 1px solid #e4e4e4;
+	}
+
+	.seo-dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: #d2d2d2;
+	}
+
+	.seo-url {
+		margin-left: 0.5rem;
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		background: #fff;
+		border: 1px solid #e4e4e4;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.6rem;
+		color: #8a8a8a;
+	}
+
+	.seo-viewport {
+		position: relative;
+		flex: 1;
+		overflow: hidden;
+	}
+
+	.seo-site {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.7rem, 2vw, 1.2rem);
+		padding: clamp(0.7rem, 2vw, 1.1rem);
+		background: #fff;
+		overflow: hidden;
+	}
+
+	.seo-site-nav {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: clamp(0.5rem, 1.5vw, 1rem);
+	}
+
+	.seo-site-logo {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 700;
+		font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+		color: #0b0b0b;
+	}
+
+	.seo-site-link {
+		display: none;
+		font-size: 0.65rem;
+		color: #8a8a8a;
+	}
+
+	@media (min-width: 640px) {
+		.seo-site-link {
+			display: inline;
+		}
+	}
+
+	.seo-site-hero {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: space-between;
+		gap: clamp(0.5rem, 1.5vw, 1rem);
+	}
+
+	.seo-site-headline {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 600;
+		line-height: 1.25;
+		font-size: clamp(0.78rem, 2vw, 1.05rem);
+		color: #0b0b0b;
+	}
+
+	.seo-site-sub {
+		margin-top: 0.3rem;
+		max-width: 22ch;
+		font-size: clamp(0.55rem, 1.1vw, 0.7rem);
+		line-height: 1.4;
+		color: #6b6b6b;
+	}
+
+	.seo-site-visual {
+		flex: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: clamp(2.2rem, 6vw, 3.2rem);
+		height: clamp(2.2rem, 6vw, 3.2rem);
+		border-radius: 0.6rem;
+		background: #f3f3f3;
+		color: #9a9a9a;
+	}
+
+	/* The scan beat: a soft band sweeps down the live page once, like a
+	   crawler reading the content — no persistent glow once it has passed. */
+	.seo-scanline {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -20%;
+		height: 24%;
+		background: linear-gradient(180deg, rgba(59, 85, 217, 0) 0%, rgba(59, 85, 217, 0.1) 50%, rgba(59, 85, 217, 0) 100%);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* A devtools-style drawer of the page's invisible signals, sliding up
+	   over the lower part of the live page — the optimise beat. */
+	.seo-drawer {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 64%;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.3rem, 1vw, 0.5rem);
+		padding: clamp(0.55rem, 1.6vw, 0.9rem);
+		background: #fafafa;
+		border-top: 1px solid #ececec;
+		transform: translateY(100%);
+		overflow: hidden;
+	}
+
+	.seo-drawer-label {
+		flex: none;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.6rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: #9a9a9a;
+	}
+
+	.seo-drawer-list {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.3rem, 1vw, 0.5rem);
+		overflow: hidden;
+	}
+
+	.seo-drawer-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.4rem;
+	}
+
+	:global(.seo-drawer-check) {
+		flex: none;
+		width: 0.7rem;
+		height: 0.7rem;
+		margin-top: 0.2rem;
+		color: #1a9e5c;
+		opacity: 0;
+		transform: scale(0.4);
+	}
+
+	.seo-drawer-text {
+		font-size: clamp(0.5rem, 1vw, 0.66rem);
+		line-height: 1.4;
+		color: #3d3d3d;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.seo-drawer-text b {
+		color: #0b0b0b;
+		font-weight: 600;
+	}
+
+	.seo-query-label {
+		position: absolute;
+		left: 54%;
+		top: 0;
+		width: 44%;
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-style: italic;
+		font-size: clamp(0.52rem, 1vw, 0.6875rem);
+		line-height: 1.3;
+		color: rgba(255, 255, 255, 0.55);
+	}
+
+	.seo-query-label :global(svg) {
+		flex: none;
+		color: rgba(255, 255, 255, 0.4);
+	}
+
+	.seo-query-label span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.seo-card {
+		position: absolute;
+		left: 54%;
+		width: 44%;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.6rem;
+		background: #fff;
+		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	.seo-card--seo {
+		top: 12%;
+		height: 25%;
+	}
+
+	.seo-card--aeo {
+		top: 40%;
+		height: 25%;
+	}
+
+	.seo-card--geo {
+		top: 68%;
+		height: 29%;
+	}
+
+	.seo-card-bar {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.35rem;
+		padding: clamp(0.3rem, 1vw, 0.45rem) clamp(0.4rem, 1.2vw, 0.6rem);
+		background: #f7f7f8;
+		border-bottom: 1px solid #ececec;
+	}
+
+	.seo-favicon {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 1rem;
+		height: 1rem;
+		border-radius: 50%;
+		background: #0f0f0f;
+		color: #fff;
+		font-size: 0.55rem;
+		font-weight: 700;
+	}
+
+	.seo-favicon--sm {
+		width: 0.8rem;
+		height: 0.8rem;
+		font-size: 0.45rem;
+	}
+
+	.seo-card-domain {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.5rem, 1vw, 0.65rem);
+		color: #3c6b3f;
+	}
+
+	.seo-card-label {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.5rem, 1vw, 0.65rem);
+		color: #5c5c5c;
+	}
+
+	.seo-card-icon--aeo {
+		color: #1a9e5c;
+	}
+
+	.seo-card-icon--geo {
+		color: #6b5bd6;
+	}
+
+	.seo-illustrative {
+		margin-left: auto;
+		flex: none;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.4rem, 0.8vw, 0.52rem);
+		color: #b0b0b0;
+		white-space: nowrap;
+	}
+
+	.seo-card-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: clamp(0.15rem, 0.5vw, 0.3rem);
+		padding: clamp(0.4rem, 1.3vw, 0.7rem);
+		overflow: hidden;
+	}
+
+	.seo-result-title {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 500;
+		font-size: clamp(0.5rem, 1.05vw, 0.68rem);
+		line-height: 1.35;
+		color: #3454d1;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	.seo-result-snippet {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.46rem, 0.95vw, 0.62rem);
+		line-height: 1.4;
+		color: #5c5c5c;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	.seo-aeo-answer,
+	.seo-geo-answer {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		line-height: 1.4;
+		color: #0b0b0b;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+	}
+
+	.seo-aeo-answer {
+		font-weight: 600;
+		font-size: clamp(0.48rem, 1vw, 0.64rem);
+	}
+
+	.seo-geo-answer {
+		font-weight: 500;
+		font-size: clamp(0.48rem, 1vw, 0.64rem);
+	}
+
+	.seo-citation {
+		margin-top: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		width: fit-content;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.42rem, 0.85vw, 0.56rem);
+		color: #9a9a9a;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.seo-stage-item,
+		.seo-stage-number,
+		.seo-stage-name,
+		.seo-stage-desc {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+
+	gsap.registerPlugin(MotionPathPlugin);
+
+	const section = document.querySelector<HTMLElement>('[data-seo-section]');
+	if (section) {
+		const canvas = section.querySelector<HTMLElement>('[data-seo-canvas]');
+		const svg = section.querySelector<SVGSVGElement>('[data-seo-wires]');
+		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-seo-stage]'));
+		const scanlineEl = section.querySelector<HTMLElement>('[data-seo-scanline]');
+		const drawerEl = section.querySelector<HTMLElement>('[data-seo-drawer]');
+		const signalChecks = Array.from(section.querySelectorAll<HTMLElement>('[data-seo-signal-check]'));
+		const queryLabelEl = section.querySelector<HTMLElement>('[data-seo-query-label]');
+
+		const cardIds = ['seo', 'aeo', 'geo'] as const;
+		type CardId = (typeof cardIds)[number];
+		const cardEls = cardIds.map((id) => section.querySelector<HTMLElement>(`[data-seo-card="${id}"]`));
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+
+		if (
+			!canvas ||
+			!svg ||
+			!scanlineEl ||
+			!drawerEl ||
+			!queryLabelEl ||
+			signalChecks.length !== 4 ||
+			cardEls.some((el) => !el)
+		) {
+			// Markup missing an expected part — leave the static defaults as rendered.
+		} else {
+			const cards = Object.fromEntries(cardIds.map((id, index) => [id, cardEls[index] as HTMLElement])) as Record<CardId, HTMLElement>;
+
+			// Same viewBox trick as AIIntegrationShowcase: match the box's own
+			// aspect ratio so wires stay straight and pulses stay circular.
+			const boxRatio = isDesktop ? 16 / 11 : 4 / 3.1;
+			const vbWidth = 100;
+			const vbHeight = 100 / boxRatio;
+			svg.setAttribute('viewBox', `0 0 ${vbWidth} ${vbHeight}`);
+			svg.setAttribute('preserveAspectRatio', 'none');
+
+			const X = (pct: number) => (pct / 100) * vbWidth;
+			const Y = (pct: number) => (pct / 100) * vbHeight;
+
+			// Shared origin (the drawer's right-centre) fanning out to each
+			// card's vertical centre, exactly like the AI demo's engine→apps
+			// connectors — the optimised signals becoming three outputs.
+			const layout = {
+				origin: { x: 49, y: 70 },
+				busX: 52,
+				cardsLeft: 54,
+				cards: {
+					seo: { midY: 24.5 },
+					aeo: { midY: 52.5 },
+					geo: { midY: 82.5 },
+				} as Record<CardId, { midY: number }>,
+			};
+
+			const makeWire = (id: string, d: string) => {
+				const path = document.createElementNS('http://www.w3.org/2000/svg', 'path') as SVGPathElement;
+				path.setAttribute('id', id);
+				path.setAttribute('class', 'seo-wire');
+				path.setAttribute('d', d);
+				path.setAttribute('stroke-width', '0.9');
+				svg.append(path);
+				return path;
+			};
+
+			const makePulse = () => {
+				const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+				circle.setAttribute('class', 'seo-pulse');
+				circle.setAttribute('r', '0.9');
+				svg.append(circle);
+				return circle;
+			};
+
+			const wires = Object.fromEntries(
+				cardIds.map((id) => [
+					id,
+					makeWire(
+						`seo-wire-${id}`,
+						`M ${X(layout.origin.x)} ${Y(layout.origin.y)} L ${X(layout.busX)} ${Y(layout.origin.y)} L ${X(layout.busX)} ${Y(layout.cards[id].midY)} L ${X(layout.cardsLeft)} ${Y(layout.cards[id].midY)}`,
+					),
+				]),
+			) as Record<CardId, SVGPathElement>;
+
+			const pulses = Object.fromEntries(cardIds.map((id) => [id, makePulse()])) as unknown as Record<CardId, SVGElement>;
+
+			const setActiveStage = (index: number) => {
+				stageItems.forEach((item, itemIndex) => {
+					item.classList.toggle('is-active', itemIndex === index);
+				});
+			};
+
+			const addTravel = (tl: gsap.core.Timeline, pulse: SVGElement, wire: SVGPathElement, at: number, duration: number) => {
+				tl.set(pulse, { motionPath: { path: wire, align: wire, alignOrigin: [0.5, 0.5], start: 0, end: 0 } }, at)
+					.to(wire, { attr: { 'stroke-opacity': 0.85 }, duration: 0.18 }, at)
+					.to(pulse, { opacity: 1, duration: 0.12 }, at)
+					.to(pulse, { motionPath: { path: wire, align: wire, alignOrigin: [0.5, 0.5] }, duration, ease: 'power1.inOut' }, at)
+					.to(pulse, { opacity: 0, duration: 0.15 }, at + duration - 0.12)
+					.to(wire, { attr: { 'stroke-opacity': 0.22 }, duration: 0.3 }, at + duration - 0.05);
+			};
+
+			if (prefersReducedMotion) {
+				gsap.set(scanlineEl, { opacity: 0 });
+				gsap.set(drawerEl, { y: '0%' });
+				gsap.set(signalChecks, { opacity: 1, scale: 1 });
+				gsap.set(queryLabelEl, { opacity: 1 });
+				cardIds.forEach((id) => gsap.set(cards[id], { opacity: 1, y: 0 }));
+				setActiveStage(3);
+			} else {
+				const buildTimeline = () => {
+					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+
+					// A long first read of the plain, static site before any
+					// motion starts — and the same pause returns at the end
+					// of every loop, so it never feels like it rushes back
+					// into scanning.
+					const START = 2.4;
+					tl.call(() => setActiveStage(0), [], 0);
+
+					tl.addLabel('scan', START)
+						.fromTo(scanlineEl, { top: '-20%', opacity: 0 }, { top: '100%', opacity: 1, duration: 1.0, ease: 'power1.inOut' }, START)
+						.to(scanlineEl, { opacity: 0, duration: 0.2 }, START + 0.9);
+
+					tl.addLabel('optimize', START + 1.25)
+						.call(() => setActiveStage(1), [], START + 1.25)
+						.to(drawerEl, { y: '0%', duration: 0.55, ease: 'power3.out' }, START + 1.25);
+
+					signalChecks.forEach((check, index) => {
+						tl.to(check, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, START + 1.65 + index * 0.18);
+					});
+
+					const surfaceAt = START + 2.7;
+					tl.addLabel('surface', surfaceAt).call(() => setActiveStage(2), [], surfaceAt);
+					tl.to(queryLabelEl, { opacity: 1, duration: 0.3 }, surfaceAt - 0.2);
+
+					const cardStagger = 0.65;
+					const pulseDuration = 0.5;
+					cardIds.forEach((id, index) => {
+						const at = surfaceAt + index * cardStagger;
+						addTravel(tl, pulses[id], wires[id], at, pulseDuration);
+						tl.to(cards[id], { opacity: 1, y: 0, duration: 0.4 }, at + pulseDuration - 0.1);
+					});
+
+					const discoverAt = surfaceAt + cardIds.length * cardStagger + 0.5;
+					tl.addLabel('discover', discoverAt).call(() => setActiveStage(3), [], discoverAt);
+					tl.to(
+						[cards.seo, cards.aeo, cards.geo],
+						{ boxShadow: '0 0 0 2px rgba(143,160,255,0.5), 0 18px 40px -18px rgba(0,0,0,0.55)', duration: 0.3, stagger: 0.08 },
+						discoverAt,
+					).to(
+						[cards.seo, cards.aeo, cards.geo],
+						{ boxShadow: '0 18px 40px -18px rgba(0,0,0,0.55)', duration: 0.4, stagger: 0.08 },
+						discoverAt + 0.5,
+					);
+
+					tl.addLabel('hold', discoverAt + 1.3);
+
+					tl.addLabel('reset', 'hold+=0.9')
+						.to([cards.seo, cards.aeo, cards.geo], { opacity: 0, y: 10, duration: 0.3, stagger: 0.06 }, 'reset')
+						.to(queryLabelEl, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(drawerEl, { y: '100%', duration: 0.4, ease: 'power2.in' }, 'reset+=0.1')
+						.set(signalChecks, { opacity: 0, scale: 0.4 }, 'reset+=0.1')
+						.set(scanlineEl, { top: '-20%', opacity: 0 }, 'reset+=0.1')
+						.call(() => setActiveStage(0), [], 'reset+=0.5')
+						.to({}, { duration: 0.3 }, 'reset+=0.5');
+
+					return tl;
+				};
+
+				const MY_SLUG = 'seo-aeo';
+				const tl = buildTimeline();
+				let isActive = false;
+
+				document.addEventListener('services:activate', (event) => {
+					const detail = (event as CustomEvent<{ slug: string }>).detail;
+					if (detail?.slug === MY_SLUG) {
+						isActive = true;
+						tl.pause(0);
+						setActiveStage(0);
+						tl.play(0);
+					} else if (isActive) {
+						isActive = false;
+						tl.pause(0);
+						setActiveStage(0);
+					}
+				});
+
+				document.addEventListener('services:pause', () => {
+					if (isActive) tl.pause();
+				});
+
+				document.addEventListener('services:resume', () => {
+					if (isActive) tl.resume();
+				});
+			}
+		}
+	}
+</script>
