@@ -1,0 +1,709 @@
+---
+import { allServices } from '../../data/services';
+
+// Reuses three real service names for the mocked-up feature cards instead of
+// lorem ipsum — the "design" stage is a condensed stand-in for this actual
+// site, not a generic template screenshot.
+const featureCards = allServices.slice(0, 3).map((service) => ({
+	title: service.title,
+	blurb: service.blurb,
+}));
+
+const stages = [
+	{
+		number: '01',
+		name: 'Wireframe',
+		description: 'We map structure, hierarchy, and flow first — before a single pixel is styled.',
+	},
+	{
+		number: '02',
+		name: 'Design',
+		description: 'Brand colour, type, and imagery bring that structure to life, true to your identity.',
+	},
+	{
+		number: '03',
+		name: 'Code',
+		description: 'Every screen ships as real, maintainable Astro and TypeScript — not a static mockup.',
+	},
+	{
+		number: '04',
+		name: 'Responsive',
+		description: 'The same build adapts to any device, so it looks considered everywhere, not just on desktop.',
+	},
+];
+
+// Astro frontmatter syntax, not JSX — this is what the site is actually
+// built with, so the "code" stage stays honest about the stack.
+const codeLines = [
+	'---',
+	"import Hero from './Hero.astro';",
+	"import Services from './Services.astro';",
+	'---',
+	'<Layout title="Attribute">',
+	'  <Hero />',
+	'  <Services />',
+	'  <Contact />',
+	'</Layout>',
+];
+---
+
+<section class="ws-section bg-[#0b0b0b] py-24 sm:py-32" data-ws-section>
+	<div class="mx-auto max-w-7xl px-6 lg:px-8">
+		<div class="grid gap-16 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-20">
+			<div class="lg:sticky lg:top-32 lg:self-start" data-ws-text>
+				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Website &amp; App Development</p>
+				<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From blueprint to launch</h2>
+				<p class="mt-4 text-base leading-relaxed text-white/60">
+					One build takes your site from structure to a fully coded, responsive product — no separate
+					vendors, and nothing lost in translation between design and code.
+				</p>
+
+				<ol class="mt-10 flex flex-col gap-6" data-ws-stage-list>
+					{stages.map((stage, index) => (
+						<li class="ws-stage-item" data-ws-stage={index}>
+							<div class="ws-stage-row">
+								<span class="ws-stage-number">{stage.number}</span>
+								<span class="ws-stage-name">{stage.name}</span>
+							</div>
+							<p class="ws-stage-desc">{stage.description}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<div class="relative" data-ws-stage-wrap>
+				<div class="ws-stage" data-ws-stage-area>
+					<div class="ws-browser" data-ws-browser>
+						<div class="ws-chrome">
+							<span class="ws-dot"></span>
+							<span class="ws-dot"></span>
+							<span class="ws-dot"></span>
+							<span class="ws-url">attribute.solutions</span>
+						</div>
+
+						<div class="ws-viewport">
+							<div class="ws-page ws-page--wire" data-ws-wireframe aria-hidden="true">
+								<div class="ws-nav">
+									<span class="ws-wire-block ws-wire-block--logo"></span>
+									<span class="ws-wire-line"></span>
+									<span class="ws-wire-line"></span>
+									<span class="ws-wire-line"></span>
+									<span class="ws-wire-pill"></span>
+								</div>
+								<div class="ws-hero">
+									<span class="ws-wire-line ws-wire-line--wide"></span>
+									<span class="ws-wire-line ws-wire-line--wide"></span>
+									<span class="ws-wire-line ws-wire-line--short"></span>
+									<span class="ws-wire-pill ws-wire-pill--cta"></span>
+								</div>
+								<div class="ws-grid-row">
+									<span class="ws-wire-card"></span>
+									<span class="ws-wire-card"></span>
+									<span class="ws-wire-card"></span>
+								</div>
+								<span class="ws-wire-line ws-wire-line--footer"></span>
+							</div>
+
+							<div class="ws-page ws-page--design" data-ws-design aria-hidden="true">
+								<div class="ws-nav">
+									<span class="ws-design-logo">Attribute</span>
+									<span class="ws-design-link">Services</span>
+									<span class="ws-design-link">Work</span>
+									<span class="ws-design-link">Contact</span>
+									<span class="ws-design-pill">Get a quote</span>
+								</div>
+								<div class="ws-hero">
+									<h3 class="ws-design-headline">Websites built to convert.</h3>
+									<p class="ws-design-sub">Premium, fast, and easy to keep moving after launch.</p>
+									<span class="ws-design-pill ws-design-pill--cta">Start a project</span>
+								</div>
+								<div class="ws-grid-row">
+									{featureCards.map((card) => (
+										<div class="ws-design-card">
+											<span class="ws-design-card-title">{card.title}</span>
+											<span class="ws-design-card-blurb">{card.blurb}</span>
+										</div>
+									))}
+								</div>
+								<span class="ws-design-footer">attribute.solutions</span>
+							</div>
+
+							<div class="ws-code" data-ws-code aria-hidden="true">
+								<div class="ws-code-bar">
+									<span class="ws-code-dot"></span>
+									<span class="ws-code-dot"></span>
+									<span class="ws-code-dot"></span>
+									<span class="ws-code-filename">index.astro</span>
+								</div>
+								<div class="ws-code-body">
+									{codeLines.map((line, index) => (
+										<div class="ws-code-line">
+											<span class="ws-code-ln">{index + 1}</span>
+											<span class="ws-code-text" data-full={line}></span>
+										</div>
+									))}
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="ws-phone" data-ws-phone>
+						<div class="ws-phone-notch"></div>
+						<div class="ws-phone-screen">
+							<div class="ws-page ws-page--mobile" aria-hidden="true">
+								<div class="ws-mobile-nav">
+									<span class="ws-design-logo">Attribute</span>
+									<span class="ws-mobile-menu"><span></span><span></span><span></span></span>
+								</div>
+								<h3 class="ws-mobile-headline">Websites built to convert.</h3>
+								<span class="ws-design-pill ws-design-pill--cta">Start a project</span>
+								{featureCards.map((card) => (
+									<div class="ws-design-card ws-design-card--mobile">
+										<span class="ws-design-card-title">{card.title}</span>
+									</div>
+								))}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.ws-section {
+		overflow: hidden;
+	}
+
+	.ws-stage-item {
+		opacity: 0.4;
+		transition: opacity 0.4s ease;
+	}
+
+	.ws-stage-item.is-active {
+		opacity: 1;
+	}
+
+	.ws-stage-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.ws-stage-number {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.4);
+	}
+
+	.ws-stage-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		color: #fff;
+	}
+
+	.ws-stage-desc {
+		margin-top: 0.4rem;
+		margin-left: 1.95rem;
+		max-width: 30ch;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: rgba(255, 255, 255, 0.55);
+	}
+
+	/* The device area: a bright "product" floating on the section's dark
+	   background, with a smaller phone mockup anchored to its corner for the
+	   final "Responsive" beat. */
+	.ws-stage {
+		position: relative;
+		aspect-ratio: 4 / 3.1;
+	}
+
+	@media (min-width: 1024px) {
+		.ws-stage {
+			aspect-ratio: 16 / 11;
+		}
+	}
+
+	.ws-browser {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.875rem;
+		background: #fff;
+		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+		transform-origin: 50% 50%;
+	}
+
+	.ws-chrome {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.7rem 1rem;
+		background: #f0f0f0;
+		border-bottom: 1px solid #e4e4e4;
+	}
+
+	.ws-dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: #d2d2d2;
+	}
+
+	.ws-url {
+		margin-left: 0.6rem;
+		padding: 0.2rem 0.75rem;
+		border-radius: 999px;
+		background: #fff;
+		border: 1px solid #e4e4e4;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.6875rem;
+		color: #8a8a8a;
+	}
+
+	.ws-viewport {
+		position: relative;
+		flex: 1;
+		overflow: hidden;
+	}
+
+	.ws-page {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.65rem, 2.2vw, 1.5rem);
+		padding: clamp(1rem, 3vw, 2.25rem);
+	}
+
+	.ws-page--wire {
+		background: #fafafa;
+		background-image: repeating-linear-gradient(to right, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 8.33%);
+	}
+
+	.ws-page--design {
+		background: #ffffff;
+		opacity: 0;
+	}
+
+	.ws-nav {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: clamp(0.6rem, 2vw, 1.5rem);
+	}
+
+	.ws-wire-block {
+		display: block;
+		border-radius: 0.2rem;
+		background: #d8d8d8;
+	}
+
+	.ws-wire-block--logo {
+		width: 2.2rem;
+		height: 0.6rem;
+	}
+
+	.ws-wire-line {
+		display: block;
+		height: 0.45rem;
+		width: 1.6rem;
+		border-radius: 999px;
+		background: #ddd;
+	}
+
+	.ws-wire-line--wide {
+		width: 70%;
+		height: clamp(0.5rem, 1.6vw, 0.85rem);
+	}
+
+	.ws-wire-line--short {
+		width: 40%;
+		height: 0.5rem;
+		margin-top: 0.1rem;
+	}
+
+	.ws-wire-line--footer {
+		width: 30%;
+		margin-top: auto;
+	}
+
+	.ws-wire-pill {
+		margin-left: auto;
+		width: 3.4rem;
+		height: 1.1rem;
+		border-radius: 999px;
+		border: 1.5px dashed #c6c6c6;
+		flex: none;
+	}
+
+	.ws-wire-pill--cta {
+		margin-left: 0;
+		margin-top: 0.4rem;
+		width: 6rem;
+	}
+
+	.ws-hero {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding-top: clamp(0.5rem, 2vw, 1.25rem);
+	}
+
+	.ws-grid-row {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(0.5rem, 1.6vw, 1rem);
+	}
+
+	.ws-wire-card {
+		aspect-ratio: 4 / 3;
+		border-radius: 0.3rem;
+		border: 1.5px dashed #d2d2d2;
+		background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 10px);
+	}
+
+	/* Design stage: real brand type/colour, same geometry as the wireframe
+	   above so the swap reads as one layout filling in, not a new page. */
+	.ws-design-logo {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 700;
+		font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+		color: #0b0b0b;
+	}
+
+	.ws-design-link {
+		display: none;
+		font-size: 0.8rem;
+		color: #6b6b6b;
+	}
+
+	@media (min-width: 640px) {
+		.ws-design-link {
+			display: inline;
+		}
+	}
+
+	.ws-design-pill {
+		margin-left: auto;
+		flex: none;
+		padding: 0.4rem 0.9rem;
+		border-radius: 999px;
+		background: #0b0b0b;
+		color: #fff;
+		font-size: 0.7rem;
+		font-weight: 600;
+	}
+
+	.ws-design-pill--cta {
+		margin-left: 0;
+		margin-top: 0.6rem;
+		width: fit-content;
+		padding: 0.5rem 1.1rem;
+		font-size: 0.75rem;
+	}
+
+	.ws-design-headline {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.1;
+		font-size: clamp(1.1rem, 3.4vw, 2rem);
+		color: #0b0b0b;
+	}
+
+	.ws-design-sub {
+		max-width: 26ch;
+		font-size: clamp(0.7rem, 1.4vw, 0.875rem);
+		line-height: 1.5;
+		color: #6b6b6b;
+	}
+
+	.ws-design-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding: clamp(0.6rem, 1.6vw, 1rem);
+		border-radius: 0.6rem;
+		background: #f7f7f7;
+	}
+
+	.ws-design-card-title {
+		font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+		font-weight: 600;
+		color: #0b0b0b;
+	}
+
+	.ws-design-card-blurb {
+		font-size: clamp(0.6rem, 1.1vw, 0.7rem);
+		line-height: 1.4;
+		color: #8a8a8a;
+	}
+
+	.ws-design-footer {
+		margin-top: auto;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.65rem;
+		color: #b0b0b0;
+	}
+
+	/* Code stage: the dark editor panel, matching the Services section's
+	   own code-preview styling so the two feel like one product. */
+	.ws-code {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 62%;
+		display: flex;
+		flex-direction: column;
+		background: #0b0b0c;
+		transform: translateX(100%);
+		box-shadow: -24px 0 50px -20px rgba(0, 0, 0, 0.4);
+	}
+
+	.ws-code-bar {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.65rem 0.9rem;
+		background: #161617;
+	}
+
+	.ws-code-dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: #4a4a4b;
+	}
+
+	.ws-code-filename {
+		margin-left: 0.5rem;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.6875rem;
+		color: #9a9a9a;
+	}
+
+	.ws-code-body {
+		flex: 1;
+		overflow: hidden;
+		padding: clamp(0.6rem, 2vw, 1rem);
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: clamp(0.6rem, 1.3vw, 0.75rem);
+		line-height: 1.7;
+	}
+
+	.ws-code-line {
+		position: relative;
+		padding-left: 2.1em;
+		white-space: pre;
+	}
+
+	.ws-code-ln {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1.6em;
+		color: #58585a;
+		text-align: right;
+	}
+
+	.ws-code-text {
+		color: #e2e2e3;
+	}
+
+	/* The phone mockup for the final "Responsive" beat — tucked at the
+	   browser's corner, scaled/faded in rather than resizing the browser
+	   itself, so two real devices sit side by side at the end. */
+	.ws-phone {
+		position: absolute;
+		right: clamp(-0.5rem, -2vw, 0.5rem);
+		bottom: clamp(-1.5rem, -4vw, -1rem);
+		width: clamp(5.5rem, 17vw, 8.5rem);
+		aspect-ratio: 9 / 19.5;
+		padding: 0.45rem 0.4rem;
+		border-radius: 1.6rem;
+		background: #111;
+		box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+		opacity: 0;
+		transform: translateY(1.5rem) scale(0.85);
+		transform-origin: 90% 100%;
+	}
+
+	.ws-phone-notch {
+		position: absolute;
+		top: 0.45rem;
+		left: 50%;
+		width: 36%;
+		height: 0.4rem;
+		border-radius: 999px;
+		background: #000;
+		transform: translateX(-50%);
+	}
+
+	.ws-phone-screen {
+		position: relative;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 1.25rem;
+		background: #fff;
+	}
+
+	.ws-page--mobile {
+		position: relative;
+		gap: 0.5rem;
+		padding: 0.85rem 0.6rem 0.6rem;
+	}
+
+	.ws-mobile-nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.ws-mobile-menu {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.ws-mobile-menu span {
+		width: 0.85rem;
+		height: 0.12rem;
+		background: #0b0b0b;
+	}
+
+	.ws-mobile-headline {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 600;
+		font-size: 0.7rem;
+		line-height: 1.25;
+		color: #0b0b0b;
+	}
+
+	.ws-design-card--mobile {
+		padding: 0.4rem 0.5rem;
+	}
+
+	.ws-design-card--mobile .ws-design-card-title {
+		font-size: 0.6rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ws-stage-item {
+			opacity: 1;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	const section = document.querySelector<HTMLElement>('[data-ws-section]');
+	if (section) {
+		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-ws-stage]'));
+		const browser = section.querySelector<HTMLElement>('[data-ws-browser]');
+		const wireframeLayer = section.querySelector<HTMLElement>('[data-ws-wireframe]');
+		const designLayer = section.querySelector<HTMLElement>('[data-ws-design]');
+		const codePanel = section.querySelector<HTMLElement>('[data-ws-code]');
+		const phone = section.querySelector<HTMLElement>('[data-ws-phone]');
+		const stageArea = section.querySelector<HTMLElement>('[data-ws-stage-area]');
+		const codeLineEls = Array.from(section.querySelectorAll<HTMLElement>('.ws-code-text'));
+		const codeLines = codeLineEls.map((el) => el.dataset.full ?? '');
+		const codeFull = codeLines.join('\n');
+
+		const paintCode = (revealed: number) => {
+			const visible = codeFull.slice(0, Math.round(revealed)).split('\n');
+			codeLineEls.forEach((el, index) => {
+				el.textContent = visible[index] ?? '';
+			});
+		};
+
+		const stageLabels = [0, 1, 2, 3];
+		const setActiveStage = (index: number) => {
+			stageItems.forEach((item, itemIndex) => {
+				item.classList.toggle('is-active', itemIndex === index);
+			});
+		};
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (!browser || !wireframeLayer || !designLayer || !codePanel || !phone || !stageArea) {
+			// Markup missing an expected part — leave static defaults as rendered.
+		} else if (prefersReducedMotion) {
+			gsap.set(designLayer, { opacity: 1 });
+			paintCode(codeFull.length);
+			setActiveStage(1);
+		} else {
+			const buildTimeline = () => {
+				const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut', duration: 0.6 } });
+
+				tl.addLabel('wireframe', 0)
+					.addLabel('design', 1.0)
+					.to(wireframeLayer, { opacity: 0 }, 'design')
+					.to(designLayer, { opacity: 1 }, 'design')
+					.addLabel('code', 2.0)
+					.to(browser, { x: '-6%', scale: 0.92 }, 'code')
+					.to(codePanel, { x: '0%' }, 'code')
+					.to({ n: 0 }, { n: codeFull.length, duration: 0.9, onUpdate() {
+						paintCode(this.targets()[0].n);
+					} }, 'code+=0.1')
+					.addLabel('responsive', 3.0)
+					.to(codePanel, { x: '100%' }, 'responsive')
+					.to(browser, { x: '0%', scale: 1 }, 'responsive')
+					.to(browser, { scale: 0.88, x: '-4%' }, 'responsive+=0.05')
+					.to(phone, { opacity: 1, y: 0, scale: 1 }, 'responsive+=0.1');
+
+				return tl;
+			};
+
+			const tl = buildTimeline();
+			const stageTimes = [0, 1.0, 2.0, 3.0];
+
+			const onUpdate = () => {
+				const time = tl.time();
+				let active = 0;
+				for (let i = 0; i < stageTimes.length; i++) {
+					if (time >= stageTimes[i] - 0.001) active = i;
+				}
+				setActiveStage(active);
+			};
+
+			const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+
+			if (isDesktop()) {
+				ScrollTrigger.create({
+					trigger: section,
+					start: 'top top',
+					end: () => `+=${Math.round(window.innerHeight * 2.6)}`,
+					pin: true,
+					scrub: 1,
+					invalidateOnRefresh: true,
+					onUpdate: (self) => {
+						tl.progress(self.progress);
+						onUpdate();
+					},
+				});
+			} else {
+				ScrollTrigger.create({
+					trigger: stageArea,
+					start: 'top 70%',
+					once: true,
+					onEnter: () => {
+						tl.eventCallback('onUpdate', onUpdate);
+						tl.play(0);
+					},
+				});
+			}
+		}
+	}
+</script>
