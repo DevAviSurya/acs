@@ -34,22 +34,22 @@ const stages = [
 	{
 		number: '01',
 		name: 'Create',
-		description: 'A product shot becomes a finished post — photo, headline and caption composed in one place.',
+		description: 'Develop a campaign concept with distinctive visuals and audience-focused messaging.',
 	},
 	{
 		number: '02',
 		name: 'Publish',
-		description: 'One click sends it live, formatted natively for Instagram, Facebook and LinkedIn at once.',
+		description: 'Adapt the creative for Instagram, Facebook and LinkedIn.',
 	},
 	{
 		number: '03',
 		name: 'Engage',
-		description: 'It earns a real like, a comment and a share — engagement building in front of you.',
+		description: 'Monitor audience interactions and identify opportunities to build relationships.',
 	},
 	{
 		number: '04',
-		name: 'Analyse',
-		description: 'Reach, engagement and clicks roll up into one clear view of what the campaign achieved.',
+		name: 'Measure',
+		description: 'Review reach, engagement, clicks and conversions to refine future campaigns.',
 	},
 ];
 
@@ -58,14 +58,14 @@ const brand = {
 	handle: 'northfieldcoffee',
 	product: 'Dawn Roast',
 	kicker: 'Dawn Roast · New',
-	headline: 'Wake up different.',
+	headline: 'A better start.',
 };
 
 const posts = [
 	{
 		id: 'facebook',
 		platform: 'Facebook',
-		text: 'Wake up different. Our new small-batch Dawn Roast is here — shop now and taste the difference.',
+		text: 'A better start. Our new small-batch Dawn Roast is here — shop now and taste the difference.',
 		reactionsStart: 612,
 		reactionsTarget: 734,
 		comments: 71,
@@ -82,7 +82,7 @@ const posts = [
 	{
 		id: 'linkedin',
 		platform: 'LinkedIn',
-		title: 'Specialty Coffee Roaster · Promoted',
+		title: 'Specialty Coffee Roaster · Example ad',
 		text: `We're proud to launch ${brand.product} — a small-batch coffee crafted for teams who run on more than caffeine alone.`,
 		likesStart: 214,
 		likesTarget: 268,
@@ -129,13 +129,12 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 ---
 
 <div class="dm-section" data-dm-section>
-	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
-		<div class="lg:sticky lg:top-32 lg:self-start" data-dm-text>
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
+		<div class="lg:self-start" data-dm-text>
 			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Digital Marketing</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From attention to action.</h2>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Make every campaign count.</h2>
 			<p class="mt-3 text-base leading-relaxed text-white/60">
-				We turn a single campaign idea into native posts for every platform it needs to reach — published,
-				engaged with, and measured end to end.
+				Bring creative, channel strategy and measurement together. Build campaigns around your audience, adapt content for each platform and use insights to inform the next decision.
 			</p>
 
 			<ol class="mt-5 flex flex-col gap-3" data-dm-stage-list>
@@ -151,19 +150,20 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 			</ol>
 
 			<a href="/services/digital-marketing" class="dm-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
-				Explore Service
+				Explore Digital Marketing
 				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
 			</a>
 		</div>
 
-		<div class="relative" data-dm-stage-wrap>
+		<div class="relative min-w-0" data-dm-stage-wrap>
+			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-white/55">Concept campaign · Simulated metrics</p>
 			<div class="dm-stage" data-dm-stage-area>
 				<div class="dm-studio" data-dm-studio>
 					<div class="dm-chrome">
 						<span class="dm-dot"></span>
 						<span class="dm-dot"></span>
 						<span class="dm-dot"></span>
-						<span class="dm-chrome-label" data-dm-chrome-label>Campaign Studio</span>
+						<span class="dm-chrome-label" data-dm-chrome-label>Campaign Studio</span><span style="margin-left:auto;font-size:10px;opacity:.65">CONCEPT</span>
 					</div>
 
 					<div class="dm-viewport" data-dm-viewport>
@@ -1128,6 +1128,11 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 			opacity: 1;
 		}
 	}
+
+	.dm-section { text-align: left; min-width: 0; }
+	.dm-stage { isolation: isolate; }
+	.dm-stage-item { transition: border-color .3s ease; }
+	@media (max-width: 639px) { .dm-section { padding-bottom: 1rem; } }
 </style>
 
 <script>
@@ -1253,7 +1258,7 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 				const lineLength = Number(chartLineEl.dataset.lineLength);
 
 				const buildTimeline = () => {
-					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+					const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
 
 					tl.call(() => setActiveStage(0), [], 0);
 					tl.set(cursorEl, { ...CURSOR_START, opacity: 0 }, 0);
@@ -1347,7 +1352,7 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 						)
 						.to(insightsLinkEl, { opacity: 1, duration: 0.3 }, analyseAt)
 						.call(() => {
-							chromeLabelEl.textContent = 'Campaign insights';
+							chromeLabelEl.textContent = 'Illustrative insights';
 						}, [], insightsClickAt)
 						.to(cardsEl, { scale: 0.94, y: '-3%', opacity: 0.88, duration: 0.5 }, insightsClickAt)
 						.to(analyticsEl, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, insightsClickAt + 0.05)
@@ -1392,33 +1397,17 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 
 					tl.addLabel('hold', analyseAt + 2.4);
 
-					tl.addLabel('reset', 'hold+=1.0')
-						.call(() => {
-							chromeLabelEl.textContent = 'Campaign Studio';
-						}, [], 'reset')
-						.to(analyticsEl, { opacity: 0, y: 16, duration: 0.35 }, 'reset')
-						.to(insightsLinkEl, { opacity: 0, duration: 0.25 }, 'reset')
-						.to(cardsEl, { scale: 1, y: '0%', opacity: 1, duration: 0.35 }, 'reset')
-						.to(cardEls, { opacity: 0, y: 14, scale: 0.92, duration: 0.3 }, 'reset+=0.1')
-						.to(composerEl, { opacity: 1, scale: 1, duration: 0.3 }, 'reset+=0.25')
-						.set([heartFillEl], { opacity: 0, scale: 0.6 }, 'reset+=0.3')
-						.set(heartOutlineEl, { opacity: 1 }, 'reset+=0.3')
-						.set(igCommentEl, { opacity: 0, y: 3 }, 'reset+=0.3')
-						.set(barEls, { attr: { y: CHART_RESET_Y, height: 0 } }, 'reset+=0.3')
-						.set(chartLineEl, { strokeDashoffset: lineLength }, 'reset+=0.3')
-						.call(() => {
-							counters.forEach((counter, index) => setCounter(index, counter.start));
-							kpiData.forEach((_kpi, index) => setKpi(index, 0));
-						}, [], 'reset+=0.3')
-						.set(cursorEl, { ...CURSOR_START, opacity: 0, scale: 1 }, 'reset+=0.3')
-						.call(() => setActiveStage(0), [], 'reset+=0.5')
-						.to({}, { duration: 0.3 }, 'reset+=0.5');
+					// Preserve the completed visual until the parent advances.
+					tl.to({}, { duration: 0.15 }, 'hold');
 
 					return tl;
 				};
 
 				const MY_SLUG = 'digital-marketing';
 				const tl = buildTimeline();
+				const timelineRegistry = window as unknown as { __servicesTimelines?: Record<string, typeof tl> };
+				timelineRegistry.__servicesTimelines ??= {};
+				timelineRegistry.__servicesTimelines[MY_SLUG] = tl;
 				let isActive = false;
 
 				document.addEventListener('services:activate', (event) => {
@@ -1428,6 +1417,8 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 						tl.pause(0);
 						setActiveStage(0);
 						chromeLabelEl.textContent = 'Campaign Studio';
+						counters.forEach((counter, index) => setCounter(index, counter.start));
+						kpiData.forEach((_kpi, index) => setKpi(index, 0));
 						cardEls.forEach((card) => card.classList.remove('is-focused'));
 						tl.play(0);
 					} else if (isActive) {
@@ -1435,6 +1426,8 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 						tl.pause(0);
 						setActiveStage(0);
 						chromeLabelEl.textContent = 'Campaign Studio';
+						counters.forEach((counter, index) => setCounter(index, counter.start));
+						kpiData.forEach((_kpi, index) => setKpi(index, 0));
 						cardEls.forEach((card) => card.classList.remove('is-focused'));
 					}
 				});

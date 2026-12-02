@@ -1,9 +1,10 @@
 ---
 // Single, reusable showcase container for all six services — replaces the
 // previous separate, vertically stacked sections (grid overview + two full
-// demo sections). Only one service panel is visible at a time; switching is
-// user-driven via the numbered tabs or the prev/next controls below the
-// stage, never automatic.
+// demo sections). Only one service panel is visible at a time. It advances
+// automatically — each tab's own demo timeline plays once, holds on its
+// final frame, then hands off to the next — but the numbered tabs and
+// prev/next controls always take priority over that autoplay.
 //
 // Modular by design: `livePanels` is the only place that decides whether a
 // service gets its own built demo component or falls back to
@@ -11,6 +12,8 @@
 // fallback stays in place for any future service added to services.ts.
 import ChevronLeft from '@lucide/astro/icons/chevron-left';
 import ChevronRight from '@lucide/astro/icons/chevron-right';
+import Play from '@lucide/astro/icons/play';
+import Pause from '@lucide/astro/icons/pause';
 import { allServices } from '../../data/services';
 import WebsiteShowcase from './WebsiteShowcase.astro';
 import AIIntegrationShowcase from './AIIntegrationShowcase.astro';
@@ -45,10 +48,10 @@ const panels = allServices.map((service, index) => ({
 }));
 ---
 
-<section id="services" class="bg-[#0b0b0b] py-10 sm:py-14" data-services-showcase>
+<section id="services" class="bg-brand-foreground py-10 sm:py-14" data-services-showcase>
 	<div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
 		<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading" data-reveal="up">What we do</p>
-		<div class="mt-6 flex flex-col items-center gap-10 lg:gap-8 max-w-3xl mx-auto">
+		<div class="mt-6 flex flex-col items-center gap-2 max-w-3xl mx-auto">
 			<h2 class="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl" data-reveal="text">
 				Six services, one accountable partner
 			</h2>
@@ -64,7 +67,8 @@ const panels = allServices.map((service, index) => ({
 			</button>
 
 			<div class="showcase-tabs" data-showcase-tabs role="tablist" aria-label="Services">
-				<span class="showcase-tab-underline" data-showcase-underline aria-hidden="true"></span>
+				<span class="showcase-tab-underline-track" data-showcase-underline-track aria-hidden="true"></span>
+				<span class="showcase-tab-underline-fill" data-showcase-underline-fill aria-hidden="true"></span>
 				{panels.map(({ service, number, label, index }) => (
 					<button
 						type="button"
@@ -84,6 +88,17 @@ const panels = allServices.map((service, index) => ({
 
 			<button type="button" class="showcase-arrow" data-showcase-next aria-label="Next service">
 				<ChevronRight class="h-4 w-4" aria-hidden="true" stroke-width={2} />
+			</button>
+
+			<button
+				type="button"
+				class="showcase-playpause"
+				data-showcase-playpause
+				aria-pressed="false"
+				aria-label="Pause autoplay"
+			>
+				<Play class="h-3 w-3" aria-hidden="true" stroke-width={2} data-showcase-play-icon style="display: none;" />
+				<Pause class="h-3 w-3" aria-hidden="true" stroke-width={2} data-showcase-pause-icon />
 			</button>
 		</div>
 
@@ -121,11 +136,13 @@ const panels = allServices.map((service, index) => ({
 	.showcase-panel {
 		grid-area: 1 / 1;
 		opacity: 0;
+		visibility: hidden;
 		pointer-events: none;
 	}
 
 	.showcase-panel[aria-hidden='false'] {
 		opacity: 1;
+		visibility: visible;
 		pointer-events: auto;
 	}
 
@@ -161,6 +178,7 @@ const panels = allServices.map((service, index) => ({
 	.showcase-tabs {
 		position: relative;
 		flex: 1;
+		min-width: 0;
 		display: flex;
 		gap: 1.25rem;
 		overflow-x: auto;
@@ -229,261 +247,191 @@ const panels = allServices.map((service, index) => ({
 		line-height: 1.3;
 	}
 
-	.showcase-tab-underline {
+	.showcase-tab-underline-track,
+	.showcase-tab-underline-fill {
 		position: absolute;
 		left: 0;
-		bottom: -1px;
+		bottom: 0;
 		height: 2px;
 		width: 0;
+		transform-origin: left center;
+	}
+
+	.showcase-tab-underline-track {
+		background: rgba(255, 255, 255, 0.18);
+	}
+
+	.showcase-tab-underline-fill {
 		background: #fff;
+	}
+
+	.showcase-playpause {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		color: rgba(255, 255, 255, 0.55);
+		transition: border-color 0.2s ease, color 0.2s ease;
+	}
+
+	.showcase-playpause:hover {
+		border-color: rgba(255, 255, 255, 0.35);
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	.showcase-playpause:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.showcase-arrow,
+		.showcase-playpause,
 		.showcase-tab {
 			transition: none;
 		}
 	}
+
+ .showcase-panel { min-width:0; text-align:left; }
+ .showcase-nav { gap:clamp(.4rem,1.2vw,1rem); }
+ .showcase-tab { padding: .45rem .15rem; }
+ .showcase-tab[aria-selected='true'] .showcase-tab-number { color:white; }
+ .showcase-playpause[hidden] { display:none; }
+ @media(max-width:639px) { .showcase-arrow {width:2rem;height:2rem;} .showcase-tab {min-width:8rem;} }
 </style>
 
 <script>
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-	import { initLenis } from '../../scripts/lenis';
-
-	gsap.registerPlugin(ScrollTrigger);
-
-	// Tunable starting point for how much scroll distance each service-to-
-	// service transition consumes while the showcase is pinned.
-	const SEGMENT_DISTANCE = 350;
-
-	const section = document.querySelector<HTMLElement>('[data-services-showcase]');
-	if (section) {
-		const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-showcase-panel]'));
-		const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]'));
-		const tabsScroller = section.querySelector<HTMLElement>('[data-showcase-tabs]');
-		const underline = section.querySelector<HTMLElement>('[data-showcase-underline]');
-		const prevBtn = section.querySelector<HTMLButtonElement>('[data-showcase-prev]');
-		const nextBtn = section.querySelector<HTMLButtonElement>('[data-showcase-next]');
-
-		if (panels.length && tabs.length && tabsScroller && underline && prevBtn && nextBtn) {
-			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			const lenis = initLenis();
-			let activeIndex = 0;
-			let pinTrigger: ScrollTrigger | null = null;
-			let isSyncingScroll = false;
-
-			const slugOf = (index: number) => panels[index]?.dataset.showcasePanel ?? '';
-
-			const moveUnderline = (index: number, animate: boolean) => {
-				const tab = tabs[index];
-				if (!tab) return;
-				const target = { x: tab.offsetLeft, width: tab.offsetWidth };
-				if (!animate || prefersReducedMotion) {
-					gsap.set(underline, target);
-				} else {
-					gsap.to(underline, { ...target, duration: 0.45, ease: 'power2.out' });
-				}
-			};
-
-			const activate = (index: number, options: { instant?: boolean } = {}) => {
-				const { instant = false } = options;
-				const clamped = (index + tabs.length) % tabs.length;
-				if (clamped === activeIndex && !instant) return;
-
-				const previousIndex = activeIndex;
-				const currentPanel = panels[previousIndex];
-				const nextPanel = panels[clamped];
-				const currentTab = tabs[previousIndex];
-				const nextTab = tabs[clamped];
-
-				activeIndex = clamped;
-
-				currentTab.setAttribute('aria-selected', 'false');
-				currentTab.tabIndex = -1;
-				nextTab.setAttribute('aria-selected', 'true');
-				nextTab.tabIndex = 0;
-
-				moveUnderline(clamped, !instant);
-				nextTab.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-
-				document.dispatchEvent(new CustomEvent('services:activate', { detail: { slug: slugOf(clamped) } }));
-
-				// Defensive cleanup: force every panel other than the two
-				// involved back to fully hidden, killing any tween still
-				// running on it. Guards against a panel being left visible
-				// if activate() was ever re-entered mid-crossfade.
-				panels.forEach((panel, panelIndex) => {
-					if (panelIndex === previousIndex || panelIndex === clamped) return;
-					gsap.killTweensOf(panel);
-					panel.setAttribute('aria-hidden', 'true');
-					panel.inert = true;
-					gsap.set(panel, { opacity: 0, pointerEvents: 'none' });
-				});
-
-				if (currentPanel === nextPanel) return;
-
-				if (instant || prefersReducedMotion) {
-					currentPanel.setAttribute('aria-hidden', 'true');
-					currentPanel.inert = true;
-					gsap.set(currentPanel, { opacity: 0, pointerEvents: 'none' });
-					nextPanel.setAttribute('aria-hidden', 'false');
-					nextPanel.inert = false;
-					gsap.set(nextPanel, { opacity: 1, pointerEvents: 'auto' });
-					return;
-				}
-
-				gsap.to(currentPanel, {
-					opacity: 0,
-					duration: 0.35,
-					ease: 'power1.out',
-					onStart: () => {
-						currentPanel.style.pointerEvents = 'none';
-					},
-					onComplete: () => {
-						currentPanel.setAttribute('aria-hidden', 'true');
-						currentPanel.inert = true;
-					},
-				});
-
-				nextPanel.setAttribute('aria-hidden', 'false');
-				nextPanel.inert = false;
-				gsap.fromTo(
-					nextPanel,
-					{ opacity: 0 },
-					{
-						opacity: 1,
-						duration: 0.45,
-						delay: 0.1,
-						ease: 'power2.out',
-						onStart: () => {
-							nextPanel.style.pointerEvents = 'auto';
-						},
-					},
-				);
-			};
-
-			// While pinned, a click/keyboard jump also moves the real scroll
-			// position to match — so scrolling onward afterwards continues
-			// from the right spot instead of fighting the next onUpdate.
-			// A no-op whenever the pin isn't active (mobile, short viewport,
-			// reduced motion), leaving plain click-to-activate behaviour.
-			const scrollToIndex = (index: number) => {
-				if (!pinTrigger) return;
-				const { start, end } = pinTrigger;
-				const target = start + (index / (tabs.length - 1)) * (end - start);
-				// The animated scroll passes through every intermediate pin
-				// progress on the way there, which would otherwise make the
-				// pin's own onUpdate fire activate() for each one in turn —
-				// stacking crossfades that never finish. Suppress that while
-				// this programmatic scroll is in flight; activate() already
-				// ran once, directly, for instant feedback.
-				isSyncingScroll = true;
-				const onSettled = () => {
-					isSyncingScroll = false;
-				};
-				if (lenis) lenis.scrollTo(target, { duration: 0.8, onComplete: onSettled });
-				else {
-					window.scrollTo({ top: target, behavior: 'smooth' });
-					window.setTimeout(onSettled, 800);
-				}
-			};
-
-			const goTo = (index: number) => {
-				const clamped = (index + tabs.length) % tabs.length;
-				activate(clamped);
-				scrollToIndex(clamped);
-			};
-
-			tabs.forEach((tab, index) => {
-				tab.addEventListener('click', () => goTo(index));
-			});
-
-			prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
-			nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
-
-			tabsScroller.addEventListener('keydown', (event) => {
-				const { key } = event;
-				if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
-
-				event.preventDefault();
-				let next = activeIndex;
-				if (key === 'ArrowRight') next = activeIndex + 1;
-				else if (key === 'ArrowLeft') next = activeIndex - 1;
-				else if (key === 'Home') next = 0;
-				else next = tabs.length - 1;
-
-				goTo(next);
-				tabs[(next + tabs.length) % tabs.length]?.focus();
-			});
-
-			// Pause/resume the active demo's own animation when the whole
-			// showcase scrolls out of (or back into) the viewport.
-			const viewportObserver = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						document.dispatchEvent(new CustomEvent(entry.isIntersecting ? 'services:resume' : 'services:pause'));
-					}
-				},
-				{ threshold: 0.15 },
-			);
-			viewportObserver.observe(section);
-
-			moveUnderline(0, false);
-			activate(0, { instant: true });
-
-			// Scroll-driven stepping: pins the showcase just below the fixed
-			// header and advances/reverses through the six tabs as the user
-			// scrolls, then releases back into normal page flow once past the
-			// last one. Skipped on mobile, short viewports (where the pinned
-			// content wouldn't fit the available height without clipping) and
-			// reduced motion — those keep click/keyboard navigation only.
-			const header = document.querySelector<HTMLElement>('header');
-			const getHeaderHeight = () => header?.offsetHeight ?? 64;
-			const isNarrowViewport = () => window.matchMedia('(max-width: 1023px)').matches;
-			const fitsViewport = () => section.offsetHeight <= window.innerHeight - getHeaderHeight();
-			const canPin = () => !prefersReducedMotion && !isNarrowViewport() && fitsViewport();
-
-			const createPin = () => {
-				pinTrigger = ScrollTrigger.create({
-					trigger: section,
-					start: () => `top ${getHeaderHeight()}`,
-					end: () => `+=${(tabs.length - 1) * SEGMENT_DISTANCE}`,
-					pin: true,
-					anticipatePin: 1,
-					invalidateOnRefresh: true,
-					onUpdate: (self) => {
-						if (isSyncingScroll) return;
-						const idx = Math.round(self.progress * (tabs.length - 1));
-						if (idx !== activeIndex) activate(idx);
-					},
-				});
-			};
-
-			const destroyPin = () => {
-				pinTrigger?.kill();
-				pinTrigger = null;
-			};
-
-			const syncPin = () => {
-				if (canPin()) {
-					if (!pinTrigger) createPin();
-				} else {
-					destroyPin();
-				}
-			};
-
-			syncPin();
-
-			let resizeFrame: number | undefined;
-			window.addEventListener('resize', () => {
-				moveUnderline(activeIndex, false);
-				if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame);
-				resizeFrame = requestAnimationFrame(() => {
-					ScrollTrigger.refresh();
-					syncPin();
-				});
-			});
-		}
-	}
+ import { gsap } from 'gsap';
+ type Timeline = ReturnType<typeof gsap.timeline>;
+ const root = document.querySelector<HTMLElement>('[data-services-showcase]');
+ if (root) {
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]'));
+  const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-showcase-panel]'));
+  const scroller = root.querySelector<HTMLElement>('[data-showcase-tabs]');
+  const track = root.querySelector<HTMLElement>('[data-showcase-underline-track]');
+  const fill = root.querySelector<HTMLElement>('[data-showcase-underline-fill]');
+  const control = root.querySelector<HTMLButtonElement>('[data-showcase-playpause]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tabs.length && tabs.length === panels.length && scroller && track && fill) {
+   let active = 0, holding = false, started = false, visible = false;
+   let timer: number | undefined;
+   const reasons = new Set<string>(['viewport']);
+   const slug = () => panels[active].dataset.showcasePanel ?? '';
+   const timeline = () => (window as unknown as {__servicesTimelines?: Record<string, Timeline>}).__servicesTimelines?.[slug()];
+   const emit = (name: string) => document.dispatchEvent(new CustomEvent(`services:${name}`, {detail:{slug:slug()}}));
+   const clear = () => { window.clearTimeout(timer); timer = undefined; };
+   const blocked = () => reduced || reasons.size > 0;
+   const updateControl = () => {
+    const paused = reasons.has('manual');
+    control?.setAttribute('aria-pressed', String(paused));
+    control?.setAttribute('aria-label', paused ? 'Resume autoplay' : 'Pause autoplay');
+    const play = control?.querySelector<SVGElement>('[data-showcase-play-icon]');
+    const pause = control?.querySelector<SVGElement>('[data-showcase-pause-icon]');
+    if (play) play.style.display = paused ? '' : 'none';
+    if (pause) pause.style.display = paused ? 'none' : '';
+   };
+   const underline = (animate = false) => {
+    const target = {x:tabs[active].offsetLeft,width:tabs[active].offsetWidth};
+    gsap.killTweensOf([track,fill]);
+    if (animate && !reduced) gsap.to([track,fill], {...target,duration:.3,ease:'power2.out',overwrite:'auto'});
+    else gsap.set([track,fill],target);
+   };
+   const hold = () => {
+    clear(); holding = true;
+    if (!blocked()) timer = window.setTimeout(() => select(active+1), 1800);
+   };
+   const sync = () => {
+    clear(); updateControl();
+    if (blocked()) { if(started) emit('pause'); return; }
+    if (!started) { start(); return; }
+    if (holding) hold(); else emit('resume');
+   };
+   const start = () => {
+    started = true;
+    const tl = timeline();
+    if (tl) {
+     tl.repeat(0);
+     tl.eventCallback('onComplete', () => { if(timeline() === tl) hold(); });
+    }
+    emit('activate');
+    if (blocked()) emit('pause');
+    if (!tl && !reduced) hold();
+   };
+   const select = (index: number, instant = false) => {
+    const next = (index + tabs.length) % tabs.length;
+    if (next === active && !instant) return;
+    clear(); holding = false;
+    const old = panels[active];
+    // Stop stale callbacks before any new activation.
+    timeline()?.eventCallback('onComplete', null);
+    active = next;
+    panels.forEach((panel,i) => {
+     gsap.killTweensOf(panel);
+     const selected = i === active;
+     panel.inert = !selected;
+     panel.setAttribute('aria-hidden',String(!selected));
+     tabs[i].setAttribute('aria-selected',String(selected));
+     tabs[i].tabIndex = selected ? 0 : -1;
+     gsap.set(panel,{opacity:selected ? 1 : 0,visibility:selected?'visible':'hidden',pointerEvents:selected?'auto':'none'});
+    });
+    if (!instant && !reduced && old !== panels[active]) gsap.fromTo(panels[active],{opacity:0},{opacity:1,duration:.35,ease:'power2.out',overwrite:true});
+    underline(!instant);
+    gsap.set(fill,{scaleX:reduced?1:0});
+    const tab = tabs[active];
+    scroller.scrollTo({left:Math.max(0,tab.offsetLeft-(scroller.clientWidth-tab.offsetWidth)/2),behavior:reduced||instant?'auto':'smooth'});
+    start();
+   };
+   const setReason = (reason:string,on:boolean) => {
+    if (reasons.has(reason) === on) return;
+    if(on) reasons.add(reason); else reasons.delete(reason);
+    sync();
+   };
+   const navigate = (index: number) => {
+    // A deliberate service selection means play that service, even after
+    // using Pause. Keep viewport and document-visibility guards intact.
+    if (panels[active].contains(document.activeElement)) {
+     tabs[(index + tabs.length) % tabs.length].focus({preventScroll:true});
+    }
+    reasons.delete('manual');
+    reasons.delete('focus');
+    updateControl();
+    const next = (index + tabs.length) % tabs.length;
+    select(index, next === active);
+   };
+   tabs.forEach((tab,i)=>tab.addEventListener('click',()=>navigate(i)));
+   root.querySelector('[data-showcase-prev]')?.addEventListener('click',()=>navigate(active-1));
+   root.querySelector('[data-showcase-next]')?.addEventListener('click',()=>navigate(active+1));
+   scroller.addEventListener('keydown',e=>{
+    const next = e.key==='ArrowRight'?active+1:e.key==='ArrowLeft'?active-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+    if(next===null)return; e.preventDefault(); navigate(next); tabs[active].focus({preventScroll:true});
+   });
+   control?.addEventListener('click',()=>setReason('manual',!reasons.has('manual')));
+   if(reduced && control) control.hidden=true;
+   // Navigation controls must never pause the demo they activate. Only
+   // focus inside a service panel (e.g. Explore Service) pauses playback,
+   // preventing autoplay from hiding a focused link.
+   const isPanelFocus = (target: EventTarget | null) =>
+    target instanceof Element && panels.some(panel => panel.contains(target));
+   root.addEventListener('focusin', e => setReason('focus', isPanelFocus(e.target)));
+   root.addEventListener('focusout', e => setReason('focus', isPanelFocus(e.relatedTarget)));
+   document.addEventListener('visibilitychange',()=>setReason('hidden',document.hidden));
+   if(document.hidden) reasons.add('hidden');
+   const observer = new IntersectionObserver(entries=>{
+    visible=entries[0].isIntersecting && entries[0].intersectionRatio>=.15;
+    setReason('viewport',!visible);
+   },{threshold:[0,.15]});
+   observer.observe(root);
+   const tick=()=>{if(visible&&!reduced)gsap.set(fill,{scaleX:holding?1:timeline()?.progress()??0});};
+   gsap.ticker.add(tick);
+   const resize = new ResizeObserver(()=>underline()); resize.observe(scroller);
+   // Wait until child scripts have registered their timelines before starting.
+   const ready=()=>{underline(); if(!blocked()&&!started)start();};
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+   document.addEventListener('astro:before-swap',()=>{clear();observer.disconnect();resize.disconnect();gsap.ticker.remove(tick);emit('pause');},{once:true});
+  }
+ }
 </script>

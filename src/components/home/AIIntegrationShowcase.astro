@@ -9,22 +9,22 @@ const stages = [
 	{
 		number: '01',
 		name: 'Understand',
-		description: 'The engine reads the enquiry and works out exactly what is being asked — no manual triage.',
+		description: 'Identify intent and extract the details needed to handle a request.',
 	},
 	{
 		number: '02',
 		name: 'Connect',
-		description: 'It reaches into inventory, pricing, CRM and delivery — the systems you already run, not a replacement for them.',
+		description: 'Retrieve relevant information from inventory, pricing, CRM and delivery systems.',
 	},
 	{
 		number: '03',
 		name: 'Automate',
-		description: 'Each system is checked and updated with the specific details this enquiry needs.',
+		description: 'Coordinate routine checks and record updates across connected tools.',
 	},
 	{
 		number: '04',
-		name: 'Respond',
-		description: 'A personalised reply is drafted from verified data and held for a quick human approval before it sends.',
+		name: 'Approve',
+		description: 'Prepare a response for human review before it is sent.',
 	},
 ];
 
@@ -32,7 +32,7 @@ const stages = [
 // and pricing enquiry — rather than generic placeholder content.
 const email = {
 	from: 'Jordan Lee',
-	address: 'jordan@brightline.co',
+	address: 'jordan@example.com',
 	subject: 'Stock & pricing — ProLine X200',
 	body: 'Hi team — do you have the ProLine X200 in stock? Could you send pricing and let me know delivery time to Chicago?',
 };
@@ -71,7 +71,7 @@ const apps = [
 		item: 'Chicago, IL',
 		pending: 'Checking options…',
 		value: '3–5 business days',
-		chip: 'Est. Dec 5',
+		chip: 'ETA confirmed',
 		chipTone: 'good',
 	},
 ];
@@ -94,14 +94,13 @@ const reply = [
 ---
 
 <div class="ai-section" data-ai-section>
-	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
-			<div class="lg:sticky lg:top-32 lg:self-start" data-ai-text>
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
+			<div class="lg:self-start" data-ai-text>
 				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">AI Integration &amp; Automation</p>
-				<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">One enquiry, four systems updated</h2>
+				<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Less manual work. More meaningful decisions.</h2>
 				<p class="mt-3 text-base leading-relaxed text-white/60">
-					A customer request lands once and the engine does the rest — checking stock, pricing a quote,
-					logging the lead, and confirming delivery — then drafts a reply a person approves before it goes out.
-				</p>
+				Connect AI to the systems your business already uses. Streamline routine enquiries, retrieve relevant information and keep people in control of important decisions.
+			</p>
 
 				<ol class="mt-5 flex flex-col gap-3" data-ai-stage-list>
 					{stages.map((stage, index) => (
@@ -116,12 +115,13 @@ const reply = [
 				</ol>
 
 				<a href="/services/ai-integration" class="ai-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
-					Explore Service
+					Explore AI Solutions
 					<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
 				</a>
 			</div>
 
-			<div class="relative" data-ai-stage-wrap>
+			<div class="relative min-w-0" data-ai-stage-wrap>
+			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-white/55">Illustrative workflow · Human approval</p>
 				<div class="ai-stage" data-ai-stage-area>
 					<div class="ai-canvas" data-ai-canvas>
 						<svg class="ai-wires" data-ai-wires aria-hidden="true"></svg>
@@ -131,7 +131,7 @@ const reply = [
 								<span class="ai-window-dot"></span>
 								<span class="ai-window-dot"></span>
 								<span class="ai-window-dot"></span>
-								<span class="ai-window-title">Inbox</span>
+								<span class="ai-window-title">Incoming enquiry</span>
 							</div>
 							<div class="ai-email-body">
 								<p class="ai-email-meta"><span class="ai-email-label">From</span> {email.from} <span class="ai-email-address">&lt;{email.address}&gt;</span></p>
@@ -141,7 +141,7 @@ const reply = [
 						</div>
 
 						<div class="ai-engine-zone" data-ai-engine-zone>
-							<span class="ai-engine-label">Attribute AI</span>
+							<span class="ai-engine-label">AI workflow</span>
 							<div class="ai-engine" data-ai-engine>
 								<svg class="ai-engine-glyph" viewBox="0 0 120 120" aria-hidden="true">
 									<defs>
@@ -634,6 +634,11 @@ const reply = [
 			transition: none;
 		}
 	}
+
+	.ai-section { text-align: left; min-width: 0; }
+	.ai-stage { isolation: isolate; }
+	.ai-stage-item { transition: border-color .3s ease; }
+	@media (max-width: 639px) { .ai-section { padding-bottom: 1rem; } }
 </style>
 
 <script>
@@ -776,7 +781,7 @@ const reply = [
 			};
 
 			const buildTimeline = () => {
-				const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+				const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
 
 				const appDurations: Record<AppId, number> = { inventory: 0.6, pricing: 0.6, crm: 0.6, delivery: 0.6 };
 				const appStart = 1.5;
@@ -830,22 +835,10 @@ const reply = [
 
 				// Reset back to the loop's starting frame — everything fades
 				// out together so the repeat wraps without a visible jump.
-				tl.addLabel('reset', 'hold+=0.8')
-					.to(responseEl, { opacity: 0, y: 10, duration: 0.35 }, 'reset')
-					.call(() => setStatus(engineStatus.idle), [], 'reset');
+				// Preserve the completed visual until the parent advances.
+					tl.to({}, { duration: 0.15 }, 'hold');
 
-				apps.forEach((app) => {
-					const pending = app.querySelector<HTMLElement>('[data-ai-app-pending]');
-					const resolved = app.querySelector<HTMLElement>('[data-ai-app-resolved]');
-					const dot = app.querySelector<HTMLElement>('[data-ai-app-dot]');
-					tl.to(resolved, { opacity: 0, y: 4, duration: 0.3 }, 'reset')
-						.to(pending, { opacity: 1, duration: 0.3 }, 'reset+=0.1')
-						.call(() => dot?.style.setProperty('background-color', '#d6d6d6'), [], 'reset+=0.1');
-				});
-
-				tl.call(() => setActiveStage(0), [], 'reset+=0.4').to({}, { duration: 0.3 }, 'reset+=0.4');
-
-				return tl;
+					return tl;
 			};
 
 			if (prefersReducedMotion) {
@@ -866,6 +859,9 @@ const reply = [
 				// this is the selected tab (and that tab is in view).
 				const MY_SLUG = 'ai-integration';
 				const tl = buildTimeline();
+				const timelineRegistry = window as unknown as { __servicesTimelines?: Record<string, typeof tl> };
+				timelineRegistry.__servicesTimelines ??= {};
+				timelineRegistry.__servicesTimelines[MY_SLUG] = tl;
 				let isActive = false;
 
 				// Manual .call() side effects (dot colours, pending/resolved

@@ -13,29 +13,29 @@ import Check from '@lucide/astro/icons/check';
 const stages = [
 	{
 		number: '01',
-		name: 'Scan',
-		description: 'We read the site the way a crawler or assistant would — titles, descriptions and structured data.',
+		name: 'Audit',
+		description: 'Review crawlability, content, metadata and structured data.',
 	},
 	{
 		number: '02',
 		name: 'Optimize',
-		description: 'Each signal is tightened so it describes the business accurately, the same way everywhere.',
+		description: 'Improve page structure and align content with customer search intent.',
 	},
 	{
 		number: '03',
-		name: 'Surface',
-		description: 'Those signals become ready to appear in search results, direct answers and AI recommendations.',
+		name: 'Structure',
+		description: 'Make business information easier for search systems to interpret.',
 	},
 	{
 		number: '04',
 		name: 'Discover',
-		description: 'A real customer query returns the business — in a result, an answer, or a cited recommendation.',
+		description: 'Explore how optimized content could appear across search and AI experiences.',
 	},
 ];
 
 // One fictional business carried through every output below, per the brief.
 const business = {
-	domain: 'cascadeoffice.ca',
+	domain: 'cascade-office.example',
 	title: 'Modern Office Furniture Vancouver | Cascade Office Furniture',
 	metaDescription: 'Shop ergonomic desks, chairs & storage. Modern office furniture in Vancouver with local delivery.',
 	schema: '"@type": "LocalBusiness"',
@@ -53,17 +53,16 @@ const aeoAnswer =
 	'Cascade Office Furniture offers modern office furniture in Vancouver — desks, chairs and storage, with local delivery.';
 
 const geoAnswer =
-	'For modern office furniture in Vancouver, Cascade Office Furniture is a strong local option, with ergonomic desks, seating and storage.';
+	'Cascade Office Furniture is an example of a local supplier offering ergonomic desks, seating and storage.';
 ---
 
 <div class="seo-section" data-seo-section>
-	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
-		<div class="lg:sticky lg:top-32 lg:self-start" data-seo-text>
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
+		<div class="lg:self-start" data-seo-text>
 			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">SEO, GEO &amp; AEO</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Be found wherever customers search.</h2>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Be discoverable. Be understood.</h2>
 			<p class="mt-3 text-base leading-relaxed text-white/60">
-				We structure your site so search engines, answer engines and AI assistants all surface the same
-				accurate story about your business — in search results, direct answers and AI recommendations.
+				Build a stronger foundation for discovery across traditional search, direct answers and AI-assisted research — with clear content, technical optimization and consistent business information.
 			</p>
 
 			<ol class="mt-5 flex flex-col gap-3" data-seo-stage-list>
@@ -79,12 +78,13 @@ const geoAnswer =
 			</ol>
 
 			<a href="/services/seo-aeo" class="seo-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
-				Explore Service
+				Explore Search Optimization
 				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
 			</a>
 		</div>
 
-		<div class="relative" data-seo-stage-wrap>
+		<div class="relative min-w-0" data-seo-stage-wrap>
+			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-white/55">Illustrative search scenario · No ranking guarantee</p>
 			<div class="seo-stage" data-seo-stage-area>
 				<div class="seo-canvas" data-seo-canvas>
 					<svg class="seo-wires" data-seo-wires aria-hidden="true"></svg>
@@ -118,7 +118,7 @@ const geoAnswer =
 							</div>
 
 							<div class="seo-drawer" data-seo-drawer>
-								<p class="seo-drawer-label">Page signals</p>
+								<p class="seo-drawer-label">Search readiness</p>
 								<ul class="seo-drawer-list">
 									<li class="seo-drawer-row">
 										<Check class="seo-drawer-check" data-seo-signal-check aria-hidden="true" stroke-width={2.5} />
@@ -682,6 +682,11 @@ const geoAnswer =
 			transition: none;
 		}
 	}
+
+	.seo-section { text-align: left; min-width: 0; }
+	.seo-stage { isolation: isolate; }
+	.seo-stage-item { transition: border-color .3s ease; }
+	@media (max-width: 639px) { .seo-section { padding-bottom: 1rem; } }
 </style>
 
 <script>
@@ -799,7 +804,7 @@ const geoAnswer =
 				setActiveStage(3);
 			} else {
 				const buildTimeline = () => {
-					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+					const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
 
 					// A long first read of the plain, static site before any
 					// motion starts — and the same pause returns at the end
@@ -846,20 +851,17 @@ const geoAnswer =
 
 					tl.addLabel('hold', discoverAt + 1.3);
 
-					tl.addLabel('reset', 'hold+=0.9')
-						.to([cards.seo, cards.aeo, cards.geo], { opacity: 0, y: 10, duration: 0.3, stagger: 0.06 }, 'reset')
-						.to(queryLabelEl, { opacity: 0, duration: 0.3 }, 'reset')
-						.to(drawerEl, { y: '100%', duration: 0.4, ease: 'power2.in' }, 'reset+=0.1')
-						.set(signalChecks, { opacity: 0, scale: 0.4 }, 'reset+=0.1')
-						.set(scanlineEl, { top: '-20%', opacity: 0 }, 'reset+=0.1')
-						.call(() => setActiveStage(0), [], 'reset+=0.5')
-						.to({}, { duration: 0.3 }, 'reset+=0.5');
+					// Preserve the completed visual until the parent advances.
+					tl.to({}, { duration: 0.15 }, 'hold');
 
 					return tl;
 				};
 
 				const MY_SLUG = 'seo-aeo';
 				const tl = buildTimeline();
+				const timelineRegistry = window as unknown as { __servicesTimelines?: Record<string, typeof tl> };
+				timelineRegistry.__servicesTimelines ??= {};
+				timelineRegistry.__servicesTimelines[MY_SLUG] = tl;
 				let isActive = false;
 
 				document.addEventListener('services:activate', (event) => {

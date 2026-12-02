@@ -31,22 +31,22 @@ const stages = [
 	{
 		number: '01',
 		name: 'Design',
-		description: 'Logo and typography are placed straight onto the artwork, cursor-guided, one panel at a time.',
+		description: 'Develop a cohesive visual identity through typography, layout and artwork.',
 	},
 	{
 		number: '02',
-		name: 'Customize',
-		description: 'A colour and a premium finish are chosen live — each choice updates the artwork and the box photo at once.',
+		name: 'Refine',
+		description: 'Explore colour, material and finish options that complement the brand.',
 	},
 	{
 		number: '03',
-		name: 'Preview',
-		description: 'The canvas steps back and the real packaging photo takes focus — exactly as it will look in hand.',
+		name: 'Proof',
+		description: 'Visualize the proposed design on a realistic product mockup before approval.',
 	},
 	{
 		number: '04',
-		name: 'Print',
-		description: 'CMYK separations and crop marks confirm the file is production-ready, then it ships to print.',
+		name: 'Prepare',
+		description: 'Check artwork, colour specifications and trim requirements before production.',
 	},
 ];
 
@@ -75,13 +75,12 @@ const finishes = [
 ---
 
 <div class="gd-section" data-gd-section>
-	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
-		<div class="lg:sticky lg:top-32 lg:self-start" data-gd-text>
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
+		<div class="lg:self-start" data-gd-text>
 			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Graphic Design &amp; Printing</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From flat artwork to a finished box.</h2>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Distinctive by design. Ready for print.</h2>
 			<p class="mt-3 text-base leading-relaxed text-white/60">
-				Logo, type, colour and finish — placed and chosen live on one canvas, with every change mirrored instantly on
-				a real packaging photograph, from first mark to print-ready file.
+				From brand identity and marketing collateral to packaging and print, we bring visual consistency to every touchpoint — balancing creative detail with practical production requirements.
 			</p>
 
 			<ol class="mt-5 flex flex-col gap-3" data-gd-stage-list>
@@ -97,19 +96,20 @@ const finishes = [
 			</ol>
 
 			<a href="/services/graphic-design-printing" class="gd-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
-				Explore Service
+				Explore Design &amp; Print
 				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
 			</a>
 		</div>
 
-		<div class="relative" data-gd-stage-wrap>
+		<div class="relative min-w-0" data-gd-stage-wrap>
+			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-white/55">Concept artwork · Packaging mockup</p>
 			<div class="gd-stage" data-gd-stage-area>
 				<div class="gd-studio" data-gd-studio>
 					<div class="gd-chrome">
 						<span class="gd-dot"></span>
 						<span class="gd-dot"></span>
 						<span class="gd-dot"></span>
-						<span class="gd-chrome-label">Design Studio</span>
+						<span class="gd-chrome-label">Brand &amp; Print Studio</span>
 					</div>
 
 					<div class="gd-toolbar" data-gd-toolbar>
@@ -241,7 +241,7 @@ const finishes = [
 
 							<div class="gd-ready-tag" data-gd-ready-tag>
 								<Check class="h-3 w-3" aria-hidden="true" stroke-width={2.5} />
-								<span>Print Ready</span>
+								<span>Proof prepared</span>
 							</div>
 						</div>
 					</div>
@@ -955,6 +955,11 @@ const finishes = [
 			display: none;
 		}
 	}
+
+	.gd-section { text-align: left; min-width: 0; }
+	.gd-stage { isolation: isolate; }
+	.gd-stage-item { transition: border-color .3s ease; }
+	@media (max-width: 639px) { .gd-section { padding-bottom: 1rem; } }
 </style>
 
 <script>
@@ -1125,7 +1130,7 @@ const finishes = [
 				setActiveStage(2);
 			} else {
 				const buildTimeline = () => {
-					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+					const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
 
 					// A long first read of the blank panels before Design
 					// begins — the same pause returns between loops.
@@ -1207,33 +1212,17 @@ const finishes = [
 
 					tl.addLabel('holdPrint', printAt + 1.8);
 
-					tl.addLabel('reset', 'holdPrint+=1.0')
-						.to(printMarks, { opacity: 0, duration: 0.3 }, 'reset')
-						.to(readyTag, { opacity: 0, scale: 0.85, duration: 0.3 }, 'reset')
-						.to([trianglePath, circlePath], { strokeDashoffset: (_i: number, target: Element) => (target === trianglePath ? triLen : circLen), duration: 0.3 }, 'reset')
-						.to(anchors, { opacity: 0, duration: 0.25 }, 'reset')
-						.to(handles, { opacity: 0, scale: 0.6, duration: 0.25 }, 'reset')
-						.to(specimenEl, { opacity: 0, y: 6, duration: 0.3 }, 'reset')
-						.to(photoLogo, { opacity: 0, duration: 0.3 }, 'reset')
-						.to(photoText, { opacity: 0, duration: 0.3 }, 'reset')
-						.to(photoTint, { opacity: 0, duration: 0.3 }, 'reset')
-						.to(photoSheen, { opacity: 0, duration: 0.3 }, 'reset')
-						.to(floorShadow, { opacity: 0, duration: 0.3 }, 'reset')
-						.call(() => {
-							terracottaSwatch.classList.remove('is-selected');
-							foilFinish.classList.remove('is-selected');
-							if (hexLabel) hexLabel.textContent = swatchData.cream.hex;
-						}, [], 'reset')
-						.to(cursor, { ...moveTo('idle'), duration: 0.4 }, 'reset+=0.2')
-						.call(() => setActiveTool('select'), [], 'reset+=0.5')
-						.call(() => setActiveStage(0), [], 'reset+=0.6')
-						.to({}, { duration: 0.3 }, 'reset+=0.6');
+					// Preserve the completed visual until the parent advances.
+					tl.to({}, { duration: 0.15 }, 'holdPrint');
 
 					return tl;
 				};
 
 				const MY_SLUG = 'graphic-design-printing';
 				const tl = buildTimeline();
+				const timelineRegistry = window as unknown as { __servicesTimelines?: Record<string, typeof tl> };
+				timelineRegistry.__servicesTimelines ??= {};
+				timelineRegistry.__servicesTimelines[MY_SLUG] = tl;
 				let isActive = false;
 
 				document.addEventListener('services:activate', (event) => {
@@ -1241,6 +1230,10 @@ const finishes = [
 					if (detail?.slug === MY_SLUG) {
 						isActive = true;
 						recomputeStops();
+						terracottaSwatch.classList.remove('is-selected');
+						foilFinish.classList.remove('is-selected');
+						if (hexLabel) hexLabel.textContent = swatchData.cream.hex;
+						setActiveTool('select');
 						gsap.set(cursor, moveTo('idle'));
 						tl.pause(0);
 						setActiveStage(0);
