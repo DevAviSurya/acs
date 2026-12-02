@@ -7,9 +7,8 @@
 //
 // Modular by design: `livePanels` is the only place that decides whether a
 // service gets its own built demo component or falls back to
-// StaticServicePreview — adding a real demo for one of the remaining four
-// services later means adding one entry here, not touching this file's
-// structure.
+// StaticServicePreview. All six services now have a live demo; the
+// fallback stays in place for any future service added to services.ts.
 import ChevronLeft from '@lucide/astro/icons/chevron-left';
 import ChevronRight from '@lucide/astro/icons/chevron-right';
 import { allServices } from '../../data/services';
@@ -18,6 +17,7 @@ import AIIntegrationShowcase from './AIIntegrationShowcase.astro';
 import SEOShowcase from './SEOShowcase.astro';
 import DigitalMarketingShowcase from './DigitalMarketingShowcase.astro';
 import GraphicDesignShowcase from './GraphicDesignShowcase.astro';
+import CorporateMerchandisingShowcase from './CorporateMerchandisingShowcase.astro';
 import StaticServicePreview from './service-panels/StaticServicePreview.astro';
 
 const livePanels: Record<string, unknown> = {
@@ -26,6 +26,7 @@ const livePanels: Record<string, unknown> = {
 	'seo-aeo': SEOShowcase,
 	'digital-marketing': DigitalMarketingShowcase,
 	'graphic-design-printing': GraphicDesignShowcase,
+	'corporate-merchandising': CorporateMerchandisingShowcase,
 };
 
 // The completed demos use their own fuller eyebrow label internally; the

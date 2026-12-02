@@ -1,48 +1,95 @@
 ---
 // Fourth completed service demo. Same two-column shape, stage proportions
-// and activation lifecycle as the other three — one fictional product
-// (Northfield Coffee Co.'s "Dawn Roast") carried through a single campaign:
-// a product shot becomes a finished creative, that creative adapts to four
-// platforms, it earns a real interaction on a phone, then rolls up into an
-// illustrative results view.
+// and activation lifecycle as the other five. The primary visual is a
+// realistic multi-platform campaign — one fictional product (Northfield
+// Coffee Co.'s "Dawn Roast") composed once, then published as native-
+// looking Instagram, Facebook and LinkedIn post cards, each carrying a
+// real photographic creative (licensed stock photography — swap for the
+// client's own campaign photography when this ships) rather than a
+// CSS-drawn illustration, plus an official-coloured platform badge so
+// it's unmistakable which channel each card represents. A single
+// simulated cursor drives every beat: pressing Publish, liking the lead
+// post, then opening the insights panel. Analytics stay a smaller,
+// supporting element layered behind/below the posts rather than a
+// full-stage takeover.
+import { Image } from 'astro:assets';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Coffee from '@lucide/astro/icons/coffee';
+import Bookmark from '@lucide/astro/icons/bookmark';
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Globe from '@lucide/astro/icons/globe';
 import Heart from '@lucide/astro/icons/heart';
 import MessageCircle from '@lucide/astro/icons/message-circle';
+import MousePointer2 from '@lucide/astro/icons/mouse-pointer-2';
+import Repeat2 from '@lucide/astro/icons/repeat-2';
 import Send from '@lucide/astro/icons/send';
+import Share2 from '@lucide/astro/icons/share-2';
+import ThumbsUp from '@lucide/astro/icons/thumbs-up';
+
+import composerDraftPhoto from '../../assets/digital-marketing/composer-draft.jpg';
+import instagramPhoto from '../../assets/digital-marketing/instagram-post.jpg';
+import facebookPhoto from '../../assets/digital-marketing/facebook-post.jpg';
+import linkedinPhoto from '../../assets/digital-marketing/linkedin-post.jpg';
 
 const stages = [
 	{
 		number: '01',
 		name: 'Create',
-		description: 'A product photograph becomes a fully designed campaign — headline, offer and brand, composed together.',
+		description: 'A product shot becomes a finished post — photo, headline and caption composed in one place.',
 	},
 	{
 		number: '02',
 		name: 'Publish',
-		description: 'The same creative adapts natively to Instagram, Stories, Facebook and Google Ads — sized for each.',
+		description: 'One click sends it live, formatted natively for Instagram, Facebook and LinkedIn at once.',
 	},
 	{
 		number: '03',
 		name: 'Engage',
-		description: 'It appears in a customer’s feed, earns a like and a comment, and sends them straight to the site.',
+		description: 'It earns a real like, a comment and a share — engagement building in front of you.',
 	},
 	{
 		number: '04',
-		name: 'Measure',
-		description: 'Reach, engagement, clicks and conversions roll up into one illustrative view of what it achieved.',
+		name: 'Analyse',
+		description: 'Reach, engagement and clicks roll up into one clear view of what the campaign achieved.',
 	},
 ];
 
 const brand = {
 	name: 'Northfield Coffee Co.',
 	handle: 'northfieldcoffee',
-	domain: 'northfieldcoffee.com',
 	product: 'Dawn Roast',
-	price: '$19',
+	kicker: 'Dawn Roast · New',
 	headline: 'Wake up different.',
-	caption: 'New small-batch Dawn Roast, in stock now.',
 };
+
+const posts = [
+	{
+		id: 'facebook',
+		platform: 'Facebook',
+		text: 'Wake up different. Our new small-batch Dawn Roast is here — shop now and taste the difference.',
+		reactionsStart: 612,
+		reactionsTarget: 734,
+		comments: 71,
+		shares: 34,
+	},
+	{
+		id: 'instagram',
+		platform: 'Instagram',
+		text: `New small-batch ${brand.product}, in stock now. #DawnRoast #SmallBatch`,
+		likesStart: 1162,
+		likesTarget: 1284,
+		comments: 86,
+	},
+	{
+		id: 'linkedin',
+		platform: 'LinkedIn',
+		title: 'Specialty Coffee Roaster · Promoted',
+		text: `We're proud to launch ${brand.product} — a small-batch coffee crafted for teams who run on more than caffeine alone.`,
+		likesStart: 214,
+		likesTarget: 268,
+		comments: 42,
+		reposts: 15,
+	},
+] as const;
 
 const kpis = [
 	{ label: 'Reach', target: 24800, format: (n: number) => `${(n / 1000).toFixed(1)}K`, change: '+18%' },
@@ -51,7 +98,34 @@ const kpis = [
 	{ label: 'Conversions', target: 96, format: (n: number) => Math.round(n).toString(), change: '+31%' },
 ];
 
-const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
+// Illustrative seven-day reach trend, laid out as precise SVG geometry
+// (rather than flex-sized bars) so the bars and the trend line drawn
+// through their tops always agree exactly.
+const chartDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const chartValues = [0.32, 0.42, 0.38, 0.55, 0.5, 0.68, 0.82];
+const CHART_W = 280;
+const CHART_H = 96;
+const CHART_PAD_X = 6;
+const CHART_PAD_TOP = 10;
+const CHART_PAD_BOTTOM = 18;
+const usableW = CHART_W - CHART_PAD_X * 2;
+const usableH = CHART_H - CHART_PAD_TOP - CHART_PAD_BOTTOM;
+const barGap = 7;
+const barWidth = (usableW - barGap * (chartValues.length - 1)) / chartValues.length;
+
+const chartBars = chartValues.map((value, index) => {
+	const x = CHART_PAD_X + index * (barWidth + barGap);
+	const height = Math.max(value * usableH, 2);
+	const y = CHART_PAD_TOP + (usableH - height);
+	return { x, y, width: barWidth, height, cx: x + barWidth / 2, day: chartDays[index] };
+});
+
+const linePoints = chartBars.map((bar) => `${bar.cx},${bar.y - 5}`).join(' ');
+const lineLength = chartBars.reduce((total, bar, index) => {
+	if (index === 0) return 0;
+	const prev = chartBars[index - 1];
+	return total + Math.hypot(bar.cx - prev.cx, bar.y - prev.y);
+}, 0);
 ---
 
 <div class="dm-section" data-dm-section>
@@ -60,8 +134,8 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Digital Marketing</p>
 			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From attention to action.</h2>
 			<p class="mt-3 text-base leading-relaxed text-white/60">
-				We turn a single product shot into a complete campaign — designed once, adapted everywhere it needs
-				to appear, then measured so you know what it earned.
+				We turn a single campaign idea into native posts for every platform it needs to reach — published,
+				engaged with, and measured end to end.
 			</p>
 
 			<ol class="mt-5 flex flex-col gap-3" data-dm-stage-list>
@@ -89,131 +163,230 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 						<span class="dm-dot"></span>
 						<span class="dm-dot"></span>
 						<span class="dm-dot"></span>
-						<span class="dm-chrome-label" data-dm-chrome-label>Creative Studio</span>
+						<span class="dm-chrome-label" data-dm-chrome-label>Campaign Studio</span>
 					</div>
 
-					<div class="dm-viewport">
-						<div class="dm-scene dm-scene--photo" data-dm-photo aria-hidden="true">
-							<div class="dm-bag">
-								<span class="dm-bag-shadow"></span>
-								<span class="dm-bag-leaf"></span>
-								<span class="dm-bag-bean dm-bag-bean--a"></span>
-								<span class="dm-bag-bean dm-bag-bean--b"></span>
-								<span class="dm-bag-fold"></span>
-								<span class="dm-bag-body"></span>
-								<span class="dm-bag-mark"><Coffee class="h-3 w-3" aria-hidden="true" stroke-width={2} /></span>
+					<div class="dm-viewport" data-dm-viewport>
+						<div class="dm-composer" data-dm-composer>
+							<div class="dm-shot dm-composer-media">
+								<Image
+									src={composerDraftPhoto}
+									alt={`${brand.product} campaign creative, in progress`}
+									width={900}
+									format="webp"
+									class="dm-shot-img"
+								/>
+								<div class="dm-shot-copy">
+									<span class="dm-shot-kicker">{brand.kicker}</span>
+									<h3 class="dm-shot-headline">{brand.headline}</h3>
+								</div>
+							</div>
+							<div class="dm-composer-panel">
+								<div class="dm-composer-head">
+									<span class="dm-composer-avatar"></span>
+									<span class="dm-composer-handle">{brand.name}</span>
+								</div>
+								<p class="dm-composer-caption">
+									New small-batch {brand.product}, in stock now.<span class="dm-caret" aria-hidden="true"></span>
+								</p>
+								<div class="dm-composer-tags">
+									<span class="dm-chip">#DawnRoast</span>
+									<span class="dm-chip">#SmallBatch</span>
+								</div>
+								<div class="dm-composer-footer">
+									<span class="dm-composer-draft">Draft saved</span>
+									<span class="dm-publish-btn" data-dm-publish-btn>Publish</span>
+								</div>
 							</div>
 						</div>
 
-						<div class="dm-scene dm-scene--poster" data-dm-poster aria-hidden="true">
-							<span class="dm-poster-logo">NORTHFIELD</span>
-							<h3 class="dm-poster-headline">{brand.headline}</h3>
-							<div class="dm-bag dm-bag--poster">
-								<span class="dm-bag-shadow"></span>
-								<span class="dm-bag-leaf"></span>
-								<span class="dm-bag-bean dm-bag-bean--a"></span>
-								<span class="dm-bag-bean dm-bag-bean--b"></span>
-								<span class="dm-bag-fold"></span>
-								<span class="dm-bag-body"></span>
-								<span class="dm-bag-mark"><Coffee class="h-3 w-3" aria-hidden="true" stroke-width={2} /></span>
-							</div>
-							<div class="dm-poster-badge">
-								<span class="dm-poster-price">{brand.product} · {brand.price}</span>
-								<span class="dm-poster-cta">Shop now</span>
-							</div>
-						</div>
-
-						<div class="dm-platforms" data-dm-platforms>
-							<div class="dm-platform-card" data-dm-platform="post">
-								<div class="dm-platform-bar">Instagram · Post</div>
-								<div class="dm-platform-thumb"></div>
-								<div class="dm-platform-body">
-									<p class="dm-platform-caption"><b>{brand.handle}</b> {brand.caption}</p>
-									<div class="dm-platform-icons">
-										<Heart class="h-3 w-3" aria-hidden="true" stroke-width={2} />
-										<MessageCircle class="h-3 w-3" aria-hidden="true" stroke-width={2} />
-										<Send class="h-3 w-3" aria-hidden="true" stroke-width={2} />
+						<div class="dm-cards" data-dm-cards>
+							<div class="dm-card dm-card--facebook" data-dm-card="facebook">
+								<div class="dm-card-head">
+									<span class="dm-card-avatar"></span>
+									<div class="dm-card-head-text">
+										<span class="dm-card-name">{brand.name}</span>
+										<span class="dm-card-meta"><Globe class="h-2.5 w-2.5" aria-hidden="true" stroke-width={2} /> Sponsored</span>
+									</div>
+									<Ellipsis class="dm-card-more" aria-hidden="true" stroke-width={2} />
+								</div>
+								<p class="dm-card-text">{posts[0].text}</p>
+								<div class="dm-shot dm-card-media dm-card-media--wide">
+									<Image
+										src={facebookPhoto}
+										alt={`${brand.product} campaign creative published to Facebook`}
+										width={900}
+										format="webp"
+										class="dm-shot-img"
+									/>
+									<span class="dm-platform-badge dm-platform-badge--facebook">
+										<svg class="dm-platform-logo" viewBox="0 0 32 32" role="img" aria-label="Facebook">
+											<circle cx="16" cy="16" r="15" fill="#1877F2"></circle>
+											<text x="16" y="22.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#fff">f</text>
+										</svg>
+									</span>
+									<div class="dm-shot-copy">
+										<span class="dm-shot-kicker">{brand.kicker}</span>
+										<h4 class="dm-shot-headline">{brand.headline}</h4>
 									</div>
 								</div>
-							</div>
-
-							<div class="dm-platform-card" data-dm-platform="story">
-								<div class="dm-platform-bar">Instagram · Story</div>
-								<div class="dm-platform-story">
-									<div class="dm-story-progress"><span></span><span></span><span></span></div>
-									<span class="dm-story-sticker">Shop now ↑</span>
+								<div class="dm-card-stats">
+									<span class="dm-card-stat-left">
+										<span class="dm-reaction-dot"><ThumbsUp class="h-2 w-2" aria-hidden="true" fill="currentColor" stroke-width={0} /></span>
+										<span data-dm-fb-reactions>{posts[0].reactionsStart.toLocaleString('en-US')}</span>
+									</span>
+									<span class="dm-card-stat-right">{posts[0].comments} comments · {posts[0].shares} shares</span>
+								</div>
+								<div class="dm-card-actions">
+									<span class="dm-card-action"><ThumbsUp class="h-3 w-3" aria-hidden="true" stroke-width={2} /> Like</span>
+									<span class="dm-card-action"><MessageCircle class="h-3 w-3" aria-hidden="true" stroke-width={2} /> Comment</span>
+									<span class="dm-card-action"><Share2 class="h-3 w-3" aria-hidden="true" stroke-width={2} /> Share</span>
 								</div>
 							</div>
 
-							<div class="dm-platform-card" data-dm-platform="facebook">
-								<div class="dm-platform-bar">Facebook · Ad</div>
-								<div class="dm-platform-body dm-platform-body--fb">
-									<div class="dm-fb-header">
-										<span class="dm-fb-avatar"></span>
-										<div>
-											<p class="dm-fb-name">{brand.name}</p>
-											<p class="dm-fb-sponsored">Sponsored</p>
-										</div>
+							<div class="dm-card dm-card--instagram" data-dm-card="instagram">
+								<div class="dm-card-head">
+									<span class="dm-card-avatar"></span>
+									<div class="dm-card-head-text">
+										<span class="dm-card-name">{brand.handle}</span>
 									</div>
-									<div class="dm-platform-thumb dm-platform-thumb--sm"></div>
-									<span class="dm-fb-button">Shop Now</span>
+									<Ellipsis class="dm-card-more" aria-hidden="true" stroke-width={2} />
 								</div>
+								<div class="dm-shot dm-card-media dm-card-media--square">
+									<Image
+										src={instagramPhoto}
+										alt={`${brand.product} campaign creative published to Instagram`}
+										width={900}
+										format="webp"
+										class="dm-shot-img"
+									/>
+									<span class="dm-platform-badge dm-platform-badge--instagram">
+										<svg class="dm-platform-logo" viewBox="0 0 32 32" role="img" aria-label="Instagram">
+											<defs>
+												<linearGradient id="dm-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+													<stop offset="0%" stop-color="#FFDD55"></stop>
+													<stop offset="35%" stop-color="#FF543E"></stop>
+													<stop offset="70%" stop-color="#C837AB"></stop>
+													<stop offset="100%" stop-color="#3051F3"></stop>
+												</linearGradient>
+											</defs>
+											<rect x="1" y="1" width="30" height="30" rx="9" fill="url(#dm-ig-grad)"></rect>
+											<rect x="9.5" y="9.5" width="13" height="13" rx="4.2" fill="none" stroke="#fff" stroke-width="2"></rect>
+											<circle cx="16" cy="16" r="3.6" fill="none" stroke="#fff" stroke-width="2"></circle>
+											<circle cx="21.4" cy="10.6" r="1.3" fill="#fff"></circle>
+										</svg>
+									</span>
+									<div class="dm-shot-copy dm-shot-copy--compact">
+										<span class="dm-shot-kicker">{brand.kicker}</span>
+										<h4 class="dm-shot-headline">{brand.headline}</h4>
+									</div>
+								</div>
+								<div class="dm-card-actionrow">
+									<span class="dm-icon-btn" data-dm-ig-heart>
+										<Heart class="dm-heart-outline h-4 w-4" data-dm-heart-outline aria-hidden="true" stroke-width={2} />
+										<Heart class="dm-heart-fill h-4 w-4" data-dm-heart-fill aria-hidden="true" fill="currentColor" stroke-width={2} />
+									</span>
+									<MessageCircle class="dm-icon-btn h-4 w-4" aria-hidden="true" stroke-width={2} />
+									<Send class="dm-icon-btn h-4 w-4" aria-hidden="true" stroke-width={2} />
+									<Bookmark class="dm-icon-btn dm-icon-btn--end h-4 w-4" aria-hidden="true" stroke-width={2} />
+								</div>
+								<p class="dm-card-likes"><b data-dm-ig-likes>{posts[1].likesStart.toLocaleString('en-US')}</b> likes</p>
+								<p class="dm-card-text dm-card-text--tight"><b>{brand.handle}</b> {posts[1].text}</p>
+								<p class="dm-card-comment-reveal" data-dm-ig-comment><b>roastandco</b> Love this!</p>
 							</div>
 
-							<div class="dm-platform-card" data-dm-platform="google">
-								<div class="dm-platform-bar">Google · Search ad</div>
-								<div class="dm-platform-body">
-									<span class="dm-google-ad-badge">Ad</span>
-									<p class="dm-google-headline">{brand.product} Coffee – {brand.name}</p>
-									<p class="dm-google-url">{brand.domain}</p>
-									<p class="dm-google-desc">Small-batch single-origin coffee. Free shipping over $30.</p>
+							<div class="dm-card dm-card--linkedin" data-dm-card="linkedin">
+								<div class="dm-card-head">
+									<span class="dm-card-avatar dm-card-avatar--square"></span>
+									<div class="dm-card-head-text">
+										<span class="dm-card-name">{brand.name}</span>
+										<span class="dm-card-meta">{posts[2].title}</span>
+									</div>
+									<Ellipsis class="dm-card-more" aria-hidden="true" stroke-width={2} />
+								</div>
+								<p class="dm-card-text">{posts[2].text}</p>
+								<div class="dm-shot dm-card-media dm-card-media--wide">
+									<Image
+										src={linkedinPhoto}
+										alt={`${brand.product} campaign creative published to LinkedIn`}
+										width={900}
+										format="webp"
+										class="dm-shot-img"
+									/>
+									<span class="dm-platform-badge dm-platform-badge--linkedin">
+										<svg class="dm-platform-logo" viewBox="0 0 32 32" role="img" aria-label="LinkedIn">
+											<rect x="1" y="1" width="30" height="30" rx="7" fill="#0A66C2"></rect>
+											<text x="16" y="21.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#fff">in</text>
+										</svg>
+									</span>
+									<div class="dm-shot-copy">
+										<span class="dm-shot-kicker">{brand.kicker}</span>
+										<h4 class="dm-shot-headline">{brand.headline}</h4>
+									</div>
+								</div>
+								<div class="dm-card-stats">
+									<span class="dm-card-stat-left">
+										<span class="dm-reaction-dot"><ThumbsUp class="h-2 w-2" aria-hidden="true" fill="currentColor" stroke-width={0} /></span>
+										<span data-dm-li-likes>{posts[2].likesStart.toLocaleString('en-US')}</span>
+									</span>
+									<span class="dm-card-stat-right">{posts[2].comments} comments · {posts[2].reposts} reposts</span>
+								</div>
+								<div class="dm-card-actions">
+									<span class="dm-card-action"><ThumbsUp class="h-3 w-3" aria-hidden="true" stroke-width={2} /> Like</span>
+									<span class="dm-card-action"><MessageCircle class="h-3 w-3" aria-hidden="true" stroke-width={2} /> Comment</span>
+									<span class="dm-card-action"><Repeat2 class="h-3 w-3" aria-hidden="true" stroke-width={2} /> Repost</span>
 								</div>
 							</div>
 						</div>
 
-						<div class="dm-dashboard" data-dm-dashboard>
-							<div class="dm-dash-body">
-								<p class="dm-dash-eyebrow">Illustrative campaign data</p>
-								<div class="dm-dash-grid">
-									{kpis.map((kpi) => (
-										<div class="dm-dash-tile">
-											<span class="dm-dash-label">{kpi.label}</span>
-											<span class="dm-dash-value" data-dm-kpi={kpi.label}>{kpi.format(0)}</span>
-											<span class="dm-dash-change">{kpi.change}</span>
-										</div>
+						<button type="button" class="dm-insights-link" data-dm-insights-link tabindex={-1}>
+							View insights
+							<ArrowRight class="h-3 w-3" aria-hidden="true" stroke-width={2} />
+						</button>
+
+						<div class="dm-analytics" data-dm-analytics>
+							<div class="dm-analytics-kpis">
+								{kpis.map((kpi) => (
+									<div class="dm-kpi-tile">
+										<span class="dm-kpi-label">{kpi.label}</span>
+										<span class="dm-kpi-value" data-dm-kpi={kpi.label}>{kpi.format(0)}</span>
+										<span class="dm-kpi-change">{kpi.change}</span>
+									</div>
+								))}
+							</div>
+							<div class="dm-analytics-chart">
+								<svg class="dm-chart-svg" viewBox={`0 0 ${CHART_W} ${CHART_H}`} aria-hidden="true">
+									{chartBars.map((bar) => (
+										<rect
+											class="dm-chart-bar"
+											data-dm-bar
+											data-bar-y={bar.y}
+											data-bar-height={bar.height}
+											x={bar.x}
+											width={bar.width}
+											y={CHART_H - CHART_PAD_BOTTOM}
+											height="0"
+											rx="2"
+										></rect>
 									))}
-								</div>
-								<div class="dm-dash-chart">
-									<div class="dm-chart-bars" data-dm-chart>
-										{chartBars.map((h) => (
-											<span class="dm-chart-bar" style={`--h:${h}`}></span>
-										))}
-									</div>
-									<span class="dm-chart-caption">Last 7 days</span>
-								</div>
+									<polyline
+										class="dm-chart-line"
+										data-dm-chart-line
+										data-line-length={lineLength}
+										points={linePoints}
+									></polyline>
+									{chartBars.map((bar) => (
+										<text class="dm-chart-day" x={bar.cx} y={CHART_H - 4}>{bar.day}</text>
+									))}
+								</svg>
+								<span class="dm-chart-caption">Last 7 days</span>
 							</div>
 						</div>
-					</div>
-				</div>
 
-				<div class="dm-phone" data-dm-phone>
-					<div class="dm-phone-notch"></div>
-					<div class="dm-phone-screen">
-						<div class="dm-feed-header">
-							<span class="dm-feed-avatar"></span>
-							<span class="dm-feed-handle">{brand.handle}</span>
-						</div>
-						<div class="dm-feed-thumb">
-							<span class="dm-heart-outline" data-dm-heart-outline>
-								<Heart class="h-5 w-5" aria-hidden="true" stroke-width={2} />
-							</span>
-							<span class="dm-heart-fill" data-dm-heart-fill>
-								<Heart class="h-5 w-5" aria-hidden="true" fill="currentColor" stroke-width={2} />
-							</span>
-						</div>
-						<p class="dm-feed-caption"><b>{brand.handle}</b> {brand.caption}</p>
-						<p class="dm-feed-comment" data-dm-comment>“Love this!”</p>
-						<span class="dm-feed-toast" data-dm-toast>Visiting {brand.domain}</span>
+						<span class="dm-cursor" data-dm-cursor aria-hidden="true">
+							<span class="dm-cursor-ring" data-dm-cursor-ring></span>
+							<MousePointer2 class="h-4 w-4" aria-hidden="true" fill="#1b1b1b" stroke="#fff" stroke-width={1.5} />
+						</span>
 					</div>
 				</div>
 			</div>
@@ -307,9 +480,8 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 		flex-direction: column;
 		overflow: hidden;
 		border-radius: 0.875rem;
-		background: #fff;
+		background: #f4f1ea;
 		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
-		transform-origin: 50% 50%;
 	}
 
 	.dm-chrome {
@@ -343,241 +515,315 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 		overflow: hidden;
 	}
 
-	.dm-scene {
+	/* The single reused "shot" — now a real photographic creative (an
+	   astro:assets import, optimised to webp) rather than a CSS-drawn
+	   illustration. Applied identically to the composer preview and every
+	   platform card, so the same creative visibly carries across the whole
+	   stage, each wrapped in its own bottom scrim for headline legibility
+	   and, on published cards, an official-coloured platform badge. */
+	.dm-shot {
+		position: relative;
+		overflow: hidden;
+		background: #efe8dc;
+	}
+
+	.dm-shot-img {
 		position: absolute;
 		inset: 0;
-		background:
-			radial-gradient(circle at 50% 42%, rgba(193, 85, 44, 0.1) 0%, rgba(193, 85, 44, 0) 55%),
-			linear-gradient(180deg, #faf7f2 0%, #efe8dc 100%);
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
-	.dm-scene--photo {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.dm-scene--poster {
-		opacity: 0;
-		padding: clamp(0.9rem, 2.8vw, 1.6rem);
-	}
-
-	/* A warmer, more photographic product shot — a coffee bag with a
-	   grounded shadow, a sprig of greenery and a couple of loose beans
-	   beside it, in a brighter rust/cream/green palette rather than a
-	   single flat tone. Still abstracted rather than a literal photo,
-	   same spirit as the other demos' abstracted subjects. */
-	.dm-bag {
-		position: relative;
-		width: clamp(3.4rem, 9vw, 5rem);
-		height: clamp(4.4rem, 12vw, 6.5rem);
-	}
-
-	.dm-bag-shadow {
+	.dm-shot::after {
+		content: '';
 		position: absolute;
-		left: 50%;
-		bottom: -8%;
-		width: 92%;
-		height: 20%;
-		transform: translateX(-50%);
-		border-radius: 50%;
-		background: radial-gradient(ellipse at center, rgba(40, 25, 15, 0.38) 0%, rgba(40, 25, 15, 0) 72%);
+		inset: 0;
+		background: linear-gradient(0deg, rgba(10, 8, 6, 0.65) 0%, rgba(10, 8, 6, 0.08) 42%, transparent 60%);
 	}
 
-	.dm-bag-leaf {
+	.dm-shot-copy {
 		position: absolute;
-		left: -20%;
-		top: 2%;
-		width: 30%;
-		height: 42%;
-		border-radius: 0 100% 0 100%;
-		background: linear-gradient(155deg, #7fac7a, #3f6b4f);
-		transform: rotate(-16deg);
-		opacity: 0.95;
-	}
-
-	.dm-bag-bean {
-		position: absolute;
-		width: 10%;
-		aspect-ratio: 1.6;
-		border-radius: 50%;
-		background: linear-gradient(155deg, #5a3a22, #2b1a0f);
-	}
-
-	.dm-bag-bean--a {
-		left: -8%;
-		bottom: 2%;
-		transform: rotate(20deg);
-	}
-
-	.dm-bag-bean--b {
-		left: 6%;
-		bottom: -6%;
-		transform: rotate(-14deg);
-	}
-
-	.dm-bag-body {
-		position: absolute;
-		inset: 15% 0 0 0;
-		border-radius: 0.4rem 0.4rem 0.9rem 0.9rem;
-		background: linear-gradient(160deg, #e3b979 0%, #c1552c 55%, #7a3c1d 100%);
-		box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.35);
-	}
-
-	.dm-bag-fold {
-		position: absolute;
-		top: 0;
-		left: 8%;
-		right: 8%;
-		height: 24%;
-		background: linear-gradient(160deg, #f3e3c6, #c1552c);
-		clip-path: polygon(0 45%, 100% 45%, 86% 0, 14% 0);
-	}
-
-	.dm-bag-mark {
-		position: absolute;
-		left: 50%;
-		top: 48%;
-		transform: translate(-50%, -50%);
-		width: 42%;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: #c1552c;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: #fff;
-	}
-
-	.dm-scene--poster .dm-bag {
-		position: absolute;
-		right: 7%;
-		top: 50%;
-		transform: translateY(-50%) scale(1.15);
-	}
-
-	.dm-poster-logo {
-		position: absolute;
-		left: clamp(0.9rem, 2.8vw, 1.6rem);
-		top: clamp(0.8rem, 2.4vw, 1.3rem);
-		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-weight: 700;
-		font-size: clamp(0.6rem, 1.3vw, 0.75rem);
-		letter-spacing: 0.1em;
-		color: #2a2a2a;
-	}
-
-	.dm-poster-headline {
-		position: absolute;
-		left: clamp(0.9rem, 2.8vw, 1.6rem);
-		top: 32%;
-		max-width: 50%;
-		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-weight: 600;
-		line-height: 1.1;
-		font-size: clamp(1rem, 2.6vw, 1.5rem);
-		color: #1b1b1b;
-	}
-
-	.dm-poster-badge {
-		position: absolute;
-		left: clamp(0.9rem, 2.8vw, 1.6rem);
-		bottom: clamp(0.9rem, 2.8vw, 1.5rem);
+		left: clamp(0.5rem, 1.6vw, 0.8rem);
+		right: clamp(0.5rem, 1.6vw, 0.8rem);
+		bottom: clamp(0.4rem, 1.3vw, 0.65rem);
+		z-index: 2;
 		display: flex;
 		flex-direction: column;
+		gap: 0.1rem;
+	}
+
+	.dm-shot-kicker {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 700;
+		font-size: clamp(0.4rem, 0.85vw, 0.5rem);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.dm-shot-headline {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 700;
+		font-size: clamp(0.72rem, 2vw, 1.05rem);
+		line-height: 1.15;
+		color: #fff;
+		text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+	}
+
+	.dm-shot-copy--compact .dm-shot-headline {
+		font-size: clamp(0.68rem, 1.9vw, 0.95rem);
+	}
+
+	/* Official-coloured platform marks, pinned to the creative so they
+	   read clearly for as long as that card is on stage. Built from basic
+	   shapes/text rather than traced brand artwork, in each platform's
+	   real colour. */
+	.dm-platform-badge {
+		position: absolute;
+		top: clamp(0.4rem, 1.2vw, 0.6rem);
+		right: clamp(0.4rem, 1.2vw, 0.6rem);
+		z-index: 2;
+		width: clamp(1.6rem, 4.2vw, 2.3rem);
+		height: clamp(1.6rem, 4.2vw, 2.3rem);
+		border-radius: 999px;
+		box-shadow: 0 4px 10px -3px rgba(0, 0, 0, 0.45), 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+	}
+
+	.dm-platform-logo {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.dm-composer {
+		position: absolute;
+		inset: 5%;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: #fff;
+		border: 1px solid rgba(0, 0, 0, 0.06);
+		box-shadow: 0 20px 45px -25px rgba(0, 0, 0, 0.35);
+	}
+
+	.dm-composer-media {
+		flex: 0 0 56%;
+	}
+
+	.dm-composer-panel {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(0.3rem, 1vw, 0.5rem);
+		padding: clamp(0.6rem, 2vw, 1rem);
+		min-height: 0;
+	}
+
+	.dm-composer-head {
+		display: flex;
+		align-items: center;
 		gap: 0.4rem;
 	}
 
-	.dm-poster-price {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: clamp(0.6rem, 1.1vw, 0.72rem);
-		color: #6b6b6b;
+	.dm-composer-avatar {
+		width: 1.1rem;
+		height: 1.1rem;
+		flex: none;
+		border-radius: 50%;
+		background: linear-gradient(155deg, #e3b979, #c1552c);
 	}
 
-	.dm-poster-cta {
+	.dm-composer-handle {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.56rem, 1.1vw, 0.68rem);
+		color: #1b1b1b;
+	}
+
+	.dm-composer-caption {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.56rem, 1.15vw, 0.72rem);
+		line-height: 1.45;
+		color: #3d3d3d;
+	}
+
+	.dm-caret {
+		display: inline-block;
+		width: 1px;
+		height: 0.8em;
+		margin-left: 1px;
+		vertical-align: -0.1em;
+		background: #c1552c;
+		animation: dm-blink 1s step-end infinite;
+	}
+
+	@keyframes dm-blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	.dm-composer-tags {
+		display: flex;
+		gap: 0.3rem;
+	}
+
+	.dm-chip {
+		padding: 0.1rem 0.45rem;
+		border-radius: 999px;
+		background: #f3f3f3;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.46rem, 0.9vw, 0.56rem);
+		font-weight: 600;
+		color: #8a5a3a;
+	}
+
+	.dm-composer-footer {
+		margin-top: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.dm-composer-draft {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.48rem, 0.9vw, 0.58rem);
+		color: #9a9a9a;
+	}
+
+	.dm-publish-btn {
+		flex: none;
 		display: inline-flex;
-		width: fit-content;
-		padding: clamp(0.35rem, 1vw, 0.5rem) clamp(0.7rem, 2vw, 1rem);
+		padding: clamp(0.35rem, 1vw, 0.5rem) clamp(0.8rem, 2.2vw, 1.1rem);
 		border-radius: 999px;
 		background: #c1552c;
 		color: #fff;
 		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 		font-weight: 600;
-		font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+		font-size: clamp(0.56rem, 1.1vw, 0.68rem);
+		transform-origin: 50% 50%;
 	}
 
-	/* The slide-in panel for Publish — same mechanic as the other demos'
-	   code/metadata panels, reskinned as four platform previews. */
-	.dm-platforms {
+	/* Resting fan of three platform cards — Instagram hero front-centre,
+	   Facebook and LinkedIn flanking behind at a slight tilt. Hidden by
+	   default (off-stage below, scaled down) until Publish brings them in. */
+	.dm-cards {
 		position: absolute;
-		inset: 0 0 0 auto;
-		width: 64%;
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: clamp(0.4rem, 1.2vw, 0.7rem);
-		padding: clamp(0.5rem, 1.6vw, 0.9rem);
-		background: #f3f3f3;
-		transform: translateX(100%);
-		box-shadow: -24px 0 50px -20px rgba(0, 0, 0, 0.25);
+		inset: 0;
 	}
 
-	.dm-platform-card {
+	.dm-card {
+		position: absolute;
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
-		border-radius: 0.5rem;
+		border-radius: 0.6rem;
 		background: #fff;
-		box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+		border: 1px solid rgba(0, 0, 0, 0.07);
+		box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.4);
 		opacity: 0;
-		transform: translateY(8px);
+		transform: translateY(14px) scale(0.92);
+		transition: box-shadow 0.25s ease;
 	}
 
-	.dm-platform-bar {
+	/* A brief spotlight as each platform's post comes into focus during
+	   Publish — deepens the card's own shadow rather than touching the
+	   resting fan's z-index or position. */
+	.dm-card.is-focused {
+		box-shadow: 0 26px 55px -18px rgba(0, 0, 0, 0.5);
+	}
+
+	.dm-card--facebook {
+		left: 1%;
+		top: 12%;
+		width: 32%;
+		aspect-ratio: 0.82;
+		z-index: 1;
+		rotate: -6deg;
+	}
+
+	.dm-card--instagram {
+		left: 32%;
+		top: 2%;
+		width: 36%;
+		aspect-ratio: 0.62;
+		z-index: 3;
+		rotate: 0deg;
+	}
+
+	.dm-card--linkedin {
+		left: 67%;
+		top: 12%;
+		width: 32%;
+		aspect-ratio: 0.82;
+		z-index: 1;
+		rotate: 6deg;
+	}
+
+	.dm-card-head {
+		display: flex;
 		flex: none;
-		padding: clamp(0.25rem, 0.8vw, 0.4rem) clamp(0.4rem, 1.1vw, 0.55rem);
-		background: #f7f7f8;
-		border-bottom: 1px solid #ececec;
+		align-items: center;
+		gap: 0.3rem;
+		padding: clamp(0.3rem, 1vw, 0.5rem) clamp(0.4rem, 1.1vw, 0.6rem);
+	}
+
+	.dm-card-avatar {
+		width: clamp(0.8rem, 2vw, 1rem);
+		height: clamp(0.8rem, 2vw, 1rem);
+		flex: none;
+		border-radius: 50%;
+		background: linear-gradient(155deg, #e3b979, #c1552c);
+	}
+
+	.dm-card-avatar--square {
+		border-radius: 0.2rem;
+	}
+
+	.dm-card-head-text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.dm-card-name {
 		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 		font-weight: 600;
-		font-size: clamp(0.4rem, 0.85vw, 0.54rem);
-		color: #6b6b6b;
+		font-size: clamp(0.44rem, 0.95vw, 0.58rem);
+		color: #0b0b0b;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 
-	/* A small styled flat-lay rather than a flat colour swatch — a cream
-	   mug of coffee and a hint of greenery on a warm surface, so the same
-	   creative reads as an actual photographed shot across every preview. */
-	.dm-platform-thumb {
-		flex: none;
-		position: relative;
-		aspect-ratio: 1.6;
-		overflow: hidden;
-		background:
-			radial-gradient(circle at 78% 20%, rgba(63, 107, 79, 0.45) 0%, rgba(63, 107, 79, 0) 42%),
-			radial-gradient(circle at 28% 62%, #f3e9da 0%, #f3e9da 16%, transparent 17%),
-			radial-gradient(circle at 28% 58%, #6f4726 0%, #6f4726 9%, transparent 10%),
-			linear-gradient(160deg, #e9c48d 0%, #c1552c 55%, #7a3c1d 100%);
-	}
-
-	.dm-platform-thumb--sm {
-		aspect-ratio: 2.4;
-	}
-
-	.dm-platform-body {
-		flex: 1;
+	.dm-card-meta {
 		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: clamp(0.2rem, 0.6vw, 0.35rem);
-		padding: clamp(0.3rem, 1vw, 0.5rem);
+		align-items: center;
+		gap: 0.2rem;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.38rem, 0.75vw, 0.46rem);
+		color: #9a9a9a;
+		white-space: nowrap;
 		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
-	.dm-platform-caption {
+	.dm-card-more {
+		margin-left: auto;
+		flex: none;
+		width: 0.7rem;
+		height: 0.7rem;
+		color: #b0b0b0;
+	}
+
+	.dm-card-text {
+		flex: none;
+		padding: 0 clamp(0.4rem, 1.1vw, 0.6rem) clamp(0.25rem, 0.8vw, 0.4rem);
 		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: clamp(0.4rem, 0.85vw, 0.54rem);
+		font-size: clamp(0.42rem, 0.88vw, 0.54rem);
 		line-height: 1.35;
 		color: #3d3d3d;
 		overflow: hidden;
@@ -586,359 +832,300 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 		-webkit-box-orient: vertical;
 	}
 
-	.dm-platform-caption b {
+	.dm-card-text--tight {
+		padding-top: 0.2rem;
+		padding-bottom: 0;
+	}
+
+	.dm-card-text b {
 		color: #0b0b0b;
 	}
 
-	.dm-platform-icons {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		color: #8a8a8a;
-	}
-
-	.dm-platform-story {
-		position: relative;
+	.dm-card-media {
 		flex: 1;
-		display: flex;
-		flex-direction: column;
-		justify-content: flex-end;
-		padding: clamp(0.3rem, 1vw, 0.5rem);
-		background:
-			radial-gradient(circle at 75% 24%, rgba(63, 107, 79, 0.45) 0%, rgba(63, 107, 79, 0) 42%),
-			radial-gradient(circle at 32% 58%, #f3e9da 0%, #f3e9da 15%, transparent 16%),
-			radial-gradient(circle at 32% 54%, #6f4726 0%, #6f4726 8%, transparent 9%),
-			linear-gradient(160deg, #e9c48d 0%, #c1552c 55%, #7a3c1d 100%);
+		min-height: 0;
 	}
 
-	.dm-story-progress {
-		position: absolute;
-		top: clamp(0.25rem, 0.8vw, 0.4rem);
-		left: clamp(0.3rem, 1vw, 0.5rem);
-		right: clamp(0.3rem, 1vw, 0.5rem);
-		display: flex;
-		gap: 0.2rem;
-	}
-
-	.dm-story-progress span {
-		flex: 1;
-		height: 2px;
-		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.45);
-	}
-
-	.dm-story-sticker {
-		width: fit-content;
-		padding: clamp(0.2rem, 0.6vw, 0.3rem) clamp(0.4rem, 1.1vw, 0.6rem);
-		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.92);
-		color: #1b1b1b;
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-weight: 600;
-		font-size: clamp(0.4rem, 0.85vw, 0.52rem);
-	}
-
-	.dm-platform-body--fb {
-		gap: clamp(0.25rem, 0.8vw, 0.4rem);
-	}
-
-	.dm-fb-header {
-		display: flex;
-		align-items: center;
-		gap: 0.3rem;
-	}
-
-	.dm-fb-avatar {
+	.dm-card-media--square {
 		flex: none;
-		width: 1.1rem;
-		height: 1.1rem;
-		border-radius: 50%;
-		background: linear-gradient(155deg, #e3b979, #c1552c);
+		aspect-ratio: 1;
 	}
 
-	.dm-fb-name {
+	.dm-card-media--wide {
+		flex: 1;
+	}
+
+	.dm-card-stats {
+		flex: none;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem;
+		padding: clamp(0.3rem, 0.9vw, 0.4rem) clamp(0.4rem, 1.1vw, 0.6rem);
+		border-top: 1px solid rgba(0, 0, 0, 0.06);
 		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.4rem, 0.8vw, 0.5rem);
+		color: #6b6b6b;
+	}
+
+	.dm-card-stat-left {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
 		font-weight: 600;
-		font-size: clamp(0.4rem, 0.85vw, 0.52rem);
-		color: #0b0b0b;
+		color: #3d3d3d;
+	}
+
+	.dm-reaction-dot {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 0.85em;
+		height: 0.85em;
+		border-radius: 50%;
+		background: #3b82f6;
+		color: #fff;
+	}
+
+	.dm-card-stat-right {
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 
-	.dm-fb-sponsored {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: clamp(0.36rem, 0.75vw, 0.46rem);
-		color: #9a9a9a;
+	.dm-card-actions {
+		flex: none;
+		display: flex;
+		border-top: 1px solid rgba(0, 0, 0, 0.06);
 	}
 
-	.dm-fb-button {
-		width: fit-content;
-		padding: clamp(0.18rem, 0.55vw, 0.28rem) clamp(0.5rem, 1.3vw, 0.7rem);
-		border-radius: 0.3rem;
-		background: #eef0f2;
-		color: #1b1b1b;
+	.dm-card-action {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		padding: clamp(0.25rem, 0.8vw, 0.4rem) 0;
 		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 		font-weight: 600;
 		font-size: clamp(0.4rem, 0.8vw, 0.5rem);
-	}
-
-	.dm-google-ad-badge {
-		width: fit-content;
-		padding: 0.05rem 0.3rem;
-		border: 1px solid #1a9e5c;
-		border-radius: 0.2rem;
-		color: #1a9e5c;
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-weight: 700;
-		font-size: clamp(0.36rem, 0.7vw, 0.44rem);
-	}
-
-	.dm-google-headline {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-weight: 500;
-		font-size: clamp(0.42rem, 0.9vw, 0.56rem);
-		color: #3454d1;
-		line-height: 1.3;
-	}
-
-	.dm-google-url {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: clamp(0.38rem, 0.78vw, 0.48rem);
-		color: #3c6b3f;
-	}
-
-	.dm-google-desc {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: clamp(0.38rem, 0.78vw, 0.48rem);
-		line-height: 1.35;
 		color: #6b6b6b;
-		overflow: hidden;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
 	}
 
-	/* The bottom-slide panel for Measure — same slide-in mechanic as the
-	   platforms panel, on the other axis, so the two beats read distinctly. */
-	.dm-dashboard {
+	.dm-card-actionrow {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: clamp(0.35rem, 1vw, 0.55rem);
+		padding: clamp(0.3rem, 0.9vw, 0.45rem) clamp(0.4rem, 1.1vw, 0.6rem);
+		color: #1b1b1b;
+	}
+
+	.dm-icon-btn {
+		width: clamp(0.7rem, 1.6vw, 0.9rem);
+		height: clamp(0.7rem, 1.6vw, 0.9rem);
+	}
+
+	.dm-icon-btn--end {
+		margin-left: auto;
+	}
+
+	[data-dm-ig-heart] {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.dm-heart-outline {
+		color: #1b1b1b;
+	}
+
+	.dm-heart-fill {
 		position: absolute;
 		inset: 0;
+		color: #e0485c;
+		opacity: 0;
+		transform: scale(0.6);
+	}
+
+	.dm-card-likes {
+		flex: none;
+		padding: 0 clamp(0.4rem, 1.1vw, 0.6rem);
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.42rem, 0.88vw, 0.54rem);
+		color: #0b0b0b;
+	}
+
+	.dm-card-comment-reveal {
+		flex: none;
+		padding: 0.15rem clamp(0.4rem, 1.1vw, 0.6rem) clamp(0.35rem, 1vw, 0.5rem);
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-size: clamp(0.4rem, 0.85vw, 0.52rem);
+		color: #3d3d3d;
+		opacity: 0;
+		transform: translateY(3px);
+	}
+
+	.dm-card-comment-reveal b {
+		color: #0b0b0b;
+	}
+
+	.dm-insights-link {
+		position: absolute;
+		right: 4%;
+		top: 4%;
+		z-index: 5;
 		display: flex;
-		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.3rem 0.65rem;
+		border-radius: 999px;
 		background: #fff;
-		transform: translateY(100%);
+		border: 1px solid rgba(0, 0, 0, 0.08);
+		box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.3);
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.5rem, 1vw, 0.62rem);
+		color: #1b1b1b;
+		opacity: 0;
+		pointer-events: none;
 	}
 
-	.dm-dash-body {
-		flex: 1;
+	/* Supporting analytics strip — deliberately smaller than the posts and
+	   docked to the bottom edge, so it reads as a secondary panel rather
+	   than a dashboard takeover. */
+	.dm-analytics {
+		position: absolute;
+		left: 4%;
+		right: 4%;
+		bottom: 3%;
+		z-index: 6;
 		display: flex;
-		flex-direction: column;
-		gap: clamp(0.5rem, 1.6vw, 0.9rem);
-		padding: clamp(0.7rem, 2vw, 1.1rem);
-		overflow: hidden;
+		align-items: center;
+		gap: clamp(0.6rem, 1.8vw, 1rem);
+		padding: clamp(0.55rem, 1.6vw, 0.85rem);
+		border-radius: 0.65rem;
+		background: rgba(255, 255, 255, 0.92);
+		backdrop-filter: blur(6px);
+		border: 1px solid rgba(0, 0, 0, 0.07);
+		box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.4);
+		opacity: 0;
+		transform: translateY(16px);
 	}
 
-	.dm-dash-eyebrow {
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.6rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: #9a9a9a;
-	}
-
-	.dm-dash-grid {
+	.dm-analytics-kpis {
+		flex: 1.1;
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: clamp(0.4rem, 1.2vw, 0.7rem);
+		gap: clamp(0.35rem, 1vw, 0.6rem);
+		min-width: 0;
 	}
 
-	.dm-dash-tile {
+	.dm-kpi-tile {
 		display: flex;
 		flex-direction: column;
-		gap: 0.15rem;
-		padding: clamp(0.5rem, 1.4vw, 0.75rem) clamp(0.45rem, 1.2vw, 0.65rem);
-		border-radius: 0.6rem;
-		background: #f7f7f8;
+		gap: 0.1rem;
 	}
 
-	.dm-dash-label {
-		font-size: clamp(0.42rem, 0.85vw, 0.56rem);
+	.dm-kpi-label {
+		font-size: clamp(0.38rem, 0.75vw, 0.48rem);
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.03em;
 		color: #9a9a9a;
 	}
 
-	.dm-dash-value {
+	.dm-kpi-value {
 		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-size: clamp(0.85rem, 1.9vw, 1.2rem);
+		font-size: clamp(0.7rem, 1.6vw, 1rem);
 		font-weight: 700;
 		color: #1b1b1b;
 	}
 
-	.dm-dash-change {
-		font-size: clamp(0.4rem, 0.8vw, 0.52rem);
+	.dm-kpi-change {
+		font-size: clamp(0.36rem, 0.7vw, 0.46rem);
 		font-weight: 600;
 		color: #1a9e5c;
 	}
 
-	.dm-dash-chart {
+	.dm-analytics-chart {
 		flex: 1;
 		display: flex;
 		flex-direction: column;
-		justify-content: flex-end;
-		gap: 0.4rem;
+		align-items: flex-end;
+		gap: 0.15rem;
+		min-width: 0;
 	}
 
-	.dm-chart-bars {
-		flex: 1;
-		display: flex;
-		align-items: flex-end;
-		gap: clamp(0.4rem, 1.2vw, 0.8rem);
-		min-height: 2.5rem;
+	.dm-chart-svg {
+		width: 100%;
+		height: clamp(2.4rem, 7vw, 3.6rem);
+		overflow: visible;
 	}
 
 	.dm-chart-bar {
-		flex: 1;
-		height: calc(var(--h, 0.4) * 100%);
-		border-radius: 0.2rem 0.2rem 0 0;
-		background: linear-gradient(180deg, #e3b979, #c1552c);
-		transform: scaleY(0);
-		transform-origin: bottom;
+		fill: #e3b979;
+	}
+
+	.dm-chart-line {
+		fill: none;
+		stroke: #c1552c;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.dm-chart-day {
+		font-size: 7px;
+		fill: #b3b3b3;
+		text-anchor: middle;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 	}
 
 	.dm-chart-caption {
-		font-size: clamp(0.42rem, 0.85vw, 0.54rem);
+		font-size: clamp(0.4rem, 0.8vw, 0.5rem);
 		color: #9a9a9a;
 	}
 
-	/* Corner phone reveal — same mechanic as WebsiteShowcase's responsive
-	   beat, showing the creative live in a feed with a real interaction. */
-	.dm-phone {
+	/* The single simulated cursor that drives every beat — a real arrow
+	   glyph plus a ripple ring that pulses at each "click", rather than
+	   separate hand-drawn interaction cues per stage. */
+	.dm-cursor {
 		position: absolute;
-		right: clamp(-0.5rem, -2vw, 0.5rem);
-		bottom: clamp(-1.5rem, -4vw, -1rem);
-		width: clamp(5.5rem, 17vw, 8.5rem);
-		aspect-ratio: 9 / 19.5;
-		padding: 0.45rem 0.4rem;
-		border-radius: 1.6rem;
-		background: #111;
-		box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
-		opacity: 0;
-		transform: translateY(1.5rem) scale(0.85);
-		transform-origin: 90% 100%;
-	}
-
-	.dm-phone-notch {
-		position: absolute;
-		top: 0.45rem;
 		left: 50%;
-		width: 36%;
-		height: 0.4rem;
-		border-radius: 999px;
-		background: #000;
-		transform: translateX(-50%);
-	}
-
-	.dm-phone-screen {
-		position: relative;
-		height: 100%;
-		overflow: hidden;
-		border-radius: 1.25rem;
-		background: #fff;
+		top: 50%;
+		z-index: 8;
 		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-		padding: 0.85rem 0.55rem 0.6rem;
-	}
-
-	.dm-feed-header {
-		display: flex;
-		flex: none;
 		align-items: center;
-		gap: 0.3rem;
+		justify-content: center;
+		width: 1.4rem;
+		height: 1.4rem;
+		margin-left: -0.2rem;
+		margin-top: -0.2rem;
+		opacity: 0;
+		filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
 	}
 
-	.dm-feed-avatar {
-		width: 0.85rem;
-		height: 0.85rem;
-		border-radius: 50%;
-		background: linear-gradient(160deg, #e4c08c, #6f4726);
-	}
-
-	.dm-feed-handle {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-weight: 600;
-		font-size: 0.55rem;
-		color: #0b0b0b;
-	}
-
-	.dm-feed-thumb {
-		position: relative;
-		flex: none;
-		aspect-ratio: 1.3;
-		overflow: hidden;
-		border-radius: 0.5rem;
-		background:
-			radial-gradient(circle at 78% 20%, rgba(63, 107, 79, 0.45) 0%, rgba(63, 107, 79, 0) 42%),
-			radial-gradient(circle at 28% 62%, #f3e9da 0%, #f3e9da 16%, transparent 17%),
-			radial-gradient(circle at 28% 58%, #6f4726 0%, #6f4726 9%, transparent 10%),
-			linear-gradient(160deg, #e9c48d 0%, #c1552c 55%, #7a3c1d 100%);
-	}
-
-	.dm-heart-outline,
-	.dm-heart-fill {
+	.dm-cursor-ring {
 		position: absolute;
-		right: 0.4rem;
-		bottom: 0.4rem;
-		color: #fff;
-	}
-
-	.dm-heart-fill {
+		inset: 0;
+		border-radius: 50%;
+		border: 1.5px solid #c1552c;
 		opacity: 0;
-		color: #e0485c;
-	}
-
-	.dm-feed-caption {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: 0.5rem;
-		line-height: 1.3;
-		color: #3d3d3d;
-	}
-
-	.dm-feed-caption b {
-		color: #0b0b0b;
-	}
-
-	.dm-feed-comment {
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: 0.48rem;
-		color: #6b6b6b;
-		opacity: 0;
-		transform: translateY(3px);
-	}
-
-	.dm-feed-toast {
-		margin-top: auto;
-		width: fit-content;
-		padding: 0.2rem 0.45rem;
-		border-radius: 999px;
-		background: #1b1b1b;
-		color: #fff;
-		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-		font-size: 0.42rem;
-		font-weight: 600;
-		opacity: 0;
-		transform: translateY(6px);
+		transform: scale(0.4);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.dm-stage-item,
 		.dm-stage-number,
 		.dm-stage-name,
-		.dm-stage-desc {
+		.dm-stage-desc,
+		.dm-card {
 			transition: none;
+		}
+
+		.dm-caret {
+			animation: none;
+			opacity: 1;
 		}
 	}
 </style>
@@ -948,21 +1135,26 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 
 	const section = document.querySelector<HTMLElement>('[data-dm-section]');
 	if (section) {
-		const studio = section.querySelector<HTMLElement>('[data-dm-studio]');
-		const photoEl = section.querySelector<HTMLElement>('[data-dm-photo]');
-		const posterEl = section.querySelector<HTMLElement>('[data-dm-poster]');
-		const platformsEl = section.querySelector<HTMLElement>('[data-dm-platforms]');
-		const dashboardEl = section.querySelector<HTMLElement>('[data-dm-dashboard]');
-		const phoneEl = section.querySelector<HTMLElement>('[data-dm-phone]');
+		const chromeLabelEl = section.querySelector<HTMLElement>('[data-dm-chrome-label]');
+		const composerEl = section.querySelector<HTMLElement>('[data-dm-composer]');
+		const publishBtnEl = section.querySelector<HTMLElement>('[data-dm-publish-btn]');
+		const cardsEl = section.querySelector<HTMLElement>('[data-dm-cards]');
+		const insightsLinkEl = section.querySelector<HTMLElement>('[data-dm-insights-link]');
+		const analyticsEl = section.querySelector<HTMLElement>('[data-dm-analytics]');
+		const cursorEl = section.querySelector<HTMLElement>('[data-dm-cursor]');
+		const cursorRingEl = section.querySelector<HTMLElement>('[data-dm-cursor-ring]');
 		const heartOutlineEl = section.querySelector<HTMLElement>('[data-dm-heart-outline]');
 		const heartFillEl = section.querySelector<HTMLElement>('[data-dm-heart-fill]');
-		const commentEl = section.querySelector<HTMLElement>('[data-dm-comment]');
-		const toastEl = section.querySelector<HTMLElement>('[data-dm-toast]');
-		const chromeLabelEl = section.querySelector<HTMLElement>('[data-dm-chrome-label]');
-		const chartBarEls = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-chart] .dm-chart-bar'));
+		const igCommentEl = section.querySelector<HTMLElement>('[data-dm-ig-comment]');
+		const igLikesEl = section.querySelector<HTMLElement>('[data-dm-ig-likes]');
+		const fbReactionsEl = section.querySelector<HTMLElement>('[data-dm-fb-reactions]');
+		const liLikesEl = section.querySelector<HTMLElement>('[data-dm-li-likes]');
+
 		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-stage]'));
-		const platformCards = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-platform]'));
+		const cardEls = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-card]'));
 		const kpiEls = Array.from(section.querySelectorAll<HTMLElement>('[data-dm-kpi]'));
+		const barEls = Array.from(section.querySelectorAll<SVGRectElement>('[data-dm-bar]'));
+		const chartLineEl = section.querySelector<SVGPolylineElement>('[data-dm-chart-line]');
 
 		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -973,21 +1165,29 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 			{ label: 'Conversions', target: 96, format: (n: number) => Math.round(n).toString() },
 		];
 
+		const counters = [
+			{ el: igLikesEl, start: 1162, target: 1284 },
+			{ el: fbReactionsEl, start: 612, target: 734 },
+			{ el: liLikesEl, start: 214, target: 268 },
+		];
+
 		if (
-			!studio ||
-			!photoEl ||
-			!posterEl ||
-			!platformsEl ||
-			!dashboardEl ||
-			!phoneEl ||
+			!chromeLabelEl ||
+			!composerEl ||
+			!publishBtnEl ||
+			!cardsEl ||
+			!insightsLinkEl ||
+			!analyticsEl ||
+			!cursorEl ||
+			!cursorRingEl ||
 			!heartOutlineEl ||
 			!heartFillEl ||
-			!commentEl ||
-			!toastEl ||
-			!chromeLabelEl ||
-			chartBarEls.length !== 6 ||
-			platformCards.length !== 4 ||
-			kpiEls.length !== 4
+			!igCommentEl ||
+			cardEls.length !== 3 ||
+			kpiEls.length !== 4 ||
+			barEls.length !== 7 ||
+			!chartLineEl ||
+			counters.some((counter) => !counter.el)
 		) {
 			// Markup missing an expected part — leave the static defaults as rendered.
 		} else {
@@ -1002,57 +1202,156 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 				kpiEls[index].textContent = kpi.format(value);
 			};
 
+			const setCounter = (index: number, value: number) => {
+				const counter = counters[index];
+				counter.el!.textContent = Math.round(value).toLocaleString('en-US');
+			};
+
+			// Cursor targets, as percentages of the viewport — chosen to line
+			// up with the Publish button, the Instagram like icon and the
+			// insights link as laid out above. Approximate by design, like
+			// every other coordinate in this stage: a decorative cursor only
+			// needs to read as "in the right place," not land pixel-perfect.
+			const CURSOR_START = { left: '70%', top: '83%' };
+			const CURSOR_PUBLISH = { left: '85%', top: '87%' };
+			const CURSOR_HEART = { left: '36%', top: '69%' };
+			const CURSOR_INSIGHTS = { left: '90%', top: '7%' };
+
 			if (prefersReducedMotion) {
-				gsap.set(posterEl, { opacity: 1 });
-				gsap.set(dashboardEl, { y: '0%' });
-				gsap.set(platformsEl, { x: '100%' });
-				gsap.set(phoneEl, { opacity: 0 });
+				gsap.set(composerEl, { opacity: 0 });
+				gsap.set(cardsEl.children, { opacity: 1, y: 0, scale: 1 });
+				gsap.set(analyticsEl, { opacity: 1, y: 0 });
+				gsap.set(cardsEl, { scale: 0.94, y: '-3%', opacity: 0.9 });
+				gsap.set(heartOutlineEl, { opacity: 0 });
+				gsap.set(heartFillEl, { opacity: 1, scale: 1 });
+				gsap.set(igCommentEl, { opacity: 1, y: 0 });
+				gsap.set(insightsLinkEl, { opacity: 1 });
+				gsap.set(cursorEl, { opacity: 0 });
+				gsap.set(chartLineEl, { strokeDashoffset: 0 });
+				counters.forEach((counter, index) => setCounter(index, counter.target));
 				kpiData.forEach((kpi, index) => setKpi(index, kpi.target));
-				gsap.set(chartBarEls, { scaleY: 1 });
+				barEls.forEach((bar) => {
+					bar.setAttribute('y', String(bar.dataset.barY));
+					bar.setAttribute('height', String(bar.dataset.barHeight));
+				});
 				setActiveStage(3);
 			} else {
+				// The bars render at height 0 by default; their real target
+				// geometry (matching the trend line drawn over them) travels
+				// through as data attributes rather than the live y/height,
+				// which starts zeroed.
+				const barFullState = barEls.map((bar) => ({
+					y: Number(bar.dataset.barY),
+					height: Number(bar.dataset.barHeight),
+				}));
+				// Baseline the bars reset to — must match the SVG template's
+				// initial y (chart height minus the bottom label padding).
+				const CHART_RESET_Y = 78;
+				// Frontmatter-computed values aren't visible in this client
+				// script, so the trend line's length travels through as a
+				// data attribute instead.
+				const lineLength = Number(chartLineEl.dataset.lineLength);
+
 				const buildTimeline = () => {
 					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
 
-					// A long first read of the plain product shot before any
-					// motion starts — the same pause returns between loops.
-					const START = 2.2;
 					tl.call(() => setActiveStage(0), [], 0);
+					tl.set(cursorEl, { ...CURSOR_START, opacity: 0 }, 0);
+					tl.to(cursorEl, { opacity: 1, duration: 0.4 }, 0.6);
+					tl.to(cursorEl, { ...CURSOR_PUBLISH, duration: 0.7, ease: 'power2.out' }, 0.9);
 
-					tl.addLabel('create', START)
-						.to(photoEl, { opacity: 0, duration: 0.6 }, START)
-						.to(posterEl, { opacity: 1, duration: 0.6 }, START);
-
-					const publishAt = START + 1.3;
+					const publishAt = 2.2;
 					tl.addLabel('publish', publishAt)
 						.call(() => setActiveStage(1), [], publishAt)
-						.to(studio, { x: '-6%', scale: 0.92, duration: 0.5 }, publishAt)
-						.to(platformsEl, { x: '0%', duration: 0.55, ease: 'power3.out' }, publishAt);
+						.to(cursorEl, { scale: 0.82, duration: 0.08 }, publishAt)
+						.to(cursorEl, { scale: 1, duration: 0.15 }, publishAt + 0.08)
+						.fromTo(
+							cursorRingEl,
+							{ opacity: 0.8, scale: 0.3 },
+							{ opacity: 0, scale: 2, duration: 0.5, ease: 'power2.out' },
+							publishAt,
+						)
+						.to(publishBtnEl, { scale: 0.9, duration: 0.1 }, publishAt)
+						.to(publishBtnEl, { scale: 1, duration: 0.2 }, publishAt + 0.1)
+						.call(() => {
+							chromeLabelEl.textContent = 'Publishing…';
+						}, [], publishAt)
+						.to(composerEl, { opacity: 0, scale: 0.97, duration: 0.4 }, publishAt + 0.15);
 
-					platformCards.forEach((card, index) => {
-						tl.to(card, { opacity: 1, y: 0, duration: 0.3 }, publishAt + 0.35 + index * 0.12);
+					cardEls.forEach((card, index) => {
+						const landAt = publishAt + 0.3 + index * 0.14;
+						tl.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'power3.out' }, landAt);
+
+						// Each post gets a brief spotlight as it settles — a
+						// deepened shadow and a small scale pulse — so every
+						// platform is clearly "brought into focus" in turn
+						// rather than all three just appearing at once.
+						const focusAt = landAt + 0.5;
+						tl.call(() => card.classList.add('is-focused'), [], focusAt)
+							.to(card, { scale: 1.045, duration: 0.22, ease: 'power2.out' }, focusAt)
+							.to(card, { scale: 1, duration: 0.28, ease: 'power2.inOut' }, focusAt + 0.22)
+							.call(() => card.classList.remove('is-focused'), [], focusAt + 0.5);
 					});
 
-					const engageAt = publishAt + 1.5;
+					tl.call(() => {
+						chromeLabelEl.textContent = 'Live now';
+					}, [], publishAt + 0.9);
+
+					const engageAt = publishAt + 1.7;
 					tl.addLabel('engage', engageAt)
 						.call(() => setActiveStage(2), [], engageAt)
-						.to(platformsEl, { x: '100%', duration: 0.4 }, engageAt)
-						.to(studio, { x: '0%', scale: 1, duration: 0.4 }, engageAt)
-						.to(studio, { scale: 0.88, x: '-4%', duration: 0.3 }, engageAt + 0.35)
-						.to(phoneEl, { opacity: 1, y: 0, scale: 1, duration: 0.35 }, engageAt + 0.4);
+						.to(cursorEl, { ...CURSOR_HEART, duration: 0.55, ease: 'power2.out' }, engageAt);
 
-					tl.to(heartFillEl, { opacity: 1, duration: 0.2, ease: 'back.out(3)' }, engageAt + 0.9)
-						.to(commentEl, { opacity: 1, y: 0, duration: 0.3 }, engageAt + 1.15)
-						.to(toastEl, { opacity: 1, y: 0, duration: 0.3 }, engageAt + 1.5);
+					const likeAt = engageAt + 0.6;
+					tl.to(cursorEl, { scale: 0.82, duration: 0.08 }, likeAt)
+						.to(cursorEl, { scale: 1, duration: 0.15 }, likeAt + 0.08)
+						.fromTo(
+							cursorRingEl,
+							{ opacity: 0.8, scale: 0.3 },
+							{ opacity: 0, scale: 2, duration: 0.5, ease: 'power2.out' },
+							likeAt,
+						)
+						.to(heartOutlineEl, { opacity: 0, duration: 0.15 }, likeAt)
+						.to(heartFillEl, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(3)' }, likeAt)
+						.to(igCommentEl, { opacity: 1, y: 0, duration: 0.3 }, likeAt + 0.35);
 
-					const measureAt = engageAt + 2.1;
-					tl.addLabel('measure', measureAt)
-						.call(() => setActiveStage(3), [], measureAt)
+					counters.forEach((counter, index) => {
+						const proxy = { n: counter.start };
+						tl.to(
+							proxy,
+							{
+								n: counter.target,
+								duration: 0.7,
+								ease: 'power1.out',
+								onUpdate() {
+									setCounter(index, proxy.n);
+								},
+							},
+							likeAt + 0.1 + index * 0.12,
+						);
+					});
+
+					const analyseAt = engageAt + 2.1;
+					tl.addLabel('analyse', analyseAt)
+						.call(() => setActiveStage(3), [], analyseAt)
+						.to(cursorEl, { ...CURSOR_INSIGHTS, duration: 0.5, ease: 'power2.out' }, analyseAt);
+
+					const insightsClickAt = analyseAt + 0.55;
+					tl.to(cursorEl, { scale: 0.82, duration: 0.08 }, insightsClickAt)
+						.to(cursorEl, { scale: 1, duration: 0.15 }, insightsClickAt + 0.08)
+						.fromTo(
+							cursorRingEl,
+							{ opacity: 0.8, scale: 0.3 },
+							{ opacity: 0, scale: 2, duration: 0.5, ease: 'power2.out' },
+							insightsClickAt,
+						)
+						.to(insightsLinkEl, { opacity: 1, duration: 0.3 }, analyseAt)
 						.call(() => {
-							chromeLabelEl.textContent = 'Campaign results';
-						}, [], measureAt)
-						.to(phoneEl, { opacity: 0, y: 10, duration: 0.3 }, measureAt)
-						.to(dashboardEl, { y: '0%', duration: 0.55, ease: 'power3.out' }, measureAt + 0.1);
+							chromeLabelEl.textContent = 'Campaign insights';
+						}, [], insightsClickAt)
+						.to(cardsEl, { scale: 0.94, y: '-3%', opacity: 0.88, duration: 0.5 }, insightsClickAt)
+						.to(analyticsEl, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, insightsClickAt + 0.05)
+						.to(cursorEl, { opacity: 0, duration: 0.3 }, insightsClickAt + 0.3);
 
 					kpiEls.forEach((_el, index) => {
 						const kpi = kpiData[index];
@@ -1061,31 +1360,57 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 							proxy,
 							{
 								n: kpi.target,
-								duration: 0.8,
+								duration: 0.7,
 								ease: 'power1.out',
 								onUpdate() {
 									setKpi(index, proxy.n);
 								},
 							},
-							measureAt + 0.5 + index * 0.08,
+							insightsClickAt + 0.3 + index * 0.08,
 						);
 					});
 
-					tl.to(chartBarEls, { scaleY: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }, measureAt + 0.7);
+					barEls.forEach((bar, index) => {
+						const full = barFullState[index];
+						tl.to(
+							bar,
+							{
+								attr: { y: full.y, height: full.height },
+								duration: 0.5,
+								ease: 'power2.out',
+							},
+							insightsClickAt + 0.4 + index * 0.05,
+						);
+					});
 
-					tl.addLabel('hold', measureAt + 2.0);
+					tl.fromTo(
+						chartLineEl,
+						{ strokeDasharray: lineLength, strokeDashoffset: lineLength },
+						{ strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' },
+						insightsClickAt + 0.5,
+					);
+
+					tl.addLabel('hold', analyseAt + 2.4);
 
 					tl.addLabel('reset', 'hold+=1.0')
 						.call(() => {
-							chromeLabelEl.textContent = 'Creative Studio';
+							chromeLabelEl.textContent = 'Campaign Studio';
 						}, [], 'reset')
-						.to(dashboardEl, { y: '100%', duration: 0.4, ease: 'power2.in' }, 'reset')
-						.to(photoEl, { opacity: 1, duration: 0.3 }, 'reset')
-						.to(posterEl, { opacity: 0, duration: 0.3 }, 'reset')
-						.set(chartBarEls, { scaleY: 0 }, 'reset+=0.1')
-						.set(heartFillEl, { opacity: 0 }, 'reset+=0.1')
-						.set([commentEl, toastEl], { opacity: 0, y: 6 }, 'reset+=0.1')
-						.call(() => kpiData.forEach((_kpi, index) => setKpi(index, 0)), [], 'reset+=0.1')
+						.to(analyticsEl, { opacity: 0, y: 16, duration: 0.35 }, 'reset')
+						.to(insightsLinkEl, { opacity: 0, duration: 0.25 }, 'reset')
+						.to(cardsEl, { scale: 1, y: '0%', opacity: 1, duration: 0.35 }, 'reset')
+						.to(cardEls, { opacity: 0, y: 14, scale: 0.92, duration: 0.3 }, 'reset+=0.1')
+						.to(composerEl, { opacity: 1, scale: 1, duration: 0.3 }, 'reset+=0.25')
+						.set([heartFillEl], { opacity: 0, scale: 0.6 }, 'reset+=0.3')
+						.set(heartOutlineEl, { opacity: 1 }, 'reset+=0.3')
+						.set(igCommentEl, { opacity: 0, y: 3 }, 'reset+=0.3')
+						.set(barEls, { attr: { y: CHART_RESET_Y, height: 0 } }, 'reset+=0.3')
+						.set(chartLineEl, { strokeDashoffset: lineLength }, 'reset+=0.3')
+						.call(() => {
+							counters.forEach((counter, index) => setCounter(index, counter.start));
+							kpiData.forEach((_kpi, index) => setKpi(index, 0));
+						}, [], 'reset+=0.3')
+						.set(cursorEl, { ...CURSOR_START, opacity: 0, scale: 1 }, 'reset+=0.3')
 						.call(() => setActiveStage(0), [], 'reset+=0.5')
 						.to({}, { duration: 0.3 }, 'reset+=0.5');
 
@@ -1102,13 +1427,15 @@ const chartBars = [0.35, 0.52, 0.4, 0.68, 0.58, 0.8];
 						isActive = true;
 						tl.pause(0);
 						setActiveStage(0);
-						chromeLabelEl.textContent = 'Creative Studio';
+						chromeLabelEl.textContent = 'Campaign Studio';
+						cardEls.forEach((card) => card.classList.remove('is-focused'));
 						tl.play(0);
 					} else if (isActive) {
 						isActive = false;
 						tl.pause(0);
 						setActiveStage(0);
-						chromeLabelEl.textContent = 'Creative Studio';
+						chromeLabelEl.textContent = 'Campaign Studio';
+						cardEls.forEach((card) => card.classList.remove('is-focused'));
 					}
 				});
 

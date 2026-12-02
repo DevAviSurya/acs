@@ -1,0 +1,946 @@
+---
+// Sixth and final completed service demo. Same two-column shape, stage
+// proportions and activation lifecycle as the other five — but unlike the
+// others, this one animates real photographed products (astro:assets
+// imports under src/assets/merchandise/) rather than CSS/SVG-constructed
+// mockups. GSAP only ever moves, scales, rotates or cross-fades these
+// photos — it never draws product geometry.
+//
+// Sequence: Select (three unbranded products) → Brand (cross-fade each to
+// its branded twin) → Assemble (regroup into one cohesive collection shot
+// — the visual highlight) → Deliver (plain ordered/shipped/delivered state).
+import { Image } from 'astro:assets';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Check from '@lucide/astro/icons/check';
+
+import tshirtUnbranded from '../../assets/merchandise/tshirt-unbranded.png';
+import tshirtBranded from '../../assets/merchandise/tshirt-branded.png';
+import bottleUnbranded from '../../assets/merchandise/bottle-unbranded.png';
+import bottleBranded from '../../assets/merchandise/bottle-branded.png';
+import backpackUnbranded from '../../assets/merchandise/backpack-unbranded.png';
+import backpackBranded from '../../assets/merchandise/backpack-branded.png';
+
+const stages = [
+	{
+		number: '01',
+		name: 'Select',
+		description: 'A T-shirt, a bottle and a backpack — real, photographed products, chosen before a logo goes on.',
+	},
+	{
+		number: '02',
+		name: 'Brand',
+		description: 'One logo is applied to each — printed, etched and embroidered naturally into the real material.',
+	},
+	{
+		number: '03',
+		name: 'Assemble',
+		description: 'The three pieces come together as one cohesive, branded collection — shot like a single photograph.',
+	},
+	{
+		number: '04',
+		name: 'Deliver',
+		description: 'Ordered, produced and shipped — tracked through to delivery at the door.',
+	},
+];
+
+const brand = { name: 'Vantage Supply Co.' };
+
+const products = [
+	{ id: 'tee', unbranded: tshirtUnbranded, branded: tshirtBranded, alt: 'T-shirt', width: 900 },
+	{ id: 'bottle', unbranded: bottleUnbranded, branded: bottleBranded, alt: 'Water bottle', width: 700 },
+	{ id: 'backpack', unbranded: backpackUnbranded, branded: backpackBranded, alt: 'Backpack', width: 900 },
+] as const;
+
+const orderSteps = ['Ordered', 'Shipped', 'Delivered'];
+---
+
+<div class="cm-section" data-cm-section>
+	<div class="grid gap-10 lg:grid-cols-[35fr_65fr] lg:gap-12">
+		<div class="lg:sticky lg:top-32 lg:self-start" data-cm-text>
+			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Corporate Merchandising</p>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">From real product to branded collection.</h2>
+			<p class="mt-3 text-base leading-relaxed text-white/60">
+				Real products, one applied logo, and a complete, cohesive collection — sequenced like a single piece
+				of studio photography, then tracked all the way to delivery.
+			</p>
+
+			<ol class="mt-5 flex flex-col gap-3" data-cm-stage-list>
+				{stages.map((stage, index) => (
+					<li class="cm-stage-item" data-cm-stage={index}>
+						<div class="cm-stage-row">
+							<span class="cm-stage-number">{stage.number}</span>
+							<span class="cm-stage-name">{stage.name}</span>
+						</div>
+						<p class="cm-stage-desc">{stage.description}</p>
+					</li>
+				))}
+			</ol>
+
+			<a href="/services/corporate-merchandising" class="cm-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+				Explore Service
+				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
+			</a>
+		</div>
+
+		<div class="relative" data-cm-stage-wrap>
+			<div class="cm-stage" data-cm-stage-area>
+				<div class="cm-studio" data-cm-studio>
+					<div class="cm-chrome">
+						<span class="cm-dot"></span>
+						<span class="cm-dot"></span>
+						<span class="cm-dot"></span>
+						<span class="cm-chrome-label">Merch Studio</span>
+					</div>
+
+					<div class="cm-viewport" data-cm-viewport>
+						<div class="cm-grid" aria-hidden="true">
+							<span class="cm-grid-line cm-grid-line--v"></span>
+							<span class="cm-grid-line cm-grid-line--h"></span>
+							<span class="cm-grid-corner cm-grid-corner--tl"></span>
+							<span class="cm-grid-corner cm-grid-corner--tr"></span>
+							<span class="cm-grid-corner cm-grid-corner--bl"></span>
+							<span class="cm-grid-corner cm-grid-corner--br"></span>
+						</div>
+
+						<span class="cm-floor-shadow" data-cm-floor-shadow aria-hidden="true"></span>
+
+						<svg class="cm-turntable" data-cm-turntable viewBox="0 0 220 64" aria-hidden="true">
+							<ellipse class="cm-turntable-ring" data-cm-turntable-ring cx="110" cy="32" rx="100" ry="24"></ellipse>
+							<ellipse class="cm-turntable-sweep" data-cm-turntable-sweep cx="110" cy="32" rx="100" ry="24"></ellipse>
+						</svg>
+
+						<div class="cm-logo-tag" data-cm-logo-tag>
+							<svg class="cm-logo-mark" viewBox="0 0 40 32" aria-hidden="true">
+								<path
+									class="cm-logo-path"
+									data-cm-logo-path
+									d="M6 26 L20 6 L34 26"
+									fill="none"
+									stroke="#27303c"
+									stroke-width="3.2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								></path>
+								<circle class="cm-logo-dot" data-cm-logo-dot cx="20" cy="26" r="3" fill="#b08b57"></circle>
+							</svg>
+							<span class="cm-logo-name">{brand.name}</span>
+							<span class="cm-swatches" aria-hidden="true">
+								<span class="cm-swatch" style="--cm-swatch: #27303c"></span>
+								<span class="cm-swatch" style="--cm-swatch: #b08b57"></span>
+								<span class="cm-swatch" style="--cm-swatch: #f8f5ef"></span>
+							</span>
+						</div>
+
+						<div class="cm-annotation" data-cm-annotation aria-hidden="true">
+							<span class="cm-annotation-line"></span>
+							<span class="cm-annotation-text">Brushed stainless &middot; 500ml</span>
+						</div>
+
+						{products.map((product) => (
+							<div class={`cm-item cm-item--${product.id}`} data-cm-item={product.id}>
+								<Image src={product.unbranded} alt={`Unbranded ${product.alt}`} width={product.width} format="webp" class="cm-photo" />
+								<Image
+									src={product.branded}
+									alt={`${product.alt} with the ${brand.name} logo applied`}
+									width={product.width}
+									format="webp"
+									class="cm-photo cm-photo--branded"
+									data-cm-branded
+								/>
+								{product.id === 'bottle' && <span class="cm-shine" data-cm-shine aria-hidden="true"></span>}
+							</div>
+						))}
+
+						<div class="cm-tag cm-tag--tee" data-cm-tag="tee">Heavyweight cotton</div>
+						<div class="cm-tag cm-tag--bottle" data-cm-tag="bottle">Brushed stainless</div>
+						<div class="cm-tag cm-tag--backpack" data-cm-tag="backpack">Recycled nylon</div>
+
+						<div class="cm-order" data-cm-order>
+							<div class="cm-order-track">
+								<span class="cm-order-fill" data-cm-order-fill></span>
+								{orderSteps.map((step, index) => (
+									<div class="cm-order-step" data-cm-order-step={index}>
+										<span class="cm-order-node" data-cm-order-node>
+											<Check class="h-3 w-3" aria-hidden="true" stroke-width={2.5} />
+										</span>
+										<span class="cm-order-label">{step}</span>
+									</div>
+								))}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.cm-section {
+		overflow: hidden;
+	}
+
+	.cm-cta {
+		transition: opacity 0.2s ease;
+	}
+
+	.cm-cta:hover {
+		opacity: 0.75;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cm-cta :global(svg) {
+			transition: none;
+		}
+	}
+
+	.cm-stage-item {
+		padding-left: 0.85rem;
+		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		transition: border-color 0.3s ease;
+	}
+
+	.cm-stage-item.is-active {
+		border-left-color: #fff;
+	}
+
+	.cm-stage-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.cm-stage-number {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.45);
+		transition: color 0.3s ease;
+	}
+
+	.cm-stage-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.75);
+		transition: color 0.3s ease;
+	}
+
+	.cm-stage-item.is-active .cm-stage-number,
+	.cm-stage-item.is-active .cm-stage-name {
+		color: #fff;
+	}
+
+	.cm-stage-desc {
+		margin-top: 0.2rem;
+		max-width: 32ch;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease;
+	}
+
+	.cm-stage-item.is-active .cm-stage-desc {
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.cm-stage {
+		position: relative;
+		aspect-ratio: 4 / 3.1;
+	}
+
+	@media (min-width: 1024px) {
+		.cm-stage {
+			aspect-ratio: 16 / 11;
+		}
+	}
+
+	.cm-studio {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: 0.875rem;
+		background: linear-gradient(165deg, #f8f5ef 0%, #efe8dc 100%);
+		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+	}
+
+	.cm-chrome {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.7rem 1rem;
+		background: #f0f0f0;
+		border-bottom: 1px solid #e4e4e4;
+	}
+
+	.cm-dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: #d2d2d2;
+	}
+
+	.cm-chrome-label {
+		margin-left: 0.4rem;
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+		color: #6b6b6b;
+	}
+
+	.cm-viewport {
+		position: relative;
+		flex: 1;
+		overflow: hidden;
+		perspective: 1400px;
+	}
+
+	/* A faint architectural-drawing layer — center guides and framing
+	   corners — that gives the studio a technical, precision feel without
+	   competing with the products. Constant and understated by design. */
+	.cm-grid {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		opacity: 0.6;
+	}
+
+	.cm-grid-line {
+		position: absolute;
+		background: rgba(39, 48, 60, 0.07);
+	}
+
+	.cm-grid-line--v {
+		left: 50%;
+		top: 9%;
+		bottom: 9%;
+		width: 1px;
+	}
+
+	.cm-grid-line--h {
+		top: 50%;
+		left: 6%;
+		right: 6%;
+		height: 1px;
+	}
+
+	.cm-grid-corner {
+		position: absolute;
+		width: 1.1rem;
+		height: 1.1rem;
+		border: 1px solid rgba(39, 48, 60, 0.16);
+	}
+
+	.cm-grid-corner--tl {
+		left: 5%;
+		top: 7%;
+		border-right: none;
+		border-bottom: none;
+	}
+
+	.cm-grid-corner--tr {
+		right: 5%;
+		top: 7%;
+		border-left: none;
+		border-bottom: none;
+	}
+
+	.cm-grid-corner--bl {
+		left: 5%;
+		bottom: 7%;
+		border-right: none;
+		border-top: none;
+	}
+
+	.cm-grid-corner--br {
+		right: 5%;
+		bottom: 7%;
+		border-left: none;
+		border-top: none;
+	}
+
+	/* A soft contact shadow under the item group — grounds the collection
+	   shot without resorting to a glow. Off by default, brought up only
+	   once the pieces gather for the Assemble beat. */
+	.cm-floor-shadow {
+		position: absolute;
+		left: 10%;
+		top: 68%;
+		width: 80%;
+		height: 22%;
+		border-radius: 50%;
+		background: radial-gradient(ellipse at center, rgba(27, 24, 18, 0.28) 0%, rgba(27, 24, 18, 0) 72%);
+		opacity: 0;
+		filter: blur(2px);
+	}
+
+	/* The bottle's turntable pedestal — a real rotating ring (not the
+	   product photo) plus an orbiting highlight arc, so the "360°" read
+	   comes from genuine motion around a static hero shot rather than a
+	   spun flat image. */
+	.cm-turntable {
+		position: absolute;
+		left: 33%;
+		top: 52%;
+		width: 34%;
+		z-index: 2;
+		opacity: 0;
+		overflow: visible;
+	}
+
+	.cm-turntable-ring {
+		fill: none;
+		stroke: rgba(176, 139, 87, 0.4);
+		stroke-width: 1.4;
+		stroke-dasharray: 3 7;
+	}
+
+	.cm-turntable-sweep {
+		fill: none;
+		stroke: #b08b57;
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-dasharray: 46 600;
+	}
+
+	.cm-logo-tag {
+		position: absolute;
+		left: 5%;
+		top: 7%;
+		width: 30%;
+		max-width: 11rem;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.3rem;
+		padding: clamp(0.55rem, 1.5vw, 0.85rem);
+		border-radius: 0.6rem;
+		background: #fff;
+		box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.4);
+		opacity: 0;
+		transform: scale(0.9);
+		transform-origin: 0% 0%;
+		z-index: 4;
+	}
+
+	.cm-logo-mark {
+		width: clamp(1.4rem, 3.4vw, 2rem);
+		height: auto;
+	}
+
+	:global(.cm-logo-dot) {
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: 50% 50%;
+	}
+
+	.cm-logo-name {
+		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.55rem, 1.1vw, 0.7rem);
+		color: #6b6b63;
+	}
+
+	/* Brand colour swatches ride along inside the logo tag, so they fade
+	   and scale in with it automatically — no separate animation needed. */
+	.cm-swatches {
+		display: flex;
+		gap: 0.3rem;
+		margin-top: 0.15rem;
+	}
+
+	.cm-swatch {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--cm-swatch);
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+	}
+
+	/* A small technical callout pinned near the bottle's hero position —
+	   material and volume, in the same restrained, monospace voice as the
+	   stage numbers. */
+	.cm-annotation {
+		position: absolute;
+		right: 4%;
+		top: 5%;
+		z-index: 4;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		opacity: 0;
+	}
+
+	.cm-annotation-line {
+		width: 1px;
+		height: 1.4rem;
+		background: rgba(176, 139, 87, 0.55);
+	}
+
+	.cm-annotation-text {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: clamp(0.56rem, 1vw, 0.65rem);
+		letter-spacing: 0.03em;
+		color: rgba(39, 48, 60, 0.55);
+		white-space: nowrap;
+	}
+
+	/* Each product is a real photograph (astro:assets import), never a
+	   drawn shape. The unbranded and branded photos sit stacked in the
+	   same box — cross-fading opacity is the only thing that "applies"
+	   the logo. A per-item drop-shadow follows the photo's own alpha
+	   silhouette, so the grounding shadow matches the actual product
+	   outline instead of a generic blob. */
+	.cm-item {
+		position: absolute;
+		transform-origin: 50% 50%;
+		filter: drop-shadow(0 22px 26px rgba(20, 18, 14, 0.28));
+	}
+
+	.cm-photo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.cm-photo--branded {
+		opacity: 0;
+	}
+
+	.cm-item--tee {
+		left: 3%;
+		top: 24%;
+		width: 36%;
+		aspect-ratio: 1312 / 1199;
+		z-index: 1;
+	}
+
+	.cm-item--bottle {
+		left: 41%;
+		top: 15%;
+		width: 19.5%;
+		aspect-ratio: 1024 / 1536;
+		z-index: 3;
+		/* Contains the shine sweep below to the bottle's own box — without
+		   this, its wide xPercent travel bleeds into the backpack behind it.
+		   overflow:hidden here does not clip the drop-shadow filter above,
+		   which is unaffected by the element's own overflow. */
+		overflow: hidden;
+	}
+
+	.cm-item--backpack {
+		left: 63%;
+		top: 22%;
+		width: 36%;
+		aspect-ratio: 1312 / 1199;
+		z-index: 2;
+	}
+
+	/* The bottle's source photo carries a baked-in square vignette rather
+	   than a transparent cut-out. A radial mask feathers that hard edge
+	   into a soft spotlight pool instead of fighting the asset. */
+	.cm-item--bottle .cm-photo {
+		mask-image: radial-gradient(closest-side, #000 56%, transparent 100%);
+		-webkit-mask-image: radial-gradient(closest-side, #000 56%, transparent 100%);
+	}
+
+	/* A moving specular sweep across the bottle — paired with the turntable
+	   ring to sell "rotating under studio light" without rotating the flat
+	   photo itself. */
+	.cm-shine {
+		position: absolute;
+		left: 50%;
+		top: -10%;
+		bottom: -10%;
+		width: 24%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+		mix-blend-mode: screen;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* Per-item material callouts — visible only during Select, a quiet
+	   technical detail rather than a label. */
+	.cm-tag {
+		position: absolute;
+		z-index: 4;
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: clamp(0.56rem, 1vw, 0.65rem);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: rgba(39, 48, 60, 0.5);
+		opacity: 0;
+	}
+
+	.cm-tag::before {
+		content: '';
+		width: 0.9rem;
+		height: 1px;
+		background: rgba(39, 48, 60, 0.3);
+	}
+
+	.cm-tag--tee {
+		left: 3%;
+		top: 73%;
+	}
+
+	.cm-tag--bottle {
+		left: 38%;
+		top: 59%;
+	}
+
+	.cm-tag--backpack {
+		left: 63%;
+		top: 71%;
+	}
+
+	/* Ordered / Shipped / Delivered — deliberately plain: a line, three
+	   nodes, no icons beyond a checkmark once a step is reached. */
+	.cm-order {
+		position: absolute;
+		left: 10%;
+		right: 10%;
+		top: 50%;
+		transform: translateY(-50%);
+		opacity: 0;
+	}
+
+	.cm-order-track {
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.cm-order-track::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0.55rem;
+		height: 2px;
+		background: rgba(27, 24, 18, 0.12);
+	}
+
+	.cm-order-fill {
+		position: absolute;
+		left: 0;
+		top: 0.55rem;
+		height: 2px;
+		width: 100%;
+		background: #b08b57;
+		transform: scaleX(0);
+		transform-origin: 0% 50%;
+	}
+
+	.cm-order-step {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.cm-order-node {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.4rem;
+		height: 1.4rem;
+		border-radius: 50%;
+		background: #f8f5ef;
+		border: 2px solid rgba(27, 24, 18, 0.18);
+		color: transparent;
+		transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+	}
+
+	.cm-order-step.is-done .cm-order-node {
+		background: #b08b57;
+		border-color: #b08b57;
+		color: #fff;
+	}
+
+	.cm-order-label {
+		font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+		font-weight: 600;
+		font-size: clamp(0.6rem, 1.3vw, 0.75rem);
+		color: rgba(27, 24, 18, 0.45);
+		transition: color 0.3s ease;
+	}
+
+	.cm-order-step.is-done .cm-order-label {
+		color: #27303c;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cm-stage-item,
+		.cm-stage-number,
+		.cm-stage-name,
+		.cm-stage-desc,
+		.cm-order-node,
+		.cm-order-label {
+			transition: none;
+		}
+
+		.cm-shine {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	const section = document.querySelector<HTMLElement>('[data-cm-section]');
+	if (section) {
+		const logoTag = section.querySelector<HTMLElement>('[data-cm-logo-tag]');
+		const logoPath = section.querySelector<SVGPathElement>('[data-cm-logo-path]');
+		const logoDot = section.querySelector<SVGCircleElement>('[data-cm-logo-dot]');
+		const floorShadow = section.querySelector<HTMLElement>('[data-cm-floor-shadow]');
+		const orderWrap = section.querySelector<HTMLElement>('[data-cm-order]');
+		const orderFill = section.querySelector<HTMLElement>('[data-cm-order-fill]');
+		const orderSteps = Array.from(section.querySelectorAll<HTMLElement>('[data-cm-order-step]'));
+		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-cm-stage]'));
+		const brandedPhotos = Array.from(section.querySelectorAll<HTMLElement>('[data-cm-branded]'));
+		const turntable = section.querySelector<SVGSVGElement>('[data-cm-turntable]');
+		const turntableRing = section.querySelector<SVGEllipseElement>('[data-cm-turntable-ring]');
+		const turntableSweep = section.querySelector<SVGEllipseElement>('[data-cm-turntable-sweep]');
+		const shine = section.querySelector<HTMLElement>('[data-cm-shine]');
+		const annotation = section.querySelector<HTMLElement>('[data-cm-annotation]');
+		const materialTags = Array.from(section.querySelectorAll<HTMLElement>('[data-cm-tag]'));
+
+		const itemIds = ['tee', 'bottle', 'backpack'] as const;
+		type ItemId = (typeof itemIds)[number];
+		const itemEls = itemIds.map((id) => section.querySelector<HTMLElement>(`[data-cm-item="${id}"]`));
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (
+			!logoTag ||
+			!logoPath ||
+			!logoDot ||
+			!floorShadow ||
+			!orderWrap ||
+			!orderFill ||
+			orderSteps.length !== 3 ||
+			brandedPhotos.length !== 3 ||
+			itemEls.some((el) => !el) ||
+			!turntable ||
+			!turntableRing ||
+			!turntableSweep ||
+			!shine ||
+			!annotation ||
+			materialTags.length !== 3
+		) {
+			// Markup missing an expected part — leave the static defaults as rendered.
+		} else {
+			const items = Object.fromEntries(itemIds.map((id, index) => [id, itemEls[index] as HTMLElement])) as Record<ItemId, HTMLElement>;
+
+			// Spread-out "Select" layout vs. the tighter, slightly rotated
+			// "Assemble" grouping — the same three photographed elements
+			// move and rotate rather than being swapped for new ones.
+			const selectPos: Record<ItemId, { left: string; top: string; width: string; rotate: number }> = {
+				tee: { left: '3%', top: '24%', width: '36%', rotate: 0 },
+				bottle: { left: '41%', top: '15%', width: '19.5%', rotate: 0 },
+				backpack: { left: '63%', top: '22%', width: '36%', rotate: 0 },
+			};
+			// Tighter, overlapping "Assemble" grouping — the bottle moves to
+			// the front-center as the hero (highest z-index, largest relative
+			// gain) while the tee and backpack flank it just behind.
+			const assemblePos: Record<ItemId, { left: string; top: string; width: string; rotate: number }> = {
+				bottle: { left: '39%', top: '10%', width: '22%', rotate: 0 },
+				tee: { left: '9%', top: '14%', width: '44%', rotate: -3 },
+				backpack: { left: '47%', top: '16%', width: '41%', rotate: 4 },
+			};
+
+			const logoLen = logoPath.getTotalLength();
+			gsap.set(logoPath, { strokeDasharray: logoLen, strokeDashoffset: logoLen });
+
+			const setActiveStage = (index: number) => {
+				stageItems.forEach((item, itemIndex) => {
+					item.classList.toggle('is-active', itemIndex === index);
+				});
+			};
+
+			if (prefersReducedMotion) {
+				// Static fallback settles on the Assemble beat — the
+				// brief's explicit visual highlight — fully branded.
+				gsap.set(logoTag, { opacity: 0 });
+				gsap.set(brandedPhotos, { opacity: 1 });
+				gsap.set(floorShadow, { opacity: 1 });
+				gsap.set(orderWrap, { opacity: 0 });
+				gsap.set(turntable, { opacity: 0.85 });
+				gsap.set(shine, { opacity: 0 });
+				gsap.set(annotation, { opacity: 1 });
+				gsap.set(materialTags, { opacity: 0 });
+				gsap.set([items.bottle, items.backpack], { rotationY: 0, rotationX: 0 });
+				itemIds.forEach((id) => gsap.set(items[id], assemblePos[id]));
+				setActiveStage(2);
+			} else {
+				const buildTimeline = () => {
+					const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+
+					// A long first read of the unbranded products before
+					// branding begins — the same pause returns each loop.
+					const START = 2.4;
+					tl.call(() => setActiveStage(0), [], 0);
+					tl.set(turntable, { opacity: 0.32 }, 0);
+					tl.set(shine, { opacity: 0.45 }, 0);
+					tl.to(materialTags, { opacity: 1, duration: 0.4, stagger: 0.08 }, 0.15);
+
+					const brandAt = START;
+					tl.addLabel('brand', brandAt)
+						.call(() => setActiveStage(1), [], brandAt)
+						.to(logoTag, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }, brandAt)
+						.to(logoPath, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, brandAt + 0.1)
+						.to(logoDot, { opacity: 1, scale: 1.4, duration: 0.2, ease: 'back.out(3)' }, brandAt + 0.55)
+						.to(logoDot, { scale: 1, duration: 0.15 }, brandAt + 0.75)
+						.to(materialTags, { opacity: 0, duration: 0.3 }, brandAt)
+						.to(turntable, { opacity: 0.85, duration: 0.5 }, brandAt)
+						.to(shine, { opacity: 0.7, duration: 0.5 }, brandAt)
+						.to(annotation, { opacity: 1, duration: 0.4 }, brandAt + 0.3);
+
+					itemIds.forEach((id, index) => {
+						const at = brandAt + 0.8 + index * 0.3;
+						const branded = items[id].querySelector<HTMLElement>('[data-cm-branded]');
+						if (branded) tl.to(branded, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, at);
+					});
+
+					const assembleAt = brandAt + 2.3;
+					tl.addLabel('assemble', assembleAt)
+						.call(() => setActiveStage(2), [], assembleAt)
+						.to(logoTag, { opacity: 0, scale: 0.9, duration: 0.3 }, assembleAt)
+						.to(floorShadow, { opacity: 1, duration: 0.5 }, assembleAt + 0.15)
+						.to(turntable, { opacity: 1, duration: 0.4 }, assembleAt + 0.3);
+
+					itemIds.forEach((id) => {
+						tl.to(items[id], { ...assemblePos[id], duration: 0.85, ease: 'power3.out' }, assembleAt);
+					});
+
+					// The Assemble shot is the highlight — hold it
+					// noticeably longer than any other beat.
+					tl.addLabel('hold', assembleAt + 1.9);
+
+					const deliverAt = assembleAt + 2.6;
+					tl.addLabel('deliver', deliverAt)
+						.call(() => setActiveStage(3), [], deliverAt)
+						.to(Object.values(items), { opacity: 0.22, scale: 0.92, duration: 0.5 }, deliverAt)
+						.to(orderWrap, { opacity: 1, duration: 0.4 }, deliverAt + 0.15)
+						.to(turntable, { opacity: 0, duration: 0.4 }, deliverAt)
+						.to(shine, { opacity: 0, duration: 0.4 }, deliverAt)
+						.to(annotation, { opacity: 0, duration: 0.3 }, deliverAt);
+
+					orderSteps.forEach((step, index) => {
+						const at = deliverAt + 0.35 + index * 0.55;
+						tl.call(() => step.classList.add('is-done'), [], at);
+						tl.to(orderFill, { scaleX: (index + 1) / orderSteps.length, duration: 0.5 }, at);
+					});
+
+					tl.addLabel('holdDeliver', deliverAt + 2.4);
+
+					// Items fully disappear before they're repositioned, then
+					// fade back in already at the Select layout — repositioning
+					// a large, tucked-together Assemble group straight into a
+					// spread-out Select one while fully visible read as a hard
+					// teleport, especially at the bigger sizes used here.
+					tl.addLabel('reset', 'holdDeliver+=1.0')
+						.to(orderWrap, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(Object.values(items), { opacity: 0, scale: 0.92, duration: 0.3 }, 'reset')
+						.to(floorShadow, { opacity: 0, duration: 0.3 }, 'reset')
+						.to(brandedPhotos, { opacity: 0, duration: 0.3 }, 'reset');
+
+					itemIds.forEach((id) => {
+						tl.set(items[id], selectPos[id], 'reset+=0.3');
+					});
+
+					tl.call(() => orderSteps.forEach((step) => step.classList.remove('is-done')), [], 'reset+=0.3');
+					tl.set(orderFill, { scaleX: 0 }, 'reset+=0.3');
+					tl.set(logoTag, { opacity: 0, scale: 0.9 }, 'reset+=0.3');
+					tl.set(logoPath, { strokeDashoffset: logoLen }, 'reset+=0.3');
+					tl.set(logoDot, { opacity: 0, scale: 1 }, 'reset+=0.3');
+					tl.to(Object.values(items), { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }, 'reset+=0.35');
+					tl.call(() => setActiveStage(0), [], 'reset+=0.5').to({}, { duration: 0.3 }, 'reset+=0.5');
+
+					return tl;
+				};
+
+				// Ambient, stage-independent motion — the turntable spin, the
+				// bottle's gentle sway and the backpack's small-amplitude
+				// tilt run continuously underneath the staged timeline, which
+				// only ever toggles their opacity. Kept separate so a real,
+				// uninterrupted rotation is what reads as "360°," rather than
+				// a flat photo being spun.
+				const ambientTweens: gsap.core.Tween[] = [
+					// Travel the dash pattern around the *fixed* ellipse path
+					// rather than rotating the ellipse itself — spinning a
+					// flat oval in 2D makes it visibly morph into a sliver
+					// every quarter turn. -646 is one full dash-pattern
+					// length, so the loop seam is invisible.
+					gsap.to(turntableSweep, { strokeDashoffset: -646, duration: 9, repeat: -1, ease: 'none' }),
+					gsap.to(items.bottle, { rotationY: 10, rotationX: -2.5, duration: 3.6, repeat: -1, yoyo: true, ease: 'sine.inOut' }),
+					gsap.to(items.backpack, { rotationY: 7, duration: 4.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }),
+					gsap.to(Object.values(items), {
+						y: '-=6',
+						duration: 2.6,
+						repeat: -1,
+						yoyo: true,
+						ease: 'sine.inOut',
+						stagger: { each: 0.4, from: 'start' },
+					}),
+					gsap.fromTo(
+						shine,
+						{ xPercent: -250 },
+						{ xPercent: 450, duration: 4.5, repeat: -1, repeatDelay: 1.2, ease: 'power1.inOut' },
+					),
+				];
+				ambientTweens.forEach((tween) => tween.pause());
+
+				const playAmbient = () => ambientTweens.forEach((tween) => tween.play(0));
+				const pauseAmbient = () => ambientTweens.forEach((tween) => tween.pause());
+				const resumeAmbient = () => ambientTweens.forEach((tween) => tween.resume());
+
+				const MY_SLUG = 'corporate-merchandising';
+				const tl = buildTimeline();
+				let isActive = false;
+
+				document.addEventListener('services:activate', (event) => {
+					const detail = (event as CustomEvent<{ slug: string }>).detail;
+					if (detail?.slug === MY_SLUG) {
+						isActive = true;
+						tl.pause(0);
+						setActiveStage(0);
+						tl.play(0);
+						playAmbient();
+					} else if (isActive) {
+						isActive = false;
+						tl.pause(0);
+						setActiveStage(0);
+						pauseAmbient();
+					}
+				});
+
+				document.addEventListener('services:pause', () => {
+					if (isActive) {
+						tl.pause();
+						pauseAmbient();
+					}
+				});
+
+				document.addEventListener('services:resume', () => {
+					if (isActive) {
+						tl.resume();
+						resumeAmbient();
+					}
+				});
+			}
+		}
+	}
+</script>
