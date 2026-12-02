@@ -1,82 +1,117 @@
 ---
-import Users from '@lucide/astro/icons/users';
-import Zap from '@lucide/astro/icons/zap';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
-import MapPin from '@lucide/astro/icons/map-pin';
-import Check from '@lucide/astro/icons/check';
-import X from '@lucide/astro/icons/x';
-
 const reasons = [
-	{
-		icon: Users,
-		title: 'One point of contact',
-		description: 'A single team coordinates every discipline, so you are never passed between vendors.',
-	},
-	{
-		icon: Zap,
-		title: 'Responsive by default',
-		description: 'Clear timelines and direct communication from first brief to final delivery.',
-	},
-	{
-		icon: ShieldCheck,
-		title: 'Consistent quality',
-		description: 'The same standards applied whether the deliverable is code, artwork, or a finished product.',
-	},
-	{
-		icon: MapPin,
-		title: 'Local, accountable support',
-		description: 'A team you can reach directly, with ongoing support after the project ships.',
-	},
+ { title: 'One accountable partner.', description: 'Bring technology, creative work and production into one coordinated relationship — with fewer handoffs and a clear point of contact.', label: 'Connected expertise' },
+ { title: 'Clarity at every step.', description: 'Know what is being delivered, what comes next and where decisions are needed. We align expectations before work begins.', label: 'Clear direction' },
+ { title: 'A consistent standard.', description: 'From digital interfaces to printed materials, we keep functionality, visual identity and attention to detail aligned with your brief.', label: 'Considered quality' },
+ { title: 'Local presence. Lasting relationships.', description: 'Work directly with a Canadian business partner, with practical handover and ongoing support options as your needs evolve.', label: 'Direct support' },
 ];
-
 const comparison = [
-	{ row: 'Point of contact', vendors: 'A different one for each discipline', attribute: 'One team, start to finish' },
-	{ row: 'Timelines', vendors: 'Coordinated manually, across calendars', attribute: 'Managed under a single plan' },
-	{ row: 'Quality & brand consistency', vendors: 'Varies by vendor', attribute: 'Held to one standard throughout' },
-	{ row: 'Procurement overhead', vendors: 'Separate contracts & invoices', attribute: 'One relationship to manage' },
+ { aspect: 'Accountability', vendors: 'Separate points of contact', attribute: 'One accountable partner' },
+ { aspect: 'Communication', vendors: 'Multiple communication channels', attribute: 'Direct, coordinated communication' },
+ { aspect: 'Project delivery', vendors: 'Independent schedules', attribute: 'A coordinated delivery plan' },
+ { aspect: 'Brand consistency', vendors: 'Separate creative approaches', attribute: 'One aligned brand direction' },
+ { aspect: 'Procurement', vendors: 'Multiple vendor relationships', attribute: 'One relationship to manage' },
+ { aspect: 'Scalability', vendors: 'Source additional providers as needed', attribute: 'Access complementary services' },
+ { aspect: 'Ongoing support', vendors: 'Separate support arrangements', attribute: 'Coordinated support options' },
 ];
 ---
+<section class="bg-brand-surface py-20 sm:py-28 text-brand-foreground" data-why-attribute>
+ <div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
+   <p class="text-sm font-semibold uppercase tracking-[0.2em] font-heading">Why Attribute</p>
+   <div class="mt-6 flex flex-col items-center gap-2">
+       <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">More connected. Less complicated.</h2>
+       <p class="max-w-[58ch] text-[clamp(1rem,1.5vw,1.16rem)] leading-[1.65] text-brand-muted text-center">Technology, creativity and production — brought together under one accountable partnership. Less coordination for you. More focus on moving your business forward.</p>
+   </div>
 
-<section class="bg-brand-surface py-20 sm:py-28">
-	<div class="mx-auto max-w-7xl px-6 lg:px-8">
-		<div class="max-w-2xl">
-			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent" data-reveal="up">Why Attribute</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl" data-reveal="text">
-				Built to be the only call you need to make
-			</h2>
-		</div>
-
-		<div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
-			{reasons.map((reason) => (
-				<div>
-					<div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-accent/10 text-brand-accent">
-						<reason.icon class="h-5 w-5" aria-hidden="true" stroke-width={1.75} />
-					</div>
-					<h3 class="mt-5 text-base font-semibold text-brand-foreground">{reason.title}</h3>
-					<p class="mt-2 text-sm leading-relaxed text-brand-muted">{reason.description}</p>
-				</div>
-			))}
-		</div>
-
-		<div class="mt-16 overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-bg" data-reveal="up">
-			<div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-brand-border/70 bg-brand-surface text-xs font-semibold uppercase tracking-wider text-brand-muted">
-				<div class="px-5 py-4 sm:px-6">Working with</div>
-				<div class="px-5 py-4 sm:px-6">Multiple vendors</div>
-				<div class="px-5 py-4 text-brand-foreground sm:px-6">Attribute</div>
-			</div>
-			{comparison.map((item) => (
-				<div class="grid grid-cols-[1.3fr_1fr_1fr] border-b border-brand-border/50 text-sm last:border-b-0">
-					<div class="px-5 py-4 font-medium text-brand-foreground sm:px-6">{item.row}</div>
-					<div class="flex items-start gap-2 px-5 py-4 text-brand-muted sm:px-6">
-						<X class="mt-0.5 h-4 w-4 shrink-0 text-brand-muted/70" aria-hidden="true" stroke-width={2} />
-						<span>{item.vendors}</span>
-					</div>
-					<div class="flex items-start gap-2 px-5 py-4 text-brand-foreground sm:px-6">
-						<Check class="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={2} />
-						<span>{item.attribute}</span>
-					</div>
-				</div>
-			))}
-		</div>
-	</div>
+  <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-px mt-[clamp(2.5rem,5vw,4.5rem)] rounded-[1.2rem] border border-[color-mix(in_srgb,currentColor_14%,transparent)] bg-[color-mix(in_srgb,currentColor_14%,transparent)] overflow-hidden">
+   {reasons.map((reason,i)=>(
+    <article class="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] max-[1000px]:grid-cols-1 items-center gap-5 max-[1000px]:gap-[0.8rem] p-[clamp(1.4rem,2.5vw,2.4rem)] max-sm:p-6 bg-brand-bg text-brand-foreground" data-wa-reason>
+     <div class="min-w-0 max-[1000px]:mx-auto max-[1000px]:w-full max-[1000px]:max-w-[250px] max-sm:max-w-[220px]" aria-hidden="true">
+      <svg viewBox="0 0 300 190" fill="none" class="w-full h-auto block">
+       <defs>
+        <linearGradient id={`wa-metal-${i}`} x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#a9afb5"/><stop offset=".42" stop-color="#555d65"/><stop offset="1" stop-color="#20262d"/></linearGradient>
+        <linearGradient id={`wa-edge-${i}`}><stop stop-color="#e4e7e9"/><stop offset="1" stop-color="#69717b"/></linearGradient>
+       </defs>
+       <ellipse cx="150" cy="158" rx="92" ry="15" fill="#111" opacity=".08"/>
+       {i===0 && <g>
+        {[[40,43],[260,43],[40,145],[260,145]].map(([x,y])=><g><path d={`M${x} ${y}H${x<150?87:213}L150 94`} stroke="#8b9299" stroke-width="1" data-wa-line/><rect x={x-18} y={y-18} width="36" height="36" rx="7" fill="#e5e6e7" stroke="#a8adb2"/><path d={`M${x-6} ${y}h12M${x} ${y-6}v12`} stroke="#5b6269"/></g>)}
+        <g data-wa-piece><path d="M150 45L203 75V113L150 144L97 113V75Z" fill="#242a30" stroke="#727981"/><path d="M150 45L203 75L150 106L97 75Z" fill={`url(#wa-metal-${i})`} stroke={`url(#wa-edge-${i})`}/><path d="M150 106V144" stroke="#9299a0"/><path d="M132 83L150 58L168 83M141 76H159" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="150" cy="89" r="2" fill="#fff"/></g>
+       </g>}
+       {i===1 && <g>
+        <circle cx="150" cy="94" r="73" stroke="#a7adb2" stroke-dasharray="1 6"/><circle cx="150" cy="94" r="62" stroke="#a7adb2"/>
+        <g data-wa-piece><circle cx="150" cy="98" r="48" fill="#262c32"/><circle cx="150" cy="92" r="48" fill={`url(#wa-metal-${i})`} stroke={`url(#wa-edge-${i})`}/><circle cx="150" cy="92" r="38" fill="#23292f" stroke="#777f88"/>{Array.from({length:12},(_,n)=>{const a=n*Math.PI/6;return <path d={`M${150+32*Math.cos(a)} ${92+32*Math.sin(a)}L${150+36*Math.cos(a)} ${92+36*Math.sin(a)}`} stroke="#aeb5bc"/>})}<path d="M150 68V92L168 102" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="150" cy="92" r="3" fill="#fff"/></g>
+        <path d="M32 67H76M42 94H76M52 121H76M224 67H268M224 94H258M224 121H248" stroke="#979da3" data-wa-line/>
+       </g>}
+       {i===2 && <g>
+        {[125,102,79,56].map((y,j)=><g data-wa-piece><path d={`M150 ${y-35}L225 ${y}V${y+10}L150 ${y+45}L75 ${y+10}V${y}Z`} fill={['#a4a9ae','#858d95','#58616a','#252b31'][j]} stroke="#8a929a"/><path d={`M150 ${y-35}L225 ${y}L150 ${y+35}L75 ${y}Z`} fill={`url(#wa-metal-${i})`} stroke="#bbc1c7"/></g>)}
+        <path d="M135 56L146 66L167 43" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-wa-line/><path d="M57 56V125M51 56H63M51 125H63M243 56V125M237 56H249M237 125H249" stroke="#959da5"/>
+       </g>}
+       {i===3 && <g>
+        {[82,61,39].map(r=><ellipse cx="150" cy="133" rx={r} ry={r*.31} stroke="#a2a8ae"/>)}
+        <path d="M150 18V164M48 133H252" stroke="#a2a8ae" stroke-dasharray="3 5"/>
+        <g data-wa-piece><path d="M150 23C117 23 101 57 118 84L150 127L182 84C199 57 183 23 150 23Z" fill={`url(#wa-metal-${i})`} stroke="#7d858d"/><circle cx="150" cy="61" r="17" fill="#e8e9e8" stroke="#c3c8cd"/><circle cx="150" cy="61" r="8" fill="#363e46"/></g><circle cx="150" cy="133" r="4" fill="#333a41" data-wa-piece/>
+       </g>}
+      </svg>
+     </div>
+     <div class="min-w-0"><p class="font-mono text-[0.69rem] font-medium uppercase tracking-[0.09em] leading-normal text-brand-muted"><span>0{i+1}</span> / {reason.label}</p><h3 class="font-heading text-[clamp(1.25rem,1.8vw,1.75rem)] leading-[1.15] tracking-[-0.035em] font-semibold my-[0.65rem]">{reason.title}</h3><p class="text-brand-muted text-[0.91rem] leading-[1.6]">{reason.description}</p></div>
+    </article>
+   ))}
+  </div>
+  <div class="text-left text-brand-foreground mt-[clamp(2rem,4vw,3.5rem)] py-[clamp(1.4rem,4vw,3.5rem)] max-sm:p-[1.15rem]" data-wa-advantage>
+   <header>
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] font-heading">The Attribute advantage</p><h3 class="my-[0.7rem] text-3xl font-semibold tracking-tight sm:text-4xl">Six capabilities. One relationship.</h3><p class="mt-[0.7rem] max-w-[62ch] leading-[1.6] text-brand-muted">Choose the services you need, with coordination across the disciplines that matter to your project.</p></header>
+   <div class="mt-8 overflow-hidden rounded-[0.85rem] border border-brand-border bg-brand-bg">
+    <table class="w-full border-collapse table-fixed text-left leading-[1.55] text-[0.79rem] sm:text-[clamp(0.85rem,1.15vw,1rem)]" aria-label="The Attribute advantage: comparison of vendor arrangements">
+     <colgroup><col class="w-[26%] max-sm:w-[27%]"/><col/><col/></colgroup>
+     <thead><tr>
+      <th scope="col" class="px-[clamp(0.85rem,2.2vw,1.6rem)] py-[clamp(0.8rem,2vw,1.35rem)] align-middle [overflow-wrap:anywhere] max-sm:px-[0.45rem] max-sm:py-3 max-sm:align-top text-[0.73rem] font-semibold tracking-[0] text-brand-muted bg-brand-surface sm:text-[0.78rem] sm:tracking-[0.035em]">Experience</th>
+      <th scope="col" class="px-[clamp(0.85rem,2.2vw,1.6rem)] py-[clamp(0.8rem,2vw,1.35rem)] align-middle [overflow-wrap:anywhere] max-sm:px-[0.45rem] max-sm:py-3 max-sm:align-top text-[0.73rem] font-semibold tracking-[0] text-brand-muted bg-brand-surface sm:text-[0.78rem] sm:tracking-[0.035em]">Multiple vendors</th>
+      <th scope="col" class="px-[clamp(0.85rem,2.2vw,1.6rem)] py-[clamp(0.8rem,2vw,1.35rem)] align-middle [overflow-wrap:anywhere] max-sm:px-[0.45rem] max-sm:py-3 max-sm:align-top text-[0.85rem] font-semibold tracking-[0] text-brand-foreground bg-brand-accent-foreground sm:text-[1rem] sm:tracking-[0.035em]">Attribute</th>
+     </tr></thead>
+     <tbody>
+      {comparison.map(item=>(
+       <tr data-wa-row class="border-t border-brand-border">
+        <th scope="row" class="px-[clamp(0.85rem,2.2vw,1.6rem)] py-[clamp(0.8rem,2vw,1.35rem)] align-middle [overflow-wrap:anywhere] max-sm:px-[0.45rem] max-sm:py-3 max-sm:align-top font-semibold text-brand-foreground">{item.aspect}</th>
+        <td class="px-[clamp(0.85rem,2.2vw,1.6rem)] py-[clamp(0.8rem,2vw,1.35rem)] align-middle [overflow-wrap:anywhere] max-sm:px-[0.45rem] max-sm:py-3 max-sm:align-top text-brand-muted">{item.vendors}</td>
+        <td class="px-[clamp(0.85rem,2.2vw,1.6rem)] py-[clamp(0.8rem,2vw,1.35rem)] align-middle [overflow-wrap:anywhere] max-sm:px-[0.45rem] max-sm:py-3 max-sm:align-top text-brand-foreground bg-[color-mix(in_srgb,var(--color-brand-accent-foreground)_55%,transparent)]"><span class="flex items-start gap-[0.3rem] sm:gap-[0.65rem]"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mt-[0.15rem] h-[0.85rem] w-[0.85rem] shrink-0 basis-[0.85rem] text-brand-accent sm:h-[1.15rem] sm:w-[1.15rem] sm:basis-[1.15rem]"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{item.attribute}</span></span></td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+   </div>
+   <p class="text-brand-muted text-[0.75rem] leading-[1.5] mt-[0.85rem]">Illustrative comparison of separate vendor arrangements and a coordinated partnership.</p>
+   <footer class="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-brand-border pt-6"><div><strong class="block text-[1.1rem]">Less coordination.</strong><span class="mt-[0.35rem] block text-[0.9rem] text-brand-muted">More room to focus on your business.</span></div>
+    <a href="#contact" class="inline-flex items-center gap-[1.3rem] bg-brand-foreground text-brand-bg px-[1.2rem] py-[0.85rem] rounded-full text-[0.9rem] font-semibold transition-colors hover:bg-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-foreground focus-visible:outline-offset-4 motion-reduce:transition-none">Start a conversation <span aria-hidden="true">↗</span></a>
+</footer>
+  </div>
+ </div>
 </section>
+<script>
+ import { gsap } from 'gsap';
+ import { ScrollTrigger } from 'gsap/ScrollTrigger';
+ gsap.registerPlugin(ScrollTrigger);
+ let contexts: ReturnType<typeof gsap.context>[] = [];
+ const cleanup = () => { contexts.forEach(ctx=>ctx.revert()); contexts=[]; };
+ function init(){
+  cleanup();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll<HTMLElement>('[data-why-attribute]').forEach(section=>{
+   contexts.push(gsap.context(()=>{
+    section.querySelectorAll<HTMLElement>('[data-wa-reason]').forEach(card=>{
+     const tl=gsap.timeline({scrollTrigger:{trigger:card,start:'top 84%',once:true}});
+     tl.from(card.querySelectorAll('[data-wa-piece]'),{opacity:0,y:12,duration:.65,stagger:.09,ease:'power3.out'},0);
+     tl.from(card.querySelectorAll('[data-wa-line]'),{opacity:0,duration:.65,stagger:.07},.15);
+    });
+    const advantage=section.querySelector<HTMLElement>('[data-wa-advantage]');
+    if(!advantage)return;
+    advantage.querySelectorAll<HTMLElement>('[data-wa-row]').forEach(row=>{
+     const cells=Array.from(row.querySelectorAll('th, td'));
+     gsap.from(cells,{opacity:0.35,duration:.55,stagger:.045,ease:'power2.out',scrollTrigger:{trigger:row,start:'top 90%',once:true}});
+    });
+   },section));
+  });
+ }
+ init();
+ document.addEventListener('astro:page-load',init);
+ document.addEventListener('astro:before-swap',cleanup);
+</script>

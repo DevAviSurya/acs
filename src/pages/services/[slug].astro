@@ -4,11 +4,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Check from '@lucide/astro/icons/check';
 import { allServices, serviceCategories, type Service } from '../../data/services';
 
+// 'website' has its own bespoke page at src/pages/services/website.astro —
+// excluded here so the two don't generate the same route.
 export const getStaticPaths = (() =>
-	allServices.map((service) => ({
-		params: { slug: service.slug },
-		props: { service },
-	}))) satisfies GetStaticPaths;
+	allServices
+		.filter((service) => service.slug !== 'website')
+		.map((service) => ({
+			params: { slug: service.slug },
+			props: { service },
+		}))) satisfies GetStaticPaths;
 
 interface Props {
 	service: Service;

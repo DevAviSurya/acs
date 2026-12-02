@@ -69,6 +69,7 @@ const ogImageURL = new URL(image, siteOrigin);
 
 		<script>
 			import { initLenis } from '../scripts/lenis';
+			import { initScrollReveals } from '../scripts/scroll-reveal';
 
 			// Clicking a link to the page's own current URL (e.g. the header
 			// logo/"Home" while already on "/") reloads the same history
@@ -87,6 +88,7 @@ const ogImageURL = new URL(image, siteOrigin);
 			}
 
 			initLenis();
+			initScrollReveals();
 		</script>
 	</body>
 </html>
