@@ -59,32 +59,32 @@ const geoAnswer =
 <div class="seo-section" data-seo-section>
 	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
 		<div class="lg:self-start" data-seo-text>
-			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">SEO, GEO &amp; AEO</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Be discoverable. Be understood.</h2>
-			<p class="mt-3 text-base leading-relaxed text-white/60">
+			<!-- <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted font-heading">SEO, GEO &amp; AEO</p>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl">Be discoverable. Be understood.</h2>
+			<p class="mt-3 text-base leading-relaxed text-brand-muted">
 				Build a stronger foundation for discovery across traditional search, direct answers and AI-assisted research — with clear content, technical optimization and consistent business information.
-			</p>
+			</p> -->
 
 			<ol class="mt-5 flex flex-col gap-3" data-seo-stage-list>
 				{stages.map((stage, index) => (
-					<li class="seo-stage-item" data-seo-stage={index}>
+					<li class="seo-stage-item mb-5" data-seo-stage={index}>
 						<div class="seo-stage-row">
 							<span class="seo-stage-number">{stage.number}</span>
 							<span class="seo-stage-name">{stage.name}</span>
 						</div>
-						<p class="seo-stage-desc">{stage.description}</p>
+						{/* <p class="seo-stage-desc">{stage.description}</p> */}
 					</li>
 				))}
 			</ol>
 
-			<a href="/services/seo-aeo" class="seo-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+			<a href="/services/seo-aeo" class="seo-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground">
 				Explore Search Optimization
 				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
 			</a>
 		</div>
 
 		<div class="relative min-w-0" data-seo-stage-wrap>
-			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-white/55">Illustrative search scenario · No ranking guarantee</p>
+			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-brand-muted">Illustrative search scenario · No ranking guarantee</p>
 			<div class="seo-stage" data-seo-stage-area>
 				<div class="seo-canvas" data-seo-canvas>
 					<svg class="seo-wires" data-seo-wires aria-hidden="true"></svg>
@@ -207,16 +207,16 @@ const geoAnswer =
 	}
 
 	/* A left accent bar (rather than dimming the whole item with opacity)
-	   keeps inactive beats legible against the dark background while still
-	   making the active one unmistakable — matches Website/AI. */
+	   keeps inactive beats legible while still making the active one
+	   unmistakable — matches Website/AI. */
 	.seo-stage-item {
 		padding-left: 0.85rem;
-		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		border-left: 2px solid var(--color-brand-border);
 		transition: border-color 0.3s ease;
 	}
 
 	.seo-stage-item.is-active {
-		border-left-color: #fff;
+		border-left-color: var(--color-brand-foreground);
 	}
 
 	.seo-stage-row {
@@ -228,21 +228,21 @@ const geoAnswer =
 	.seo-stage-number {
 		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 		font-size: 0.75rem;
-		color: rgba(255, 255, 255, 0.45);
+		color: var(--color-brand-muted);
 		transition: color 0.3s ease;
 	}
 
 	.seo-stage-name {
 		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-size: 1rem;
-		font-weight: 600;
-		color: rgba(255, 255, 255, 0.75);
+		font-size: 0.875rem;
+		font-weight: 400;
+		color: color-mix(in srgb, var(--color-brand-foreground) 75%, transparent);
 		transition: color 0.3s ease;
 	}
 
 	.seo-stage-item.is-active .seo-stage-number,
 	.seo-stage-item.is-active .seo-stage-name {
-		color: #fff;
+		color: var(--color-brand-foreground);
 	}
 
 	.seo-stage-desc {
@@ -250,12 +250,12 @@ const geoAnswer =
 		max-width: 32ch;
 		font-size: 0.8125rem;
 		line-height: 1.45;
-		color: rgba(255, 255, 255, 0.6);
+		color: var(--color-brand-muted);
 		transition: color 0.3s ease;
 	}
 
 	.seo-stage-item.is-active .seo-stage-desc {
-		color: rgba(255, 255, 255, 0.72);
+		color: color-mix(in srgb, var(--color-brand-foreground) 72%, transparent);
 	}
 
 	/* Same device-area proportions as the other two demos, so all three
@@ -286,8 +286,8 @@ const geoAnswer =
 
 	:global(.seo-wire) {
 		fill: none;
-		stroke: #ffffff;
-		stroke-opacity: 0.22;
+		stroke: var(--color-brand-foreground);
+		stroke-opacity: 0.16;
 		stroke-linecap: round;
 	}
 
@@ -307,7 +307,8 @@ const geoAnswer =
 		overflow: hidden;
 		border-radius: 0.875rem;
 		background: #fff;
-		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+		border: 1px solid var(--color-brand-border);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 32px -16px rgba(0, 0, 0, 0.1);
 	}
 
 	.seo-chrome {
@@ -506,12 +507,12 @@ const geoAnswer =
 		font-style: italic;
 		font-size: clamp(0.52rem, 1vw, 0.6875rem);
 		line-height: 1.3;
-		color: rgba(255, 255, 255, 0.55);
+		color: var(--color-brand-muted);
 	}
 
 	.seo-query-label :global(svg) {
 		flex: none;
-		color: rgba(255, 255, 255, 0.4);
+		color: var(--color-brand-muted);
 	}
 
 	.seo-query-label span {
@@ -529,7 +530,8 @@ const geoAnswer =
 		overflow: hidden;
 		border-radius: 0.6rem;
 		background: #fff;
-		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+		border: 1px solid var(--color-brand-border);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 32px -16px rgba(0, 0, 0, 0.1);
 		opacity: 0;
 		transform: translateY(10px);
 	}
@@ -788,11 +790,11 @@ const geoAnswer =
 
 			const addTravel = (tl: gsap.core.Timeline, pulse: SVGElement, wire: SVGPathElement, at: number, duration: number) => {
 				tl.set(pulse, { motionPath: { path: wire, align: wire, alignOrigin: [0.5, 0.5], start: 0, end: 0 } }, at)
-					.to(wire, { attr: { 'stroke-opacity': 0.85 }, duration: 0.18 }, at)
+					.to(wire, { attr: { 'stroke-opacity': 0.6 }, duration: 0.18 }, at)
 					.to(pulse, { opacity: 1, duration: 0.12 }, at)
 					.to(pulse, { motionPath: { path: wire, align: wire, alignOrigin: [0.5, 0.5] }, duration, ease: 'power1.inOut' }, at)
 					.to(pulse, { opacity: 0, duration: 0.15 }, at + duration - 0.12)
-					.to(wire, { attr: { 'stroke-opacity': 0.22 }, duration: 0.3 }, at + duration - 0.05);
+					.to(wire, { attr: { 'stroke-opacity': 0.16 }, duration: 0.3 }, at + duration - 0.05);
 			};
 
 			if (prefersReducedMotion) {
@@ -841,11 +843,11 @@ const geoAnswer =
 					tl.addLabel('discover', discoverAt).call(() => setActiveStage(3), [], discoverAt);
 					tl.to(
 						[cards.seo, cards.aeo, cards.geo],
-						{ boxShadow: '0 0 0 2px rgba(143,160,255,0.5), 0 18px 40px -18px rgba(0,0,0,0.55)', duration: 0.3, stagger: 0.08 },
+						{ boxShadow: '0 0 0 2px rgba(143,160,255,0.5), 0 1px 2px rgba(0,0,0,.04), 0 16px 32px -16px rgba(0,0,0,.1)', duration: 0.3, stagger: 0.08 },
 						discoverAt,
 					).to(
 						[cards.seo, cards.aeo, cards.geo],
-						{ boxShadow: '0 18px 40px -18px rgba(0,0,0,0.55)', duration: 0.4, stagger: 0.08 },
+						{ boxShadow: '0 1px 2px rgba(0,0,0,.04), 0 16px 32px -16px rgba(0,0,0,.1)', duration: 0.4, stagger: 0.08 },
 						discoverAt + 0.5,
 					);
 

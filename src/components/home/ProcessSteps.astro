@@ -1,108 +1,839 @@
 ---
 const steps = [
- { index: '01', title: 'Understand first.', label: 'Discovery & scope', description: 'We start with your goals, audience, timeline and budget. Together, we define what success looks like and shape the right solution.', tags: ['Discovery', 'Strategy', 'Scope'] },
- { index: '02', title: 'Design with intent.', label: 'Design & build', description: 'We turn the brief into a considered solution — from digital experiences and AI workflows to brand identities and physical products.', tags: ['Creative direction', 'Design', 'Development'] },
- { index: '03', title: 'Make it work.', label: 'Production & quality', description: 'We develop, refine and coordinate production, working with specialist partners where needed. Quality checks keep the result aligned with the approved brief.', tags: ['Execution', 'Refinement', 'Quality checks'] },
- { index: '04', title: 'Deliver with care.', label: 'Delivery & support', description: 'We prepare your solution for launch or delivery, with a clear handover and ongoing support options when you need them.', tags: ['Handover', 'Launch', 'Support'] },
+  {
+    index: "01",
+    title: "Understand first.",
+    label: "Discovery & scope",
+    description:
+      "We start with your goals, audience, timeline and budget. Together, we define what success looks like and shape the right solution.",
+    tags: ["Discovery", "Strategy", "Scope"],
+  },
+  {
+    index: "02",
+    title: "Design with intent.",
+    label: "Design & build",
+    description:
+      "We turn the brief into a considered solution — from digital experiences and AI workflows to brand identities and physical products.",
+    tags: ["Creative direction", "Design", "Development"],
+  },
+  {
+    index: "03",
+    title: "Make it work.",
+    label: "Production & quality",
+    description:
+      "We develop, refine and coordinate production, working with specialist partners where needed. Quality checks keep the result aligned with the approved brief.",
+    tags: ["Execution", "Refinement", "Quality checks"],
+  },
+  {
+    index: "04",
+    title: "Deliver with care.",
+    label: "Delivery & support",
+    description:
+      "We prepare your solution for launch or delivery, with a clear handover and ongoing support options when you need them.",
+    tags: ["Handover", "Launch", "Support"],
+  },
 ];
+const uid = `ps-${Math.random().toString(36).slice(2, 10)}`;
 ---
-<section class="py-20 sm:py-28 text-brand-foreground" data-process-steps>
- <div class="mx-auto max-w-7xl px-6 lg:px-8">
-  <div class="grid gap-[clamp(2rem,6vw,6rem)] items-start lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-   <header class="min-w-0 lg:sticky lg:top-[clamp(6rem,14vh,10rem)]">
-    <p class="text-sm font-semibold uppercase tracking-[0.2em] font-heading" data-reveal="up">How we work</p>
-    <h2 class="font-heading text-[clamp(2.5rem,5.4vw,5.1rem)] leading-[1.02] tracking-[-0.055em] font-semibold mt-5" data-reveal="text">From first idea.<br/>To final detail.</h2>
-    <p class="max-w-[35ch] text-[1.05rem] leading-[1.65] mt-6 text-brand-muted">One connected process, from understanding your business to delivering work that is ready for the real world.</p>
-    <div class="flex items-center gap-4 mt-10 max-w-[17rem] font-mono text-xs" aria-hidden="true">
-     <span data-ps-count>01</span><span class="h-px flex-1 relative bg-[color-mix(in_srgb,currentColor_18%,transparent)]"><span data-ps-fill class="absolute inset-0 bg-current origin-left [transform:scaleX(0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"></span></span><span>04</span>
+
+<section class="py-20 sm:py-28 bg-brand-surface" data-process-steps>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="grid gap-[clamp(2rem,6vw,6rem)] items-start lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <header class="min-w-0 lg:sticky lg:top-[clamp(6rem,14vh,10rem)]">
+        <p
+          class="text-sm font-semibold uppercase tracking-[0.2em] font-heading"
+          data-reveal="up"
+        >
+          How we work
+        </p>
+        <h2
+          class="font-heading text-3xl leading-[1.02] tracking-[-0.055em] font-semibold mt-5 sm:text-4xl"
+          data-reveal="text"
+        >
+          From first idea. To final detail.
+        </h2>
+        <p class="max-w-[35ch] text-[1.05rem] leading-[1.65] mt-6 text-brand-muted">
+          One connected process, from understanding your business to delivering
+          work that is ready for the real world.
+        </p>
+        <div
+          class="flex items-center gap-4 mt-10 max-w-[17rem] font-mono text-xs"
+          aria-hidden="true"
+        >
+          <span data-ps-count>01</span>
+          <span class="h-px flex-1 relative bg-[color-mix(in_srgb,currentColor_18%,transparent)]">
+            <span
+              data-ps-fill
+              class="absolute inset-0 bg-current origin-left [transform:scaleX(0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            ></span>
+          </span>
+          <span>04</span>
+        </div>
+      </header>
+      <ol class="list-none m-0 p-0 min-w-0">
+        {steps.map((step, i) => {
+          const id = (name: string) => `${uid}-${i}-${name}`;
+          const paint = (name: string) => `url(#${id(name)})`;
+          return (
+            <li
+              class="group pt-[1.6rem] pb-[2.8rem] border-t border-[color-mix(in_srgb,currentColor_19%,transparent)] min-w-0 first:border-t-0"
+              data-ps-step
+            >
+              {" "}
+              <div class="flex justify-between items-center gap-4">
+                <span class="font-heading text-[0.72rem] uppercase tracking-[0.12em]">
+                  {step.label}
+                </span>
+                <span class="text-[clamp(2.2rem,4vw,3.6rem)] leading-none tracking-[-0.07em] font-medium opacity-[0.38] transition-opacity duration-[450ms] group-[.is-active]:opacity-100 motion-reduce:transition-none">
+                  {step.index}
+                </span>
+              </div>{" "}
+              <div
+                class="grid place-items-center bg-brand-bg overflow-hidden border border-black/[0.05] rounded-xl mt-4 mb-6 px-3 py-2 sm:px-4"
+                data-ps-visual
+                aria-hidden="true"
+              >
+                {" "}
+                <svg
+                  viewBox="0 0 480 224"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="block w-[85%] max-w-[440px] h-auto max-h-[210px]"
+                  focusable="false"
+                >
+                  {" "}
+                  <defs>
+                    {" "}
+                    <linearGradient
+                      id={id("face")}
+                      x1="0"
+                      y1="0"
+                      x2="0.85"
+                      y2="1"
+                    >
+                      <stop stop-color="#FFFFFF" />
+                      <stop offset="1" stop-color="#EBECEC" />
+                    </linearGradient>{" "}
+                    <linearGradient id={id("side")} x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#E3E5E6" />
+                      <stop offset="1" stop-color="#BCC1C5" />
+                    </linearGradient>{" "}
+                    <linearGradient
+                      id={id("screen")}
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop stop-color="#FFFFFF" />
+                      <stop offset="1" stop-color="#F0F1F1" />
+                    </linearGradient>{" "}
+                    <filter
+                      id={id("shadow")}
+                      x="-35%"
+                      y="-35%"
+                      width="180%"
+                      height="190%"
+                      color-interpolation-filters="sRGB"
+                    >
+                      <feDropShadow
+                        dx="2"
+                        dy="9"
+                        stdDeviation="7"
+                        flood-color="#27303C"
+                        flood-opacity=".13"
+                      />
+                    </filter>{" "}
+                    <filter
+                      id={id("ground")}
+                      x="-50%"
+                      y="-150%"
+                      width="200%"
+                      height="400%"
+                    >
+                      <feGaussianBlur stdDeviation="6" />
+                    </filter>{" "}
+                  </defs>{" "}
+                  {i === 0 && (
+                    <g>
+                      {" "}
+                      <ellipse
+                        cx="240"
+                        cy="162"
+                        rx="91"
+                        ry="15"
+                        fill="#27303C"
+                        opacity=".11"
+                        filter={paint("ground")}
+                      />{" "}
+                      <g
+                        stroke="#AEB4B9"
+                        stroke-width="1.1"
+                        stroke-linecap="round"
+                      >
+                        <path d="M131 61H159L196 96M349 61H321L284 96M131 161H159L196 132M349 161H321L284 132" />
+                        <circle
+                          cx="159"
+                          cy="61"
+                          r="2"
+                          fill="#B08B57"
+                          stroke="none"
+                        />
+                        <circle
+                          cx="321"
+                          cy="61"
+                          r="2"
+                          fill="#B08B57"
+                          stroke="none"
+                        />
+                      </g>{" "}
+                      <g
+                        data-ps-piece
+                        filter={paint("shadow")}
+                        stroke-linejoin="round"
+                      >
+                        {" "}
+                        <path
+                          d="M240 66L300 101V124L240 159L180 124V101Z"
+                          fill={paint("side")}
+                          stroke="#C4C8CB"
+                        />{" "}
+                        <path
+                          d="M180 101L240 66L300 101L240 136Z"
+                          fill={paint("face")}
+                          stroke="#FFFFFF"
+                        />{" "}
+                        <path d="M240 136V159" stroke="#ADB3B8" />{" "}
+                        <path
+                          d="M240 82L272 101L240 120L208 101Z"
+                          fill="#F3F4F4"
+                          stroke="#C5C9CC"
+                        />{" "}
+                        <path
+                          d="M240 91L257 101L240 111L223 101Z"
+                          fill="#FFFFFF"
+                          stroke="#D5D8DA"
+                        />{" "}
+                        <circle
+                          cx="240"
+                          cy="101"
+                          r="4"
+                          fill="#B08B57"
+                          data-ps-dot
+                        />{" "}
+                      </g>{" "}
+                      {[
+                        { x: 43, y: 46, t: "Goals" },
+                        { x: 349, y: 46, t: "Audience" },
+                        { x: 43, y: 146, t: "Scope" },
+                        { x: 349, y: 146, t: "Timeline" },
+                      ].map((n) => (
+                        <g data-ps-piece filter={paint("shadow")}>
+                          <rect
+                            x={n.x}
+                            y={n.y + 4}
+                            width="88"
+                            height="32"
+                            rx="7"
+                            fill="#D9DCDE"
+                          />
+                          <rect
+                            x={n.x}
+                            y={n.y}
+                            width="88"
+                            height="32"
+                            rx="7"
+                            fill={paint("face")}
+                            stroke="#FFFFFF"
+                          />
+                          <circle
+                            cx={n.x + 13}
+                            cy={n.y + 16}
+                            r="2.5"
+                            fill="#B08B57"
+                          />
+                          <text
+                            x={n.x + 23}
+                            y={n.y + 20}
+                            fill="#27303C"
+                            font-size="10"
+                            font-weight="500"
+                            font-family="system-ui,sans-serif"
+                          >
+                            {n.t}
+                          </text>
+                        </g>
+                      ))}{" "}
+                    </g>
+                  )}{" "}
+                  {i === 1 && (
+                    <g>
+                      {" "}
+                      <ellipse
+                        cx="245"
+                        cy="187"
+                        rx="141"
+                        ry="10"
+                        fill="#27303C"
+                        opacity=".1"
+                        filter={paint("ground")}
+                      />{" "}
+                      <g data-ps-piece filter={paint("shadow")}>
+                        <rect
+                          x="92"
+                          y="46"
+                          width="254"
+                          height="140"
+                          rx="9"
+                          fill="#D9DCDE"
+                          stroke="#C9CDD0"
+                        />
+                        <rect
+                          x="102"
+                          y="38"
+                          width="254"
+                          height="140"
+                          rx="9"
+                          fill={paint("face")}
+                          stroke="#FFFFFF"
+                        />
+                        <rect
+                          x="110"
+                          y="46"
+                          width="238"
+                          height="124"
+                          rx="5"
+                          fill="#FFFFFF"
+                          stroke="#E2E4E5"
+                        />
+                      </g>{" "}
+                      <g data-ps-piece filter={paint("shadow")}>
+                        {" "}
+                        <rect
+                          x="119"
+                          y="29"
+                          width="254"
+                          height="140"
+                          rx="9"
+                          fill={paint("side")}
+                          stroke="#C9CDD0"
+                        />
+                        <rect
+                          x="117"
+                          y="26"
+                          width="254"
+                          height="140"
+                          rx="9"
+                          fill={paint("face")}
+                          stroke="#FFFFFF"
+                        />{" "}
+                        <rect
+                          x="124"
+                          y="33"
+                          width="240"
+                          height="126"
+                          rx="5"
+                          fill="#FFFFFF"
+                          stroke="#E3E5E6"
+                        />{" "}
+                        <path d="M124 51H364" stroke="#E0E2E3" />
+                        <circle cx="135" cy="42" r="2" fill="#B08B57" />
+                        <circle cx="143" cy="42" r="2" fill="#CED2D4" />
+                        <circle cx="151" cy="42" r="2" fill="#CED2D4" />{" "}
+                        <path
+                          d="M323 42H334M339 42H350"
+                          stroke="#AEB4B9"
+                          stroke-linecap="round"
+                        />{" "}
+                        <rect
+                          x="137"
+                          y="63"
+                          width="111"
+                          height="64"
+                          rx="4"
+                          fill="#F6F6F4"
+                        />
+                        <path
+                          d="M148 77H221M148 85H203"
+                          stroke="#27303C"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M148 96H224M148 102H211"
+                          stroke="#C0C5C8"
+                          stroke-linecap="round"
+                        />
+                        <rect
+                          x="148"
+                          y="110"
+                          width="35"
+                          height="8"
+                          rx="3"
+                          fill="#B08B57"
+                        />{" "}
+                        <rect
+                          x="257"
+                          y="63"
+                          width="94"
+                          height="64"
+                          rx="4"
+                          fill={paint("screen")}
+                        />
+                        <path
+                          d="M304 72L330 87V105L304 120L278 105V87Z"
+                          fill={paint("side")}
+                          stroke="#D2D6D8"
+                        />
+                        <path
+                          d="M278 87L304 72L330 87L304 102Z"
+                          fill="#FFFFFF"
+                          stroke="#E2E5E6"
+                        />
+                        <path d="M304 102V120" stroke="#B9BEC2" />{" "}
+                        <rect
+                          x="137"
+                          y="136"
+                          width="65"
+                          height="13"
+                          rx="3"
+                          fill="#EDEEEE"
+                        />
+                        <rect
+                          x="210"
+                          y="136"
+                          width="65"
+                          height="13"
+                          rx="3"
+                          fill="#EDEEEE"
+                        />
+                        <rect
+                          x="283"
+                          y="136"
+                          width="68"
+                          height="13"
+                          rx="3"
+                          fill="#EDEEEE"
+                        />{" "}
+                      </g>{" "}
+                      <g data-ps-piece filter={paint("shadow")}>
+                        {" "}
+                        <rect
+                          x="317"
+                          y="91"
+                          width="57"
+                          height="99"
+                          rx="10"
+                          fill="#BCC1C5"
+                        />
+                        <rect
+                          x="314"
+                          y="88"
+                          width="57"
+                          height="99"
+                          rx="10"
+                          fill={paint("face")}
+                          stroke="#FFFFFF"
+                        />
+                        <rect
+                          x="319"
+                          y="93"
+                          width="47"
+                          height="89"
+                          rx="7"
+                          fill="#FFFFFF"
+                          stroke="#D4D8DA"
+                        />
+                        <path
+                          d="M335 98H350"
+                          stroke="#27303C"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M325 112H355M325 118H348"
+                          stroke="#27303C"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                        />
+                        <rect
+                          x="325"
+                          y="126"
+                          width="35"
+                          height="27"
+                          rx="3"
+                          fill="#E8EAEB"
+                        />
+                        <path
+                          d="M327 149L337 137L344 143L354 132L358 149Z"
+                          fill="#CDD1D4"
+                        />
+                        <rect
+                          x="325"
+                          y="159"
+                          width="23"
+                          height="6"
+                          rx="2"
+                          fill="#B08B57"
+                          data-ps-dot
+                        />
+                        <path
+                          d="M335 177H350"
+                          stroke="#C5C9CC"
+                          stroke-linecap="round"
+                        />{" "}
+                      </g>{" "}
+                    </g>
+                  )}{" "}
+                  {i === 2 && (
+                    <g>
+                      {" "}
+                      <path
+                        d="M80 110H400"
+                        stroke="#C2C6C9"
+                        stroke-width="1.2"
+                      />{" "}
+                      {[
+                        { x: 66, t: "Build", n: "01" },
+                        { x: 194, t: "Refine", n: "02" },
+                        { x: 322, t: "Verify", n: "03" },
+                      ].map((n) => (
+                        <g data-ps-piece>
+                          {" "}
+                          <ellipse
+                            cx={n.x + 46}
+                            cy="168"
+                            rx="43"
+                            ry="9"
+                            fill="#27303C"
+                            opacity=".12"
+                            filter={paint("ground")}
+                          />{" "}
+                          <g filter={paint("shadow")}>
+                            <rect
+                              x={n.x}
+                              y="58"
+                              width="92"
+                              height="112"
+                              rx="12"
+                              fill={paint("side")}
+                              stroke="#CDD1D3"
+                            />
+                            <rect
+                              x={n.x}
+                              y="51"
+                              width="92"
+                              height="112"
+                              rx="12"
+                              fill={paint("face")}
+                              stroke="#FFFFFF"
+                            />
+                            <text
+                              x={n.x + 12}
+                              y="71"
+                              font-size="9"
+                              fill="#7B838A"
+                              font-family="ui-monospace,monospace"
+                            >
+                              {n.n}
+                            </text>
+                            <circle
+                              cx={n.x + 46}
+                              cy="105"
+                              r="24"
+                              fill="#E0E3E4"
+                              stroke="#D3D7D9"
+                            />
+                            <circle
+                              cx={n.x + 46}
+                              cy="103"
+                              r="22"
+                              fill="#FFFFFF"
+                            />
+                            <path
+                              d={`M${n.x + 35} 103l8 8 15 -17`}
+                              stroke="#B08B57"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              data-ps-dot
+                            />
+                            <text
+                              x={n.x + 46}
+                              y="145"
+                              text-anchor="middle"
+                              fill="#27303C"
+                              font-size="11"
+                              font-weight="500"
+                              font-family="system-ui,sans-serif"
+                            >
+                              {n.t}
+                            </text>
+                          </g>{" "}
+                        </g>
+                      ))}{" "}
+                      {[170, 298].map((x) => (
+                        <path
+                          d={`M${x} 110h12m-4 -4 4 4 -4 4`}
+                          stroke="#929A9F"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          data-ps-dot
+                        />
+                      ))}{" "}
+                    </g>
+                  )}{" "}
+                  {i === 3 && (
+                    <g>
+                      {" "}
+                      <ellipse
+                        cx="210"
+                        cy="183"
+                        rx="102"
+                        ry="13"
+                        fill="#27303C"
+                        opacity=".13"
+                        filter={paint("ground")}
+                      />{" "}
+                      <g
+                        data-ps-piece
+                        filter={paint("shadow")}
+                        stroke-linejoin="round"
+                      >
+                        {" "}
+                        <path
+                          d="M107 90L203 37L299 90V145L203 198L107 145Z"
+                          fill={paint("side")}
+                          stroke="#C5C9CC"
+                        />{" "}
+                        <path
+                          d="M107 90L203 143V198L107 145Z"
+                          fill="#E5E7E7"
+                          stroke="#CED2D4"
+                        />{" "}
+                        <path
+                          d="M203 143L299 90V145L203 198Z"
+                          fill="#CDD1D3"
+                          stroke="#C0C5C8"
+                        />{" "}
+                        <path
+                          d="M107 90L203 37L299 90L203 143Z"
+                          fill={paint("face")}
+                          stroke="#FFFFFF"
+                        />{" "}
+                        <path d="M107 103L203 156L299 103" stroke="#BFC4C7" />{" "}
+                        <path
+                          d="M149 67L245 120L257 113L161 60Z"
+                          fill="#B08B57"
+                          opacity=".85"
+                        />
+                        <path d="M245 120V135L257 128V113Z" fill="#A17F51" />{" "}
+                        <path
+                          d="M179 86L203 73L227 86L203 99Z"
+                          fill="#FFFFFF"
+                          stroke="#CFD3D5"
+                        />{" "}
+                        <path
+                          d="M190 86L203 79L216 86"
+                          stroke="#27303C"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                        />
+                        <circle cx="203" cy="91" r="2" fill="#B08B57" />{" "}
+                        <path
+                          d="M121 122L144 135V151L121 138Z"
+                          fill="#F8F8F7"
+                          stroke="#D4D7D9"
+                        />
+                        <path
+                          d="M125 130L140 138M125 134L135 140"
+                          stroke="#AEB4B9"
+                          stroke-width=".8"
+                        />{" "}
+                      </g>{" "}
+                      <g data-ps-piece filter={paint("shadow")}>
+                        {" "}
+                        <rect
+                          x="280"
+                          y="49"
+                          width="132"
+                          height="116"
+                          rx="9"
+                          fill="#CDD1D4"
+                        />
+                        <rect
+                          x="277"
+                          y="45"
+                          width="132"
+                          height="116"
+                          rx="9"
+                          fill={paint("face")}
+                          stroke="#FFFFFF"
+                        />
+                        <rect
+                          x="285"
+                          y="53"
+                          width="116"
+                          height="100"
+                          rx="5"
+                          fill="#FFFFFF"
+                          stroke="#E4E6E7"
+                        />
+                        <text
+                          x="295"
+                          y="69"
+                          fill="#27303C"
+                          font-size="10"
+                          font-weight="600"
+                          font-family="system-ui,sans-serif"
+                        >
+                          Handover
+                        </text>
+                        <path d="M295 77H390" stroke="#E4E6E7" />{" "}
+                        {[
+                          "Ready to launch",
+                          "Documentation",
+                          "Support options",
+                        ].map((t, j) => (
+                          <g data-ps-dot>
+                            <circle
+                              cx="300"
+                              cy={91 + j * 21}
+                              r="6"
+                              fill="#F4EFE7"
+                            />
+                            <path
+                              d={`M297 ${91 + j * 21}l2 2 4 -4`}
+                              stroke="#B08B57"
+                              stroke-width="1.3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <text
+                              x="311"
+                              y={94 + j * 21}
+                              fill="#46505A"
+                              font-size="9"
+                              font-family="system-ui,sans-serif"
+                            >
+                              {t}
+                            </text>
+                          </g>
+                        ))}{" "}
+                      </g>{" "}
+                    </g>
+                  )}{" "}
+                </svg>{" "}
+              </div>{" "}
+              <h3 class="font-semibold text-2xl leading-[1.1] tracking-[-0.045em]">
+                {step.title}
+              </h3>{" "}
+              <p class="text-base leading-[1.65] max-w-[52ch] mt-[0.8rem] text-brand-muted">
+                {step.description}
+              </p>{" "}
+              <div
+                class="flex flex-wrap gap-2 mt-5"
+                aria-label="Key activities"
+              >
+                {step.tags.map((tag) => (
+                  <span class="text-[0.72rem] px-[0.7rem] py-[0.35rem] rounded-full border border-[color-mix(in_srgb,currentColor_18%,transparent)]">
+                    {tag}
+                  </span>
+                ))}
+              </div>{" "}
+            </li>
+          );
+        })}
+      </ol>
     </div>
-   </header>
-   <ol class="list-none m-0 p-0 min-w-0">
-    {steps.map((step,i) => (
-     <li class="group pt-[1.6rem] pb-[2.8rem] border-t border-[color-mix(in_srgb,currentColor_19%,transparent)] min-w-0 first:border-t-0" data-ps-step>
-      <div class="flex justify-between items-center gap-4"><span class="font-heading text-[0.72rem] uppercase tracking-[0.12em]">{step.label}</span><span class="text-[clamp(2.2rem,4vw,3.6rem)] leading-none tracking-[-0.07em] font-medium opacity-[0.38] transition-opacity duration-[450ms] group-[.is-active]:opacity-100 motion-reduce:transition-none">{step.index}</span></div>
-      <div class="grid place-items-center bg-[radial-gradient(ellipse_at_50%_40%,var(--color-brand-accent),var(--color-brand-foreground)_75%)] text-brand-accent-foreground overflow-hidden border border-brand-accent-foreground/10 rounded-2xl mt-[1.2rem] mb-[1.6rem] min-h-[120px]" data-ps-visual aria-hidden="true">
-       <svg viewBox="0 0 480 224" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto max-h-[300px] block">
-        <defs>
-         <linearGradient id={`ps-metal-${i}`} x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#53575b"/><stop offset=".48" stop-color="#25282b"/><stop offset="1" stop-color="#101113"/></linearGradient>
-         <linearGradient id={`ps-edge-${i}`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9dce0"/><stop offset=".5" stop-color="#62676e"/><stop offset="1" stop-color="#303338"/></linearGradient>
-         <radialGradient id={`ps-light-${i}`}><stop stop-color="#c9d4e2" stop-opacity=".14"/><stop offset="1" stop-color="#c9d4e2" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse cx="240" cy="111" rx="212" ry="110" fill={`url(#ps-light-${i})`}/>
-        <g stroke="#899099" stroke-width=".6" opacity=".13">
-         {Array.from({length:9},(_,n)=><path d={`M${24+n*54} 0V224`}/>)}
-         {Array.from({length:5},(_,n)=><path d={`M0 ${16+n*48}H480`}/>)}
-        </g>
-        <g font-family="ui-monospace, monospace" font-size="7" letter-spacing="1.2" fill="#9ca1a8">
-         <text x="19" y="21">ATTRIBUTE / PROCESS</text><text x="461" y="21" text-anchor="end">0{i+1} — 04</text>
-         <text x="19" y="207">{['STRATEGIC ALIGNMENT','DESIGN SYSTEM','QUALITY ASSURANCE','HANDOVER'][i]}</text>
-         <text x="461" y="207" text-anchor="end">{['DEFINE','CREATE','VERIFY','RELEASE'][i]}</text>
-        </g>
-        {i === 0 && <g>
-         <g stroke="#747b84" stroke-width=".8" opacity=".55">
-          <ellipse cx="240" cy="111" rx="115" ry="70"/><ellipse cx="240" cy="111" rx="83" ry="49"/><ellipse cx="240" cy="111" rx="49" ry="28"/>
-          <path d="M240 36V186M112 111H368" stroke-dasharray="2 5"/>
-         </g>
-         <g data-ps-piece><path d="M240 72L292 102V119L240 149L188 119V102Z" fill="#17191c" stroke="#6b7178"/><path d="M188 102L240 72L292 102L240 132Z" fill={`url(#ps-metal-${i})`} stroke={`url(#ps-edge-${i})`}/><path d="M240 132V149" stroke="#777"/><path d="M240 86L267 102L240 118L213 102Z" stroke="#d7dbe0"/><circle cx="240" cy="102" r="4" fill="#fff" data-ps-dot/></g>
-         {[{x:44,y:49,t:'GOALS',d:'M128 63H151L188 102'},{x:352,y:49,t:'AUDIENCE',d:'M352 63H329L292 102'},{x:44,y:143,t:'SCOPE',d:'M128 157H151L188 119'},{x:352,y:143,t:'TIMELINE',d:'M352 157H329L292 119'}].map(n=><g data-ps-piece><path d={n.d} stroke="#aeb5bd" stroke-width=".9"/><rect x={n.x} y={n.y} width="84" height="28" rx="5" fill={`url(#ps-metal-${i})`} stroke="#666d75"/><circle cx={n.x+11} cy={n.y+14} r="2" fill="#e1e5ea" data-ps-dot/><text x={n.x+21} y={n.y+17} fill="#e3e5e8" font-size="8" font-family="ui-monospace,monospace">{n.t}</text></g>)}
-        </g>}
-        {i === 1 && <g>
-         <g data-ps-piece transform="translate(100 41)"><rect x="0" y="0" width="240" height="138" rx="8" fill="#17191c" stroke="#484d53"/><rect x="13" y="14" width="214" height="109" rx="4" stroke="#717780" stroke-dasharray="3 5"/></g>
-         <g data-ps-piece transform="translate(119 32)"><rect width="240" height="138" rx="8" fill={`url(#ps-metal-${i})`} stroke={`url(#ps-edge-${i})`}/><path d="M0 23H240" stroke="#666b72"/><circle cx="12" cy="12" r="2" fill="#b8bdc4"/><circle cx="20" cy="12" r="2" fill="#737980"/><circle cx="28" cy="12" r="2" fill="#737980"/><text x="222" y="15" text-anchor="end" fill="#c7cbd0" font-size="7" font-family="monospace">DESIGN / 01</text><rect x="13" y="35" width="91" height="45" rx="3" fill="#41454a" stroke="#858b93"/><path d="M25 48H87M25 58H75M25 68H55" stroke="#c0c5cc" stroke-width="2"/><rect x="115" y="35" width="112" height="89" rx="4" fill="#151719" stroke="#666b72"/><path d="M171 47L209 69V91L171 113L133 91V69Z" fill="#33383e" stroke="#c6cbd1"/><path d="M133 69L171 91L209 69M171 91V113" stroke="#90979f"/><rect x="13" y="90" width="42" height="34" rx="3" fill="#25282c" stroke="#555b62"/><rect x="62" y="90" width="42" height="34" rx="3" fill="#25282c" stroke="#555b62"/></g>
-         <g data-ps-piece><rect x="303" y="101" width="62" height="86" rx="7" fill="#121416" stroke="#a1a7af"/><rect x="309" y="111" width="50" height="64" rx="3" fill="#34383d"/><path d="M316 123H350M316 131H340" stroke="#c7ccd2"/><rect x="316" y="142" width="36" height="24" rx="2" fill="#17191c" stroke="#717780"/><path d="M320 153L330 145L348 161" stroke="#c7ccd2"/></g>
-         <g data-ps-dot><rect x="106" y="27" width="13" height="13" rx="2" fill="#d7dbe0"/><path d="M110 33H115M112.5 30.5V35.5" stroke="#1b1d20"/></g>
-        </g>}
-        {i === 2 && <g>
-         <path d="M78 112H402" stroke="#6e747c" stroke-dasharray="3 6"/>
-         {[{x:73,t:'BUILD',n:'01'},{x:193,t:'REFINE',n:'02'},{x:313,t:'VERIFY',n:'03'}].map((n,j)=><g data-ps-piece><rect x={n.x+4} y="65" width="94" height="105" rx="8" fill="#101214" stroke="#383d43"/><rect x={n.x} y="58" width="94" height="105" rx="8" fill={`url(#ps-metal-${i})`} stroke={`url(#ps-edge-${i})`}/><text x={n.x+11} y="75" fill="#a5abb3" font-size="8" font-family="monospace">{n.n}</text><circle cx={n.x+47} cy="109" r="23" fill="#17191c" stroke="#757d86"/><path d={`M${n.x+35} 109l8 8 16 -18`} stroke="#f1f3f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-ps-dot/><text x={n.x+47} y="149" text-anchor="middle" fill="#d4d8dd" font-size="8" letter-spacing="1" font-family="monospace">{n.t}</text></g>)}
-         {[174,294].map(x=><g data-ps-dot><path d={`M${x} 112h12m-4 -4 4 4 -4 4`} stroke="#e0e4e8" stroke-linecap="round"/></g>)}
-        </g>}
-        {i === 3 && <g>
-         <ellipse cx="212" cy="177" rx="91" ry="12" fill="#000" opacity=".28"/>
-         <g data-ps-piece><path d="M111 91L204 39L297 91V147L204 199L111 147Z" fill="#17191c" stroke="#707780"/><path d="M111 91L204 39L297 91L204 143Z" fill={`url(#ps-metal-${i})`} stroke={`url(#ps-edge-${i})`}/><path d="M204 143V199L297 147V91" fill="#25292d" stroke="#747b83"/><path d="M153 67L246 119V149L231 158V127L138 75Z" fill="#a1a7af" opacity=".65"/><path d="M172 94L204 76L236 94L204 112Z" stroke="#d7dce2" stroke-width="1.2"/></g>
-         <g data-ps-piece><rect x="278" y="47" width="128" height="113" rx="8" fill={`url(#ps-metal-${i})`} stroke={`url(#ps-edge-${i})`}/><text x="292" y="65" fill="#c5cad1" font-size="8" font-family="monospace">HANDOVER</text>{['Ready to launch','Documentation','Support options'].map((t,j)=><g data-ps-dot><circle cx="294" cy={84+j*24} r="6" fill="#16181b" stroke="#9198a0"/><path d={`M291 ${84+j*24}l2 2 4 -4`} stroke="#fff" stroke-linecap="round"/><text x="307" y={87+j*24} fill="#d6dae0" font-size="8" font-family="system-ui,sans-serif">{t}</text></g>)}</g>
-        </g>}
-       </svg>
-      </div>
-      <h3 class="font-semibold text-[clamp(1.8rem,3.1vw,3rem)] leading-[1.1] tracking-[-0.045em]">{step.title}</h3>
-      <p class="text-base leading-[1.65] max-w-[52ch] mt-[0.8rem] text-brand-muted">{step.description}</p>
-      <div class="flex flex-wrap gap-2 mt-5" aria-label="Key activities">{step.tags.map(tag=><span class="text-[0.72rem] px-[0.7rem] py-[0.35rem] rounded-full border border-[color-mix(in_srgb,currentColor_18%,transparent)]">{tag}</span>)}</div>
-     </li>
-    ))}
-   </ol>
   </div>
- </div>
 </section>
 <script>
- import { gsap } from 'gsap';
- import { ScrollTrigger } from 'gsap/ScrollTrigger';
- gsap.registerPlugin(ScrollTrigger);
- let cleanup: (()=>void) | undefined;
- function initProcessSteps(){
-  cleanup?.();
-  const contexts: ReturnType<typeof gsap.context>[] = [];
-  document.querySelectorAll<HTMLElement>('[data-process-steps]').forEach(section=>{
-   const cards=Array.from(section.querySelectorAll<HTMLElement>('[data-ps-step]'));
-   const count=section.querySelector<HTMLElement>('[data-ps-count]');
-   const fill=section.querySelector<HTMLElement>('[data-ps-fill]');
-   const activate=(i:number)=>{cards.forEach((card,j)=>card.classList.toggle('is-active',i===j));if(count)count.textContent=String(i+1).padStart(2,'0');if(fill)fill.style.transform=`scaleX(${(i+1)/cards.length})`;};
-   activate(0);
-   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   contexts.push(gsap.context(()=>{
-    cards.forEach((card,i)=>{
-     ScrollTrigger.create({trigger:card,start:'top 58%',end:'bottom 58%',onEnter:()=>activate(i),onEnterBack:()=>activate(i),onLeaveBack:()=>activate(Math.max(0,i-1))});
-     const visual=card.querySelector('[data-ps-visual]');
-     if(visual)gsap.from(visual,{y:20,opacity:.4,duration:.8,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 85%',once:true}});
-     const pieces=card.querySelectorAll('[data-ps-piece]');
-      if(pieces.length)gsap.from(pieces,{opacity:0,duration:.85,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 80%',once:true}});
-      const dots=card.querySelectorAll('[data-ps-dot]');
-     if(dots.length)gsap.from(dots,{opacity:0,duration:.6,stagger:.12,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 70%',once:true}});
-    });
-   },section));
-  });
-  cleanup=()=>contexts.forEach(ctx=>ctx.revert());
- }
- initProcessSteps();
- document.addEventListener('astro:page-load',initProcessSteps);
- document.addEventListener('astro:before-swap',()=>cleanup?.());
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+  let cleanup: (() => void) | undefined;
+  function initProcessSteps() {
+    cleanup?.();
+    const contexts: ReturnType<typeof gsap.context>[] = [];
+    document
+      .querySelectorAll<HTMLElement>("[data-process-steps]")
+      .forEach((section) => {
+        const cards = Array.from(
+          section.querySelectorAll<HTMLElement>("[data-ps-step]"),
+        );
+        const count = section.querySelector<HTMLElement>("[data-ps-count]");
+        const fill = section.querySelector<HTMLElement>("[data-ps-fill]");
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const activate = (i: number) => {
+          cards.forEach((card, j) =>
+            card.classList.toggle("is-active", i === j),
+          );
+          if (count) count.textContent = String(i + 1).padStart(2, "0");
+          if (fill) fill.style.transform = `scaleX(${(i + 1) / cards.length})`;
+        };
+        activate(0);
+        contexts.push(
+          gsap.context(() => {
+            cards.forEach((card, i) => {
+              ScrollTrigger.create({
+                trigger: card,
+                start: "top 58%",
+                end: "bottom 58%",
+                onEnter: () => activate(i),
+                onEnterBack: () => activate(i),
+                onLeaveBack: () => activate(Math.max(0, i - 1)),
+              });
+              if (reduced) return;
+              const visual = card.querySelector("[data-ps-visual]");
+              if (visual)
+                gsap.from(visual, {
+                  y: 10,
+                  opacity: 0.8,
+                  duration: 0.9,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    once: true,
+                  },
+                });
+              const pieces = card.querySelectorAll("[data-ps-piece]");
+              if (pieces.length)
+                gsap.from(pieces, {
+                  opacity: 0.35,
+                  duration: 0.85,
+                  stagger: 0.06,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    once: true,
+                  },
+                });
+              const dots = card.querySelectorAll("[data-ps-dot]");
+              if (dots.length)
+                gsap.from(dots, {
+                  opacity: 0.4,
+                  duration: 0.6,
+                  stagger: 0.08,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top 70%",
+                    once: true,
+                  },
+                });
+            });
+          }, section),
+        );
+      });
+    cleanup = () => contexts.forEach((ctx) => ctx.revert());
+  }
+  initProcessSteps();
+  document.addEventListener("astro:page-load", initProcessSteps);
+  document.addEventListener("astro:before-swap", () => cleanup?.());
 </script>

@@ -131,32 +131,32 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 <div class="dm-section" data-dm-section>
 	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
 		<div class="lg:self-start" data-dm-text>
-			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Digital Marketing</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Make every campaign count.</h2>
-			<p class="mt-3 text-base leading-relaxed text-white/60">
+			<!-- <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted font-heading">Digital Marketing</p>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl">Make every campaign count.</h2>
+			<p class="mt-3 text-base leading-relaxed text-brand-muted">
 				Bring creative, channel strategy and measurement together. Build campaigns around your audience, adapt content for each platform and use insights to inform the next decision.
-			</p>
+			</p> -->
 
 			<ol class="mt-5 flex flex-col gap-3" data-dm-stage-list>
 				{stages.map((stage, index) => (
-					<li class="dm-stage-item" data-dm-stage={index}>
+					<li class="dm-stage-item mb-5" data-dm-stage={index}>
 						<div class="dm-stage-row">
 							<span class="dm-stage-number">{stage.number}</span>
 							<span class="dm-stage-name">{stage.name}</span>
 						</div>
-						<p class="dm-stage-desc">{stage.description}</p>
+						{/* <p class="dm-stage-desc">{stage.description}</p> */}
 					</li>
 				))}
 			</ol>
 
-			<a href="/services/digital-marketing" class="dm-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+			<a href="/services/digital-marketing" class="dm-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground">
 				Explore Digital Marketing
 				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
 			</a>
 		</div>
 
 		<div class="relative min-w-0" data-dm-stage-wrap>
-			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-white/55">Concept campaign · Simulated metrics</p>
+			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-brand-muted">Concept campaign · Simulated metrics</p>
 			<div class="dm-stage" data-dm-stage-area>
 				<div class="dm-studio" data-dm-studio>
 					<div class="dm-chrome">
@@ -415,12 +415,12 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 
 	.dm-stage-item {
 		padding-left: 0.85rem;
-		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		border-left: 2px solid var(--color-brand-border);
 		transition: border-color 0.3s ease;
 	}
 
 	.dm-stage-item.is-active {
-		border-left-color: #fff;
+		border-left-color: var(--color-brand-foreground);
 	}
 
 	.dm-stage-row {
@@ -432,21 +432,21 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 	.dm-stage-number {
 		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 		font-size: 0.75rem;
-		color: rgba(255, 255, 255, 0.45);
+		color: var(--color-brand-muted);
 		transition: color 0.3s ease;
 	}
 
 	.dm-stage-name {
 		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-size: 1rem;
-		font-weight: 600;
-		color: rgba(255, 255, 255, 0.75);
+		font-size: 0.875rem;
+		font-weight: 400;
+		color: color-mix(in srgb, var(--color-brand-foreground) 75%, transparent);
 		transition: color 0.3s ease;
 	}
 
 	.dm-stage-item.is-active .dm-stage-number,
 	.dm-stage-item.is-active .dm-stage-name {
-		color: #fff;
+		color: var(--color-brand-foreground);
 	}
 
 	.dm-stage-desc {
@@ -454,12 +454,12 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 		max-width: 32ch;
 		font-size: 0.8125rem;
 		line-height: 1.45;
-		color: rgba(255, 255, 255, 0.6);
+		color: var(--color-brand-muted);
 		transition: color 0.3s ease;
 	}
 
 	.dm-stage-item.is-active .dm-stage-desc {
-		color: rgba(255, 255, 255, 0.72);
+		color: color-mix(in srgb, var(--color-brand-foreground) 72%, transparent);
 	}
 
 	.dm-stage {
@@ -481,7 +481,8 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 		overflow: hidden;
 		border-radius: 0.875rem;
 		background: #f4f1ea;
-		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+		border: 1px solid var(--color-brand-border);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -24px rgba(0, 0, 0, 0.14);
 	}
 
 	.dm-chrome {
@@ -604,8 +605,8 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 		overflow: hidden;
 		border-radius: 0.75rem;
 		background: #fff;
-		border: 1px solid rgba(0, 0, 0, 0.06);
-		box-shadow: 0 20px 45px -25px rgba(0, 0, 0, 0.35);
+		border: 1px solid var(--color-brand-border);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 36px -18px rgba(0, 0, 0, 0.12);
 	}
 
 	.dm-composer-media {
@@ -722,8 +723,8 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 		overflow: hidden;
 		border-radius: 0.6rem;
 		background: #fff;
-		border: 1px solid rgba(0, 0, 0, 0.07);
-		box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.4);
+		border: 1px solid var(--color-brand-border);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 32px -16px rgba(0, 0, 0, 0.1);
 		opacity: 0;
 		transform: translateY(14px) scale(0.92);
 		transition: box-shadow 0.25s ease;
@@ -733,7 +734,7 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 	   Publish — deepens the card's own shadow rather than touching the
 	   resting fan's z-index or position. */
 	.dm-card.is-focused {
-		box-shadow: 0 26px 55px -18px rgba(0, 0, 0, 0.5);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 22px 44px -18px rgba(0, 0, 0, 0.16);
 	}
 
 	.dm-card--facebook {
@@ -1006,8 +1007,8 @@ const lineLength = chartBars.reduce((total, bar, index) => {
 		border-radius: 0.65rem;
 		background: rgba(255, 255, 255, 0.92);
 		backdrop-filter: blur(6px);
-		border: 1px solid rgba(0, 0, 0, 0.07);
-		box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.4);
+		border: 1px solid var(--color-brand-border);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 20px 40px -20px rgba(0, 0, 0, 0.12);
 		opacity: 0;
 		transform: translateY(16px);
 	}
