@@ -17,5 +17,9 @@ export const siteConfig = {
 		// TODO: replace with the client's real contact details.
 		email: 'contact@attribute.solutions',
 		phone: '+1 (778) 628-6251',
+		// Relative path to the PHP mail endpoint, deployed from public/api/contact.php.
+		// Override locally with PUBLIC_CONTACT_ENDPOINT (see .env.example) since PHP
+		// doesn't run under `npm run dev`.
+		endpoint: '/api/contact.php',
 	},
 } as const;

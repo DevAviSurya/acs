@@ -1,11 +1,13 @@
 ---
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import { siteConfig } from '../../config/site';
 ---
 
-<section class="bg-[#201e1b] py-20 sm:py-28">
+<section class="bg-brand-foreground py-20 sm:py-28">
 	<div class="mx-auto max-w-7xl px-6 lg:px-8">
 		<div
-			class="flex flex-col items-start justify-between gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-10 sm:flex-row sm:items-center sm:p-14"
+			class="flex flex-col items-start justify-between gap-10 rounded-3xl p-10 sm:flex-row sm:items-center sm:p-14"
 			data-reveal="up"
 		>
 			<div class="max-w-xl">
@@ -14,55 +16,765 @@ import { siteConfig } from '../../config/site';
 					Ready to bring your project to Attribute?
 				</h2>
 				<p class="mt-4 text-base leading-relaxed text-white/65">
-					Tell us what you need — a website, AI tools, SEO, marketing, design, or merchandise — and we'll put
-					together a quote.
+					Answer a few quick questions and our team will follow up with next steps.
 				</p>
 			</div>
 
-			<div class="flex w-full flex-col gap-3 sm:w-auto" data-reveal="stagger">
-				<a
-					href="/contact"
-					class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-bg px-6 py-3 text-center text-sm font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+			<div class="w-full sm:w-[25rem]" data-reveal="up">
+				<!-- <div class="flex items-center gap-3">
+					<span
+						class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white text-sm font-bold text-brand-foreground"
+						aria-hidden="true"
+					>
+						{siteConfig.shortName.charAt(0)}
+					</span>
+					<div>
+						<p class="text-sm font-semibold leading-tight text-white">{siteConfig.shortName}</p>
+						<p class="text-xs leading-tight text-white/50">Usually replies within a day</p>
+					</div>
+				</div> -->
+
+				<div class="contact-thread mt-5 flex flex-col gap-3" data-contact-thread aria-live="polite">
+					<div class="contact-bubble contact-bubble-bot bg-brand-purple text-white">
+						<p>Hey <span aria-hidden="true">👋</span> — tell us a little about yourself and your project, and our team will follow up.</p>
+					</div>
+				</div>
+
+				<form
+					class="contact-form mt-4"
+					data-contact-form
+					action={siteConfig.contact.endpoint}
+					method="POST"
 				>
-					Request a Quote
-					<span aria-hidden="true">↗</span>
-				</a>
-				<button
-					type="button"
-					data-copy-email={siteConfig.contact.email}
-					class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5"
-				>
-					<span data-copy-label>{siteConfig.contact.email}</span>
-				</button>
-				<a
-					href={`tel:${siteConfig.contact.phone}`}
-					class="text-center text-sm font-medium text-white/60 transition-colors hover:text-white"
-				>
-					{siteConfig.contact.phone}
-				</a>
+					<script is:inline>
+						document.currentScript?.closest('[data-contact-form]')?.setAttribute('data-js', 'true');
+					</script>
+
+					<div class="sr-only" aria-hidden="true">
+						<label for="contact-hp-field">Leave this field blank</label>
+						<input id="contact-hp-field" type="text" name="contact_hp" tabindex="-1" autocomplete="off" />
+					</div>
+					<input type="hidden" name="started_at" data-contact-started-at value="" />
+					<input type="hidden" name="page" data-contact-page value="" />
+
+					<div class="contact-step" data-step="firstName" data-active>
+						<label class="sr-only" for="contact-first-name">First name</label>
+						<div class="contact-composer border border-white/20 focus-within:border-white/50">
+							<input
+								class="contact-composer-input text-white placeholder:text-white/40"
+								id="contact-first-name"
+								name="firstName"
+								type="text"
+								autocomplete="given-name"
+								placeholder="First name"
+								required
+								aria-describedby="contact-firstName-error"
+							/>
+							<button
+								type="button"
+								class="contact-send bg-white text-brand-foreground"
+								data-contact-next
+								aria-label="Next"
+							>
+								<ArrowUp class="h-4 w-4" aria-hidden="true" stroke-width={2} />
+							</button>
+						</div>
+						<p class="contact-error mt-2 text-sm font-medium text-red-300" id="contact-firstName-error" hidden></p>
+					</div>
+
+					<div class="contact-step" data-step="lastName">
+						<label class="sr-only" for="contact-last-name">Last name</label>
+						<div class="contact-composer border border-white/20 focus-within:border-white/50">
+							<button
+								type="button"
+								class="contact-back-inline text-white/50 hover:text-white"
+								data-contact-back
+								aria-label="Back"
+							>
+								<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" stroke-width={2} />
+							</button>
+							<input
+								class="contact-composer-input text-white placeholder:text-white/40"
+								id="contact-last-name"
+								name="lastName"
+								type="text"
+								autocomplete="family-name"
+								placeholder="Last name"
+								required
+								aria-describedby="contact-lastName-error"
+							/>
+							<button
+								type="button"
+								class="contact-send bg-white text-brand-foreground"
+								data-contact-next
+								aria-label="Next"
+							>
+								<ArrowUp class="h-4 w-4" aria-hidden="true" stroke-width={2} />
+							</button>
+						</div>
+						<p class="contact-error mt-2 text-sm font-medium text-red-300" id="contact-lastName-error" hidden></p>
+					</div>
+
+					<div class="contact-step" data-step="company">
+						<label class="sr-only" for="contact-company">Company</label>
+						<div class="contact-composer border border-white/20 focus-within:border-white/50">
+							<button
+								type="button"
+								class="contact-back-inline text-white/50 hover:text-white"
+								data-contact-back
+								aria-label="Back"
+							>
+								<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" stroke-width={2} />
+							</button>
+							<input
+								class="contact-composer-input text-white placeholder:text-white/40"
+								id="contact-company"
+								name="company"
+								type="text"
+								autocomplete="organization"
+								placeholder="Company"
+								required
+								aria-describedby="contact-company-error"
+							/>
+							<button
+								type="button"
+								class="contact-send bg-white text-brand-foreground"
+								data-contact-next
+								aria-label="Next"
+							>
+								<ArrowUp class="h-4 w-4" aria-hidden="true" stroke-width={2} />
+							</button>
+						</div>
+						<p class="contact-error mt-2 text-sm font-medium text-red-300" id="contact-company-error" hidden></p>
+					</div>
+
+					<div class="contact-step" data-step="email">
+						<label class="sr-only" for="contact-email">Email</label>
+						<div class="contact-composer border border-white/20 focus-within:border-white/50">
+							<button
+								type="button"
+								class="contact-back-inline text-white/50 hover:text-white"
+								data-contact-back
+								aria-label="Back"
+							>
+								<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" stroke-width={2} />
+							</button>
+							<input
+								class="contact-composer-input text-white placeholder:text-white/40"
+								id="contact-email"
+								name="email"
+								type="email"
+								autocomplete="email"
+								placeholder="Email"
+								required
+								aria-describedby="contact-email-error"
+							/>
+							<button
+								type="button"
+								class="contact-send bg-white text-brand-foreground"
+								data-contact-next
+								aria-label="Next"
+							>
+								<ArrowUp class="h-4 w-4" aria-hidden="true" stroke-width={2} />
+							</button>
+						</div>
+						<p class="contact-error mt-2 text-sm font-medium text-red-300" id="contact-email-error" hidden></p>
+					</div>
+
+					<div class="contact-step" data-step="message">
+						<label class="sr-only" for="contact-message">How can we help you?</label>
+						<div class="contact-composer contact-composer-textarea border border-white/20 focus-within:border-white/50">
+							<button
+								type="button"
+								class="contact-back-inline text-white/50 hover:text-white"
+								data-contact-back
+								aria-label="Back"
+							>
+								<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" stroke-width={2} />
+							</button>
+							<textarea
+								class="contact-composer-input text-white placeholder:text-white/40"
+								id="contact-message"
+								name="message"
+								rows="2"
+								placeholder="How can we help you?"
+								required
+								aria-describedby="contact-message-error"
+							></textarea>
+							<button
+								type="submit"
+								class="contact-send bg-white text-brand-foreground"
+								data-contact-submit
+								aria-label="Send"
+							>
+								<ArrowUp class="h-4 w-4" aria-hidden="true" stroke-width={2} />
+							</button>
+						</div>
+						<p class="contact-error mt-2 text-sm font-medium text-red-300" id="contact-message-error" hidden></p>
+						<p
+							class="contact-submit-error mt-2 text-sm font-medium text-red-300"
+							role="alert"
+							data-contact-submit-error
+							hidden
+						></p>
+					</div>
+
+					<div class="contact-steps mt-4" data-contact-steps aria-label="Form steps"></div>
+				</form>
 			</div>
 		</div>
 	</div>
 </section>
 
-<script>
-	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
-		const label = button.querySelector('[data-copy-label]');
-		const email = button.dataset.copyEmail;
-		const defaultText = label?.textContent ?? '';
-		if (!email || !label) continue;
+<style>
+	/* .contact-thread {
+		max-height: 18rem;
+		overflow-y: auto;
+		scrollbar-width: thin;
+	} */
 
-		button.addEventListener('click', async () => {
-			try {
-				await navigator.clipboard.writeText(email);
-				label.textContent = 'Email copied';
-			} catch {
-				window.location.href = `mailto:${email}`;
+	:global(.contact-bubble) {
+		max-width: 85%;
+		border-radius: 1rem;
+		padding: 0.65rem 1rem;
+		font-size: 0.875rem;
+		line-height: 1.45;
+	}
+
+	:global(.contact-bubble-bot) {
+		position: relative;
+		align-self: flex-start;
+		border-bottom-left-radius: 0.25rem;
+	}
+
+	:global(.contact-bubble-bot:not(.contact-typing))::before,
+	:global(.contact-bubble-bot:not(.contact-typing))::after {
+		content: '';
+		position: absolute;
+		border-radius: 999px;
+		background: var(--color-brand-purple);
+	}
+
+	:global(.contact-bubble-bot:not(.contact-typing))::before {
+		width: 0.5rem;
+		height: 0.5rem;
+		left: -0.2rem;
+		bottom: -0.35rem;
+	}
+
+	:global(.contact-bubble-bot:not(.contact-typing))::after {
+		width: 0.3rem;
+		height: 0.3rem;
+		left: -0.55rem;
+		bottom: -0.6rem;
+	}
+
+	:global(.contact-bubble-user) {
+		position: relative;
+		max-width: 85%;
+		align-self: flex-end;
+		margin-right: 1.75rem;
+		border-bottom-right-radius: 0.25rem;
+	}
+
+	:global(.contact-bubble-user[data-initial])::after {
+		content: attr(data-initial);
+		position: absolute;
+		right: -1.75rem;
+		bottom: -15px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 999px;
+		background: var(--color-brand-green);
+		color: var(--color-brand-foreground);
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+
+	:global(.contact-typing-dots) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	:global(.contact-typing-dots span) {
+		width: 0.35rem;
+		height: 0.35rem;
+		border-radius: 999px;
+		background: currentColor;
+		opacity: 0.35;
+	}
+
+	.contact-step {
+		display: flex;
+		flex-direction: column;
+		margin-top: 0.75rem;
+	}
+
+	[data-js] .contact-step {
+		display: none;
+	}
+
+	[data-js] .contact-step[data-active] {
+		display: flex;
+	}
+
+	.contact-composer {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		border-radius: 999px;
+		padding: 0.4rem 0.4rem 0.4rem 1rem;
+		transition: border-color 0.2s ease;
+	}
+
+	.contact-composer[data-error] {
+		border-color: rgba(248, 113, 113, 0.6) !important;
+		background-color: rgba(248, 113, 113, 0.08);
+	}
+
+	.contact-composer[data-error]:focus-within {
+		border-color: rgba(248, 113, 113, 0.8) !important;
+	}
+
+	.contact-composer-textarea {
+		border-radius: 1.25rem;
+		align-items: flex-end;
+		padding: 0.6rem 0.6rem 0.6rem 1rem;
+	}
+
+	.contact-composer-input {
+		flex: 1;
+		min-width: 0;
+		border: none;
+		background: transparent;
+		font-size: 0.875rem;
+		outline: none;
+	}
+
+	textarea.contact-composer-input {
+		resize: none;
+	}
+
+	.contact-send,
+	.contact-back-inline {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		transition:
+			opacity 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.contact-send:hover {
+		opacity: 0.85;
+	}
+
+	.contact-send:disabled {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	.contact-steps {
+		display: none;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	[data-js] .contact-steps {
+		display: flex;
+		justify-content: center;
+	}
+
+	:global(.contact-step-dot) {
+		width: 0.5rem;
+		height: 0.5rem;
+		flex: none;
+		padding: 0;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		background: transparent;
+		cursor: pointer;
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	:global(.contact-step-dot[data-completed]) {
+		background: #fff;
+		border-color: #fff;
+	}
+
+	:global(.contact-step-dot[data-active]) {
+		background: #fff;
+		border-color: #fff;
+		transform: scale(1.15);
+	}
+
+	:global(.contact-step-dot:disabled) {
+		cursor: default;
+		opacity: 0.5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contact-composer,
+		.contact-send,
+		.contact-back-inline,
+		.contact-step-dot {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	// Local testing only: set back to false (or remove this branch) once the
+	// PHP endpoint is reconnected. While true, the form never calls
+	// public/api/contact.php — it just logs the collected values and plays
+	// out the success conversation, so the UI/UX can be tested without a
+	// working mail backend.
+	const DISABLE_PHP_SUBMIT = true;
+
+	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+	const thread = document.querySelector<HTMLElement>('[data-contact-thread]');
+
+	if (form && thread) {
+		const steps = Array.from(form.querySelectorAll<HTMLElement>('[data-step]'));
+		const nextButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-contact-next]'));
+		const backButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-contact-back]'));
+		const submitButton = form.querySelector<HTMLButtonElement>('[data-contact-submit]');
+		const submitError = form.querySelector<HTMLElement>('[data-contact-submit-error]');
+		const startedAtField = form.querySelector<HTMLInputElement>('[data-contact-started-at]');
+		const pageField = form.querySelector<HTMLInputElement>('[data-contact-page]');
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		let active = steps.findIndex((step) => step.hasAttribute('data-active'));
+		if (active === -1) active = 0;
+
+		const dotsContainer = document.querySelector<HTMLElement>('[data-contact-steps]');
+		const dotButtons: HTMLButtonElement[] = [];
+		let maxReached = active;
+
+		if (dotsContainer) {
+			steps.forEach((step, index) => {
+				const dot = document.createElement('button');
+				dot.type = 'button';
+				dot.className = 'contact-step-dot';
+				dot.setAttribute('aria-label', `Go to step ${index + 1} of ${steps.length}`);
+				dot.addEventListener('click', () => {
+					if (index > maxReached) return;
+					goTo(index);
+				});
+				dotsContainer.append(dot);
+				dotButtons.push(dot);
+			});
+		}
+
+		const updateDots = () => {
+			dotButtons.forEach((dot, index) => {
+				dot.toggleAttribute('data-active', index === active);
+				dot.toggleAttribute('data-completed', index < active);
+				dot.disabled = index > maxReached;
+			});
+		};
+
+		if (startedAtField) startedAtField.value = new Date().toISOString();
+		if (pageField) pageField.value = window.location.pathname;
+
+		const bubbleClass = (role: 'bot' | 'user') =>
+			role === 'bot'
+				? 'contact-bubble contact-bubble-bot bg-brand-purple text-white'
+				: 'contact-bubble contact-bubble-user bg-brand-green text-white';
+
+		const fieldFor = (step: HTMLElement) =>
+			step.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+		const errorFor = (step: HTMLElement) => step.querySelector<HTMLElement>('.contact-error');
+
+		// Built with createElement + textContent (never innerHTML) since this
+		// echoes back whatever the visitor typed — it must never be parsed as HTML.
+		const addBubble = (text: string, role: 'bot' | 'user', initial?: string) => {
+			const bubble = document.createElement('div');
+			bubble.className = bubbleClass(role);
+			if (role === 'user' && initial) {
+				bubble.setAttribute('data-initial', initial.charAt(0).toUpperCase());
+			}
+			const paragraph = document.createElement('p');
+			paragraph.textContent = text;
+			bubble.append(paragraph);
+			thread.append(bubble);
+			if (!reduced) {
+				gsap.fromTo(bubble, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+			}
+			bubble.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+			return bubble;
+		};
+
+		const addTypingIndicator = () => {
+			const bubble = document.createElement('div');
+			bubble.className = 'contact-bubble contact-bubble-bot contact-typing bg-white text-brand-foreground';
+			bubble.setAttribute('aria-hidden', 'true');
+			const dots = document.createElement('span');
+			dots.className = 'contact-typing-dots';
+			const dotEls: HTMLSpanElement[] = [];
+			for (let i = 0; i < 3; i += 1) {
+				const dot = document.createElement('span');
+				dots.append(dot);
+				dotEls.push(dot);
+			}
+			bubble.append(dots);
+			thread.append(bubble);
+			bubble.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+			if (!reduced) {
+				gsap.fromTo(bubble, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+				dotEls.forEach((dot, i) => {
+					gsap.to(dot, {
+						opacity: 1,
+						y: -2,
+						duration: 0.4,
+						repeat: -1,
+						yoyo: true,
+						delay: i * 0.15,
+						ease: 'sine.inOut',
+					});
+				});
+			} else {
+				dotEls.forEach((dot) => {
+					dot.style.opacity = '1';
+				});
+			}
+			return bubble;
+		};
+
+		const removeTypingIndicator = (bubble: HTMLElement) => {
+			gsap.killTweensOf(bubble.querySelectorAll('.contact-typing-dots span'));
+			if (reduced) {
+				bubble.remove();
 				return;
 			}
-			setTimeout(() => {
-				label.textContent = defaultText;
-			}, 2000);
+			gsap.to(bubble, {
+				opacity: 0,
+				y: -6,
+				duration: 0.2,
+				ease: 'power1.in',
+				onComplete: () => bubble.remove(),
+			});
+		};
+
+		const queueBotReply = (text: string, delay = 650) => {
+			const typing = addTypingIndicator();
+			window.setTimeout(
+				() => {
+					removeTypingIndicator(typing);
+					addBubble(text, 'bot');
+				},
+				reduced ? 150 : delay,
+			);
+		};
+
+		const composerFor = (step: HTMLElement) => step.querySelector<HTMLElement>('.contact-composer');
+
+		const clearError = (step: HTMLElement) => {
+			const error = errorFor(step);
+			if (error) error.hidden = true;
+			fieldFor(step)?.removeAttribute('aria-invalid');
+			composerFor(step)?.removeAttribute('data-error');
+		};
+
+		const showError = (step: HTMLElement, message: string) => {
+			const error = errorFor(step);
+			if (error) {
+				error.textContent = message;
+				error.hidden = false;
+			}
+			const field = fieldFor(step);
+			field?.setAttribute('aria-invalid', 'true');
+			composerFor(step)?.setAttribute('data-error', '');
+			field?.focus();
+		};
+
+		const validators: Record<string, (step: HTMLElement) => string | null> = {
+			firstName: (step) => (fieldFor(step)?.value.trim() ? null : 'Enter your first name.'),
+			lastName: (step) => (fieldFor(step)?.value.trim() ? null : 'Enter your last name.'),
+			company: (step) => (fieldFor(step)?.value.trim() ? null : 'Enter your company name.'),
+			email: (step) => {
+				const value = fieldFor(step)?.value.trim() ?? '';
+				return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? null : 'Enter a valid email address.';
+			},
+			message: (step) => (fieldFor(step)?.value.trim() ? null : 'Tell us a little about your project.'),
+		};
+
+		const valueOf = (key: string) => {
+			const step = steps.find((candidate) => candidate.dataset.step === key);
+			return (step ? fieldFor(step)?.value.trim() : '') ?? '';
+		};
+
+		const validateStep = (index: number) => {
+			const step = steps[index];
+			const validate = validators[step.dataset.step ?? ''];
+			if (!validate) return true;
+			const message = validate(step);
+			if (message) {
+				showError(step, message);
+				return false;
+			}
+			clearError(step);
+			return true;
+		};
+
+		const goTo = (index: number) => {
+			if (index < 0 || index >= steps.length || index === active) return;
+			const outgoing = steps[active];
+			const incoming = steps[index];
+			const direction = index > active ? 1 : -1;
+			active = index;
+			if (active > maxReached) maxReached = active;
+			updateDots();
+
+			const activateIncoming = () => {
+				outgoing.removeAttribute('data-active');
+				outgoing.setAttribute('aria-hidden', 'true');
+				incoming.setAttribute('data-active', '');
+				incoming.setAttribute('aria-hidden', 'false');
+				fieldFor(incoming)?.focus();
+			};
+
+			if (reduced) {
+				activateIncoming();
+				return;
+			}
+
+			gsap
+				.timeline()
+				.to(outgoing, { opacity: 0, x: direction * -12, duration: 0.15, ease: 'power1.in' })
+				.add(() => {
+					activateIncoming();
+					gsap.set(incoming, { opacity: 0, x: direction * 12 });
+				})
+				.to(incoming, { opacity: 1, x: 0, duration: 0.25, ease: 'power2.out' });
+		};
+
+		nextButtons.forEach((button, index) => {
+			button.addEventListener('click', () => {
+				if (!validateStep(index)) return;
+				const step = steps[index];
+				if (step.dataset.step === 'email') {
+					const first = valueOf('firstName');
+					const last = valueOf('lastName');
+					const company = valueOf('company');
+					const email = valueOf('email');
+					const companyClause = company ? ` from ${company}` : '';
+					addBubble(`Hi, I'm ${first} ${last}${companyClause}. You can reach me at ${email}.`, 'user', first);
+					queueBotReply('How can we help you?');
+				}
+				goTo(index + 1);
+			});
 		});
+
+		backButtons.forEach((button) => {
+			button.addEventListener('click', () => goTo(active - 1));
+		});
+
+		form.addEventListener('keydown', (event) => {
+			if (event.key !== 'Enter') return;
+			const target = event.target as HTMLElement;
+			if (target.tagName === 'TEXTAREA') return;
+			if (active === steps.length - 1) return;
+			event.preventDefault();
+			nextButtons[active]?.click();
+		});
+
+		steps.forEach((step) => {
+			fieldFor(step)?.addEventListener('input', () => clearError(step));
+		});
+
+		const setSubmitting = (submitting: boolean) => {
+			if (submitButton) submitButton.disabled = submitting;
+			form.setAttribute('aria-busy', String(submitting));
+			if (reduced || !submitButton) return;
+			const icon = submitButton.querySelector('svg');
+			if (!icon) return;
+			if (submitting) {
+				gsap.to(icon, { rotation: 360, duration: 0.6, ease: 'none', repeat: -1 });
+			} else {
+				gsap.killTweensOf(icon);
+				gsap.set(icon, { rotation: 0 });
+			}
+		};
+
+		const showSubmitError = (message: string) => {
+			if (submitError) {
+				submitError.textContent = message;
+				submitError.hidden = false;
+			}
+			addBubble("Hmm, something went wrong sending that — mind trying again?", 'bot');
+		};
+
+		const finishConversation = () => {
+			const first = valueOf('firstName');
+			addBubble(`Thanks ${first}! Keep an eye on your inbox — our team will be in touch shortly.`, 'bot');
+			form.hidden = true;
+		};
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (!validateStep(active)) return;
+			if (submitError) submitError.hidden = true;
+
+			const message = valueOf('message');
+			addBubble(message, 'user', valueOf('firstName'));
+			const typing = addTypingIndicator();
+			setSubmitting(true);
+
+			if (DISABLE_PHP_SUBMIT) {
+				console.info('[ContactCta] PHP submission disabled for local testing. Collected values:', {
+					firstName: valueOf('firstName'),
+					lastName: valueOf('lastName'),
+					company: valueOf('company'),
+					email: valueOf('email'),
+					message,
+				});
+				window.setTimeout(() => {
+					setSubmitting(false);
+					removeTypingIndicator(typing);
+					finishConversation();
+				}, 600);
+				return;
+			}
+
+			try {
+				const body = new FormData(form);
+				const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? form.getAttribute('action') ?? '';
+				const response = await fetch(endpoint, {
+					method: 'POST',
+					body,
+					headers: { Accept: 'application/json' },
+				});
+				const data = await response.json().catch(() => null);
+				removeTypingIndicator(typing);
+				if (response.ok && data?.ok) {
+					finishConversation();
+				} else {
+					showSubmitError(data?.message ?? 'Something went wrong sending your message. Please try again.');
+				}
+			} catch {
+				removeTypingIndicator(typing);
+				showSubmitError('Something went wrong sending your message. Please try again.');
+			} finally {
+				setSubmitting(false);
+			}
+		});
+
+		form.setAttribute('novalidate', '');
+		steps.forEach((step, index) => step.setAttribute('aria-hidden', String(index !== active)));
+		updateDots();
 	}
 </script>

@@ -40,6 +40,9 @@ h6 {
 	--color-brand-muted: #7b7a7a;
 	--color-brand-accent: #333;
 	--color-brand-accent-foreground: #eae8e4;
+	--color-brand-blue: #0975ff;
+	--color-brand-green: #06cd1c;
+	--color-brand-purple: #6e0aff;
 
 	/* Rethink Sans for headings, Plus Jakarta Sans for body/content —
 	   exposed as theme tokens too, so a component can opt in via
