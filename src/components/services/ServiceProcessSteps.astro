@@ -1,0 +1,126 @@
+---
+// Reusable, scroll-driven sticky process sequence for a service detail page.
+// Adapted from home/ProcessSteps.astro's sticky-left/scrolling-right pattern,
+// simplified for short, text-only stages (no per-step illustrations, no pin).
+interface Stage {
+	number: string;
+	name: string;
+	description: string;
+}
+
+interface Props {
+	eyebrow: string;
+	heading: string;
+	intro?: string;
+	stages: Stage[];
+}
+
+const { eyebrow, heading, intro, stages } = Astro.props;
+---
+
+<section class="bg-brand-bg py-16 sm:py-20" data-service-process-steps>
+	<div class="mx-auto max-w-6xl px-6 lg:px-8">
+		<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+			<header class="min-w-0 lg:sticky lg:top-[clamp(6rem,14vh,10rem)]">
+				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading" data-reveal="up">
+					{eyebrow}
+				</p>
+				<h2 class="mt-5 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl" data-reveal="text">
+					{heading}
+				</h2>
+				{intro && (
+					<p class="mt-5 max-w-[35ch] text-base leading-relaxed text-brand-muted" data-reveal="up">
+						{intro}
+					</p>
+				)}
+				<div
+					class="mt-10 flex max-w-[14rem] items-center gap-3 font-mono text-xs text-brand-muted motion-reduce:hidden"
+					aria-hidden="true"
+				>
+					<span data-sps-count>01</span>
+					<span class="relative h-px flex-1 bg-brand-border">
+						<span
+							data-sps-fill
+							class="absolute inset-0 origin-left bg-brand-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:scaleX(0.25)] motion-reduce:transition-none"
+						></span>
+					</span>
+					<span>{String(stages.length).padStart(2, '0')}</span>
+				</div>
+			</header>
+
+			<ol class="m-0 min-w-0 list-none p-0">
+				{stages.map((stage) => (
+					<li class="group border-t border-brand-border/70 py-8 first:border-t-0 sm:py-10" data-sps-step>
+						<div class="flex items-baseline justify-between gap-4">
+							<h3 class="text-xl font-semibold text-brand-foreground">{stage.name}</h3>
+							<span
+								class="font-mono text-[clamp(2rem,4vw,3rem)] leading-none tracking-tight text-brand-foreground opacity-100 transition-opacity duration-500 ease-out group-[.is-dimmed]:opacity-25 motion-reduce:transition-none"
+							>
+								{stage.number}
+							</span>
+						</div>
+						<p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-brand-muted sm:text-base">
+							{stage.description}
+						</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	let cleanup: (() => void) | undefined;
+
+	function initServiceProcessSteps() {
+		cleanup?.();
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const contexts: ReturnType<typeof gsap.context>[] = [];
+
+		document.querySelectorAll<HTMLElement>('[data-service-process-steps]').forEach((section) => {
+			const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-sps-step]'));
+			const count = section.querySelector<HTMLElement>('[data-sps-count]');
+			const fill = section.querySelector<HTMLElement>('[data-sps-fill]');
+			if (!steps.length) return;
+
+			const activate = (i: number) => {
+				steps.forEach((step, j) => {
+					const active = i === j;
+					step.classList.toggle('is-active', active);
+					step.classList.toggle('is-dimmed', !active);
+				});
+				if (count) count.textContent = String(i + 1).padStart(2, '0');
+				if (fill) fill.style.transform = `scaleX(${(i + 1) / steps.length})`;
+			};
+
+			activate(0);
+
+			contexts.push(
+				gsap.context(() => {
+					steps.forEach((step, i) => {
+						ScrollTrigger.create({
+							trigger: step,
+							start: 'top 58%',
+							end: 'bottom 58%',
+							onEnter: () => activate(i),
+							onEnterBack: () => activate(i),
+							onLeaveBack: () => activate(Math.max(0, i - 1)),
+						});
+					});
+				}, section),
+			);
+		});
+
+		cleanup = () => contexts.forEach((ctx) => ctx.revert());
+	}
+
+	initServiceProcessSteps();
+	document.addEventListener('astro:page-load', initServiceProcessSteps);
+	document.addEventListener('astro:before-swap', () => cleanup?.());
+</script>
