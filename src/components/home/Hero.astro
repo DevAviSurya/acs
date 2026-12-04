@@ -147,9 +147,9 @@ const examplePrompts = [
 		position: relative;
 		max-width: 38rem;
 		margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
-		font-size: clamp(1rem, 1.5vw, 1.25rem);
+		font-size: 1rem;
 		line-height: 1.6;
-		color: var(--color-brand-accent);
+		color: var(--color-brand-muted);
 		text-wrap: balance;
 	}
 
@@ -821,6 +821,17 @@ const examplePrompts = [
 
 	if (heroSection && heroGridCanvas) {
 		gridRipple = initGridRipple(heroSection, heroGridCanvas);
+
+		// Clicking anywhere on the background grid itself (the canvas is
+		// pointer-events: none, so these clicks land on .hero section)
+		// triggers a ripple at that exact point. Clicks on actual controls
+		// (buttons, links, the textarea) are skipped here since each of
+		// those already fires its own centered ripple above.
+		heroSection.addEventListener('click', (event) => {
+			const target = event.target as HTMLElement;
+			if (target.closest('button, a, input, textarea, label')) return;
+			gridRipple?.triggerWave(event.clientX, event.clientY);
+		});
 	}
 
 	// --- Submit button micro-interaction: a quick tactile "press" rather

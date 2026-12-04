@@ -1,13 +1,17 @@
 // Ported from ConnectedHero-hover.astro's grid-floor + mouse-ripple
 // sub-system (an unused draft hero with a hand-rolled pseudo-3D canvas
-// scene). Only the static grid and its click-triggered wave ripple are
-// reused here — the circuit letter, signal dots, panels, connectors,
-// landing/impact effects, and the continuous mouse-follow tilt/ripple are
-// intentionally dropped. The mouse-follow version kept this module's render
-// loop running on every animation frame for as long as the pointer moved
-// across the hero, which was expensive enough (full-canvas gradient
-// composites every frame) to starve the main thread and visibly stall the
-// hero typewriter's timers — not worth it for a decorative hover effect.
+// scene). The static grid, its click-triggered wave ripple, and a continuous
+// mouse-follow ripple (nk.studio-style — the grid trails the cursor as it
+// moves) are reused here; the circuit letter, signal dots, panels,
+// connectors, and landing/impact effects are not. An earlier version of this
+// file dropped the continuous mouse-follow ripple because it kept this
+// module's render loop running on every frame the pointer moved, which was
+// expensive enough (gradients recreated every frame) to starve the main
+// thread and stall the hero typewriter's timers. That's no longer the
+// bottleneck: buildGradients() below now runs only on resize, so the
+// per-frame cost is just the grid stroke + two fade composites — the same
+// cost a click wave's render loop already pays — so a throttled continuous
+// trail (see the 'pointermove' listener and MOUSE_TRAIL_WAVE below) is safe.
 // What's left — grid geometry, perspective, spacing, colour/opacity, fade,
 // and the click-wave physics/easing — is kept verbatim from the source for
 // exact visual and behavioural parity.
@@ -17,9 +21,9 @@ export interface GridRippleHandle {
 	 * recipe as the letter hover in ConnectedHero-hover.astro (fixed-radius
 	 * envelope + a continuously advancing cosine phase), just self-timed
 	 * instead of being driven by an ongoing hover, and placed at the click's
-	 * position instead of a fixed point. Bounded to WAVE_DURATION_MS, so
-	 * unlike the removed mouse-follow ripple this can't keep the render
-	 * loop running indefinitely. */
+	 * position instead of a fixed point. Bounded to CLICK_WAVE.duration, so
+	 * — like the continuous mouse-follow trail below — this can't keep the
+	 * render loop running indefinitely once the pointer stops/leaves. */
 	triggerWave(clientX: number, clientY: number): void;
 	destroy(): void;
 }
@@ -29,7 +33,8 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	if (!context) return { triggerWave: () => {}, destroy: () => {} };
 
 	type Point = [number, number, number];
-	type Wave = { x: number; z: number; start: number };
+	type WaveProfile = { duration: number; radius: number; frequency: number; peakAmplitude: number; phaseSpeed: number };
+	type Wave = WaveProfile & { x: number; z: number; start: number };
 
 	// Same scale as the centerRipple effect on the letter in
 	// ConnectedHero-hover.astro: a wide fixed-radius envelope (4.4 world
@@ -38,12 +43,32 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	// the ripple is active — same 0.004/ms phase speed as the source. Here
 	// each click gets its own lifetime instead of running for as long as a
 	// hover lasts: amplitude rises and falls smoothly (a sine envelope) over
-	// WAVE_DURATION_MS while its phase keeps advancing throughout.
-	const WAVE_DURATION_MS = 1800;
-	const WAVE_RADIUS = 4.4;
-	const WAVE_FREQUENCY = 6;
-	const WAVE_PEAK_AMPLITUDE = 0.11;
-	const WAVE_PHASE_SPEED = 0.004;
+	// its duration while its phase keeps advancing throughout.
+	const CLICK_WAVE: WaveProfile = {
+		duration: 2400,
+		radius: 5.5,
+		frequency: 6,
+		peakAmplitude: 0.16,
+		phaseSpeed: 0.0026,
+	};
+
+	// A continuous shake driven by pointer movement over the hero (added on a
+	// throttled 'pointermove', below) — same wave physics as the click pulse
+	// above, but with a radius far larger than the grid's own extent so
+	// softBend's distance falloff never engages: the envelope stays ~1
+	// everywhere, so each wave displaces the whole mesh at once instead of
+	// just the area near the cursor (nk.studio's grid shakes as a whole when
+	// you move the mouse, not just where it's hovering). Amplitude is kept
+	// low since these overlap across the entire grid rather than fading out
+	// with distance like the click pulse does.
+	const MOUSE_TRAIL_WAVE: WaveProfile = {
+		duration: 900,
+		radius: 40,
+		frequency: 5,
+		peakAmplitude: 0.035,
+		phaseSpeed: 0.006,
+	};
+	const MOUSE_TRAIL_THROTTLE_MS = 70;
 
 	const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const target = { x: 0, y: 0, ripple: 0 };
@@ -139,12 +164,12 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 			let y = 0.96 * back - 0.66 * shoulder - 0.46 * front + 0.86 * rearCorner - 0.78 * nearCorner;
 			for (const wave of waves) {
 				const elapsed = currentTime - wave.start;
-				if (elapsed < 0 || elapsed > WAVE_DURATION_MS) continue;
-				const amplitude = WAVE_PEAK_AMPLITUDE * Math.sin(Math.PI * (elapsed / WAVE_DURATION_MS));
+				if (elapsed < 0 || elapsed > wave.duration) continue;
+				const amplitude = wave.peakAmplitude * Math.sin(Math.PI * (elapsed / wave.duration));
 				const distance = Math.hypot(x - wave.x, z - wave.z);
-				const envelope = 1 - softBend(distance, WAVE_RADIUS);
-				const phase = elapsed * WAVE_PHASE_SPEED;
-				y += amplitude * envelope * Math.cos(distance * WAVE_FREQUENCY - phase);
+				const envelope = 1 - softBend(distance, wave.radius);
+				const phase = elapsed * wave.phaseSpeed;
+				y += amplitude * envelope * Math.cos(distance * wave.frequency - phase);
 			}
 			return project([x, y, z]);
 		};
@@ -169,7 +194,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		context.strokeStyle = floorGradient;
 		context.lineWidth = 0.7;
 		context.beginPath();
-		const halfCells = 40;
+		const halfCells = 60;
 		for (let line = -halfCells; line <= halfCells; line++) {
 			const coordinate = (line * 10) / halfCells;
 			traceGrid(coordinate, true);
@@ -206,7 +231,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		lastTime = time;
 		currentTime = time;
 
-		waves = waves.filter((wave) => time - wave.start < WAVE_DURATION_MS);
+		waves = waves.filter((wave) => time - wave.start < wave.duration);
 
 		const blend = 1 - Math.exp(-elapsed / 290);
 		const moving = view.x !== target.x || view.y !== target.y || view.ripple !== target.ripple;
@@ -267,12 +292,38 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		const normalizedX = (2 * (clientX - rect.left)) / rect.width - 1;
 		const normalizedY = (2 * (clientY - rect.top)) / rect.height - 1;
 		const [x, z] = toWorld(normalizedX, normalizedY);
-		waves.push({ x, z, start: performance.now() });
+		waves.push({ x, z, start: performance.now(), ...CLICK_WAVE });
 		queue();
 	};
 
 	const events = new AbortController();
 	const options = { signal: events.signal, passive: true };
+
+	// Continuous mouse-follow ripple: a small trailing wave is added at the
+	// pointer's current position as it moves over the hero, throttled so a
+	// fast swipe across the grid doesn't push a wave per pixel. Each trail
+	// wave is short-lived (MOUSE_TRAIL_WAVE.duration), so the effect — and
+	// this render loop — stops on its own shortly after the pointer leaves
+	// or stops moving, same self-cleaning behavior as a click wave.
+	let lastTrailTime = -Infinity;
+
+	container.addEventListener(
+		'pointermove',
+		(event) => {
+			if (motion.matches || !width || !height) return;
+			const now = performance.now();
+			if (now - lastTrailTime < MOUSE_TRAIL_THROTTLE_MS) return;
+			lastTrailTime = now;
+			const rect = container.getBoundingClientRect();
+			if (!rect.width || !rect.height) return;
+			const normalizedX = (2 * (event.clientX - rect.left)) / rect.width - 1;
+			const normalizedY = (2 * (event.clientY - rect.top)) / rect.height - 1;
+			const [x, z] = toWorld(normalizedX, normalizedY);
+			waves.push({ x, z, start: now, ...MOUSE_TRAIL_WAVE });
+			queue();
+		},
+		options,
+	);
 
 	motion.addEventListener(
 		'change',
