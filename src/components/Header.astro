@@ -1,6 +1,9 @@
 ---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import { siteConfig } from '../config/site';
 import { mainNav } from '../data/navigation';
+import { allServices } from '../data/services';
+import ServicesMegaMenu from './ServicesMegaMenu.astro';
 ---
 
 <div data-header-sentinel aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-2 w-px"></div>
@@ -14,17 +17,35 @@ import { mainNav } from '../data/navigation';
 		</a>
 
 		<nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
-			{mainNav.map((item) => (
-				<a
-					href={item.href}
-					class="text-sm font-medium text-brand-accent transition-colors hover:text-brand-foreground"
-				>
-					{item.label}
-				</a>
-			))}
+			{mainNav.map((item) =>
+				item.megaMenu ? (
+					<button
+						type="button"
+						id="services-menu-toggle"
+						class="inline-flex items-center gap-1 text-sm font-medium text-brand-accent transition-colors hover:text-brand-foreground"
+						aria-expanded="false"
+						aria-controls="services-menu"
+					>
+						{item.label}
+						<ChevronDown
+							id="services-menu-chevron"
+							class="size-3.5 transition-transform duration-200 motion-reduce:transition-none"
+							aria-hidden="true"
+							stroke-width={2}
+						/>
+					</button>
+				) : (
+					<a
+						href={item.href}
+						class="text-sm font-medium text-brand-accent transition-colors hover:text-brand-foreground"
+					>
+						{item.label}
+					</a>
+				),
+			)}
 			<a
 				href="/contact"
-				class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-5 py-2 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
+				class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
 			>
 				Request a Quote
 				<span aria-hidden="true">↗</span>
@@ -48,20 +69,61 @@ import { mainNav } from '../data/navigation';
 		</button>
 	</div>
 
+	<div
+		data-services-overlay
+		aria-hidden="true"
+		class="invisible fixed inset-x-0 top-16 bottom-0 z-40 bg-black/30 opacity-0 transition-opacity duration-200 ease-out motion-reduce:transition-none group-data-[services-open]:visible group-data-[services-open]:opacity-100"
+	>
+	</div>
+	<ServicesMegaMenu id="services-menu" />
+
 	<nav
 		id="mobile-nav"
 		aria-label="Mobile"
 		class="invisible pointer-events-none absolute inset-x-0 top-full -translate-y-2 border-t border-brand-border/60 bg-brand-bg opacity-0 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none group-data-[open]:visible group-data-[open]:translate-y-0 group-data-[open]:pointer-events-auto group-data-[open]:opacity-100 lg:hidden"
 	>
 		<div class="flex flex-col gap-1 px-6 py-4">
-			{mainNav.map((item) => (
-				<a
-					href={item.href}
-					class="rounded-md px-3 py-2 text-sm font-medium text-brand-accent uppercase hover:bg-brand-surface hover:text-brand-foreground"
-				>
-					{item.label}
-				</a>
-			))}
+			{mainNav.map((item) =>
+				item.megaMenu ? (
+					<div>
+						<button
+							type="button"
+							data-mobile-services-toggle
+							class="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-brand-accent uppercase hover:bg-brand-surface hover:text-brand-foreground"
+							aria-expanded="false"
+							aria-controls="mobile-services-panel"
+						>
+							{item.label}
+							<ChevronDown
+								data-mobile-services-chevron
+								class="size-4 transition-transform duration-200 motion-reduce:transition-none"
+								aria-hidden="true"
+								stroke-width={2}
+							/>
+						</button>
+						<div id="mobile-services-panel" data-mobile-services-panel hidden class="flex flex-col gap-1 pb-2 pl-3">
+							{allServices.map((service) => (
+								<a
+									href={`/services/${service.slug}`}
+									class="rounded-md px-3 py-2 text-sm text-brand-muted hover:bg-brand-surface hover:text-brand-foreground"
+								>
+									{service.title}
+								</a>
+							))}
+							<a href="/services" class="rounded-md px-3 py-2 text-sm font-semibold text-brand-foreground">
+								View all services →
+							</a>
+						</div>
+					</div>
+				) : (
+					<a
+						href={item.href}
+						class="rounded-md px-3 py-2 text-sm font-medium text-brand-accent uppercase hover:bg-brand-surface hover:text-brand-foreground"
+					>
+						{item.label}
+					</a>
+				),
+			)}
 			<a
 				href="/contact"
 				class="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-accent px-5 py-2 text-center text-sm font-semibold text-brand-accent-foreground"
@@ -81,6 +143,15 @@ import { mainNav } from '../data/navigation';
 	const iconOpen = document.getElementById('icon-open');
 	const iconClose = document.getElementById('icon-close');
 
+	const mobileServicesToggle = document.querySelector<HTMLButtonElement>('[data-mobile-services-toggle]');
+	const mobileServicesPanel = document.querySelector<HTMLElement>('[data-mobile-services-panel]');
+	const mobileServicesChevron = document.querySelector('[data-mobile-services-chevron]');
+
+	const servicesToggle = document.getElementById('services-menu-toggle');
+	const servicesMenu = document.getElementById('services-menu');
+	const servicesChevron = document.getElementById('services-menu-chevron');
+	const servicesOverlay = document.querySelector('[data-services-overlay]');
+
 	if (sentinel && header) {
 		new IntersectionObserver(([entry]) => {
 			header.toggleAttribute('data-scrolled', !entry.isIntersecting);
@@ -92,6 +163,14 @@ import { mainNav } from '../data/navigation';
 		toggle?.setAttribute('aria-expanded', String(open));
 		iconOpen?.classList.toggle('hidden', open);
 		iconClose?.classList.toggle('hidden', !open);
+
+		// Collapse the mobile services accordion whenever the mobile menu
+		// itself closes, so it doesn't reopen already-expanded next time.
+		if (!open) {
+			mobileServicesToggle?.setAttribute('aria-expanded', 'false');
+			mobileServicesChevron?.classList.remove('rotate-180');
+			if (mobileServicesPanel) mobileServicesPanel.hidden = true;
+		}
 	};
 
 	toggle?.addEventListener('click', () => {
@@ -102,15 +181,55 @@ import { mainNav } from '../data/navigation';
 		if ((event.target as HTMLElement).closest('a')) setOpen(false);
 	});
 
+	mobileServicesToggle?.addEventListener('click', () => {
+		const open = mobileServicesToggle.getAttribute('aria-expanded') !== 'true';
+		mobileServicesToggle.setAttribute('aria-expanded', String(open));
+		mobileServicesChevron?.classList.toggle('rotate-180', open);
+		if (mobileServicesPanel) mobileServicesPanel.hidden = !open;
+	});
+
+	// --- Desktop "Services" mega menu: click to open (not hover), closes on
+	// outside click, Escape, re-clicking the toggle, clicking a link inside,
+	// or resizing below the desktop breakpoint where the panel is hidden. ---
+
+	const setServicesOpen = (open: boolean) => {
+		header?.toggleAttribute('data-services-open', open);
+		servicesToggle?.setAttribute('aria-expanded', String(open));
+		servicesChevron?.classList.toggle('rotate-180', open);
+	};
+
+	servicesToggle?.addEventListener('click', () => {
+		setServicesOpen(servicesToggle.getAttribute('aria-expanded') !== 'true');
+	});
+
+	servicesOverlay?.addEventListener('click', () => setServicesOpen(false));
+
+	servicesMenu?.addEventListener('click', (event) => {
+		if ((event.target as HTMLElement).closest('[data-mega-link]')) setServicesOpen(false);
+	});
+
+	document.addEventListener('click', (event) => {
+		if (servicesToggle?.getAttribute('aria-expanded') !== 'true') return;
+		const target = event.target as HTMLElement;
+		if (target.closest('#services-menu') || target.closest('#services-menu-toggle')) return;
+		setServicesOpen(false);
+	});
+
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+		if (event.key !== 'Escape') return;
+		if (toggle?.getAttribute('aria-expanded') === 'true') {
 			setOpen(false);
 			toggle.focus();
+		}
+		if (servicesToggle?.getAttribute('aria-expanded') === 'true') {
+			setServicesOpen(false);
+			servicesToggle.focus();
 		}
 	});
 
 	const desktop = window.matchMedia('(min-width: 1024px)');
 	desktop.addEventListener('change', (event) => {
 		if (event.matches) setOpen(false);
+		else setServicesOpen(false);
 	});
 </script>

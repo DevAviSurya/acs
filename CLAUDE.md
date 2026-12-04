@@ -47,11 +47,7 @@ public/
 
 ## Design Direction
 Use a premium corporate visual identity inspired by:
-- Monks https://www.monks.com/
-- BASIC/DEPT https://www.basicagency.com/
-- https://www.wix.com/symphony
-
-Do not copy their layouts, branding, artwork, or code.
+- https://elevenlabs.io/
 
 Design principles:
 - Premium, minimal, modern
