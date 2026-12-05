@@ -1,0 +1,144 @@
+---
+// Generic, static "AI core" visual for the AI Integration service hero's
+// right column. Purely decorative — an abstract glowing orb with a neural
+// node/connection constellation, not a real model or client data — mirrors
+// WebsiteHeroVisual's card chrome so both service heroes read as one family.
+---
+
+<div class="relative" aria-hidden="true">
+	<div
+		class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)]"
+		data-reveal="image"
+	>
+		<span
+			class="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-brand-border/70 bg-brand-bg/90 px-3 py-1 font-mono text-[11px] text-brand-muted backdrop-blur-sm"
+		>
+			<span class="orb-node-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green"></span>
+			Model connected
+		</span>
+
+		<div class="orb-glow absolute left-1/2 top-1/2 h-[42%] w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-full"></div>
+
+		<svg
+			class="orb-rotate absolute inset-0 h-full w-full"
+			viewBox="0 0 400 400"
+			preserveAspectRatio="xMidYMid meet"
+			fill="none"
+		>
+			<g style="transform-origin: 200px 200px;">
+				<path d="M 200 200 L 360 200" class="stroke-brand-border" stroke-width="1" />
+				<path d="M 200 200 L 200 30" class="stroke-brand-border" stroke-width="1" />
+				<path d="M 200 200 L 40 200" class="stroke-brand-border" stroke-width="1" />
+				<path d="M 200 200 L 200 370" class="stroke-brand-border" stroke-width="1" />
+
+				<path d="M 360 200 Q 345 135, 306 94" class="stroke-brand-muted/60" stroke-width="1" />
+				<path d="M 200 30 Q 135 55, 94 94" class="stroke-brand-muted/60" stroke-width="1" />
+				<path d="M 40 200 Q 55 265, 94 306" class="stroke-brand-muted/60" stroke-width="1" />
+				<path d="M 200 370 Q 265 345, 306 306" class="stroke-brand-muted/60" stroke-width="1" />
+
+				<circle cx="200" cy="200" r="3" class="fill-brand-foreground" />
+				<circle cx="360" cy="200" r="5" class="fill-brand-blue" />
+				<circle
+					cx="306"
+					cy="94"
+					r="4"
+					class="orb-node-pulse fill-brand-purple"
+					style="transform-box: fill-box; transform-origin: center; animation-delay: 0.3s;"
+				/>
+				<circle cx="200" cy="30" r="5" class="fill-brand-purple" />
+				<circle
+					cx="94"
+					cy="94"
+					r="4"
+					class="orb-node-pulse fill-brand-blue"
+					style="transform-box: fill-box; transform-origin: center; animation-delay: 0.6s;"
+				/>
+				<circle cx="40" cy="200" r="5" class="fill-brand-green" />
+				<circle
+					cx="94"
+					cy="306"
+					r="4"
+					class="orb-node-pulse fill-brand-green"
+					style="transform-box: fill-box; transform-origin: center; animation-delay: 0.9s;"
+				/>
+				<circle cx="200" cy="370" r="5" class="fill-brand-accent" />
+				<circle cx="306" cy="306" r="4" class="fill-brand-blue" />
+			</g>
+		</svg>
+	</div>
+
+	<div
+		class="absolute -bottom-6 -left-6 hidden w-28 rounded-xl border border-brand-border/70 bg-brand-bg p-2 shadow-lg sm:block"
+		data-reveal="image"
+	>
+		<div class="flex h-40 flex-col gap-2 rounded-lg bg-brand-surface p-3">
+			<div class="flex items-center gap-1.5">
+				<span class="orb-node-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green"></span>
+				<span class="h-2 w-12 rounded-full bg-brand-border"></span>
+			</div>
+			<span class="mt-1 h-7 w-16 rounded-md bg-brand-accent/15"></span>
+			<svg viewBox="0 0 100 30" class="mt-auto h-8 w-full text-brand-accent/70" fill="none">
+				<polyline
+					points="0,22 15,18 30,20 45,10 60,14 75,6 90,10 100,8"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				></polyline>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<style>
+	.orb-glow {
+		background: radial-gradient(circle, color-mix(in srgb, var(--color-brand-accent) 55%, transparent) 0%, transparent 72%);
+		animation: orb-pulse 4s ease-in-out infinite;
+	}
+	.orb-rotate > g {
+		animation: orb-rotate 48s linear infinite;
+	}
+	.orb-node-pulse {
+		animation: orb-node-pulse 2.4s ease-in-out infinite;
+	}
+	@keyframes orb-pulse {
+		0%,
+		100% {
+			transform: scale(0.92);
+			opacity: 0.75;
+		}
+		50% {
+			transform: scale(1.08);
+			opacity: 1;
+		}
+	}
+	@keyframes orb-rotate {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@keyframes orb-node-pulse {
+		0%,
+		100% {
+			opacity: 0.45;
+			transform: scale(0.85);
+		}
+		50% {
+			opacity: 1;
+			transform: scale(1.2);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.orb-glow,
+		.orb-rotate > g,
+		.orb-node-pulse {
+			animation: none;
+		}
+		.orb-glow {
+			opacity: 0.9;
+		}
+	}
+</style>

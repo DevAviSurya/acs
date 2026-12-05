@@ -1,0 +1,37 @@
+---
+// Shared card chrome for ServiceFlowDiagram — used by both the desktop
+// absolutely-positioned canvas and the mobile/tablet stacked fallback, so the
+// header/tile/caption markup only lives in one place.
+import type { AstroComponent } from '@lucide/astro';
+import Check from '@lucide/astro/icons/check';
+
+interface Props {
+	icon: AstroComponent;
+	visual: AstroComponent;
+	name: string;
+	number: string;
+	description: string;
+	isLast?: boolean;
+}
+
+const { icon: Icon, visual: Visual, name, number, description, isLast = false } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-2 px-4 pb-2.5 pt-3.5">
+	<span class="flex items-center gap-1.5 text-xs font-semibold text-brand-foreground">
+		<Icon class="h-3.5 w-3.5 text-brand-accent" aria-hidden="true" stroke-width={2} />
+		{name}
+	</span>
+	<span class="font-mono text-[11px] text-brand-muted">Step {number}</span>
+</div>
+
+<div class="relative mx-3 mb-3 aspect-[4/3] overflow-hidden rounded-xl bg-brand-surface">
+	<Visual />
+	{isLast && (
+		<span class="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand-bg text-brand-accent shadow-sm">
+			<Check class="h-3.5 w-3.5" aria-hidden="true" stroke-width={2.5} />
+		</span>
+	)}
+</div>
+
+<p class="px-4 pb-4 text-xs leading-relaxed text-brand-muted">{description}</p>
