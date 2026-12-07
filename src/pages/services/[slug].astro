@@ -4,11 +4,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Check from '@lucide/astro/icons/check';
 import { allServices, serviceCategories, type Service } from '../../data/services';
 
-// 'website', 'ai-integration', 'seo-aeo' and 'digital-marketing' each have
-// their own bespoke page (src/pages/services/website.astro,
+// 'website', 'ai-integration', 'seo-aeo', 'digital-marketing',
+// 'graphic-design-printing' and 'corporate-merchandising' each have their own
+// bespoke page (src/pages/services/website.astro,
 // src/pages/services/ai-integration.astro, src/pages/services/seo-aeo.astro,
-// src/pages/services/digital-marketing.astro) — excluded here so they don't
-// generate duplicate routes.
+// src/pages/services/digital-marketing.astro,
+// src/pages/services/graphic-design-printing.astro,
+// src/pages/services/corporate-merchandising.astro) — excluded here so they
+// don't generate duplicate routes.
 export const getStaticPaths = (() =>
 	allServices
 		.filter(
@@ -16,7 +19,9 @@ export const getStaticPaths = (() =>
 				service.slug !== 'website' &&
 				service.slug !== 'ai-integration' &&
 				service.slug !== 'seo-aeo' &&
-				service.slug !== 'digital-marketing',
+				service.slug !== 'digital-marketing' &&
+				service.slug !== 'graphic-design-printing' &&
+				service.slug !== 'corporate-merchandising',
 		)
 		.map((service) => ({
 			params: { slug: service.slug },
