@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Code from '@lucide/astro/icons/code';
 import MessagesSquare from '@lucide/astro/icons/messages-square';
 import Workflow from '@lucide/astro/icons/workflow';
 import Brain from '@lucide/astro/icons/brain';
@@ -14,31 +15,22 @@ import ChartLine from '@lucide/astro/icons/chart-line';
 import KeyRound from '@lucide/astro/icons/key-round';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Check from '@lucide/astro/icons/check';
-import ClipboardList from '@lucide/astro/icons/clipboard-list';
-import PenTool from '@lucide/astro/icons/pen-tool';
-import Code from '@lucide/astro/icons/code';
-import Send from '@lucide/astro/icons/send';
-import LifeBuoy from '@lucide/astro/icons/life-buoy';
-import PlanVisual from '../../components/services/flow-visuals/PlanVisual.astro';
-import DesignVisual from '../../components/services/flow-visuals/DesignVisual.astro';
-import BuildVisual from '../../components/services/flow-visuals/BuildVisual.astro';
-import LaunchVisual from '../../components/services/flow-visuals/LaunchVisual.astro';
-import SupportVisual from '../../components/services/flow-visuals/SupportVisual.astro';
 import ContactCta from '../../components/home/ContactCta.astro';
 import AIIntegrationHeroVisual from '../../components/services/AIIntegrationHeroVisual.astro';
-import ServiceFlowDiagram from '../../components/services/ServiceFlowDiagram.astro';
-import { allServices } from '../../data/services';
+import AiIntegrationProcessAstroComponent from '../../components/services/AIIntegrationProcess.astro';
+import { ZodiacGemini } from '@lucide/astro';
+import { ZodTemplateLiteral } from 'astro:schema';
 
-const service = allServices.find((s) => s.slug === 'ai-integration')!;
-const otherServices = allServices.filter((s) => s.slug !== 'ai-integration');
 
-const proofPoints = ['No generic chatbot widget', 'Trained on your content', 'Human handoff built in', 'Support after launch'];
+const heroPoints = ['AI assistants grounded in approved business knowledge', 'Workflow automation and custom AI agents', 'CRM, document and API integrations'];
+
+const proofPoints = ['Purpose-built assistants', 'Grounded in your business knowledge', 'Human escalation pathways', 'Support after launch'];
 
 const capabilities = [
 	{
 		icon: MessagesSquare,
 		title: 'Customer-support chatbots & virtual assistants',
-		description: 'Trained on your own content to answer real questions, and routes anything it can\'t handle to a person.',
+		description: 'Answers questions using approved business content and routes requests to a person when additional support is needed.',
 	},
 	{
 		icon: Workflow,
@@ -53,7 +45,7 @@ const capabilities = [
 	{
 		icon: FileSearch,
 		title: 'Document & data automation',
-		description: 'AI reads and files the invoices, forms and reports that currently eat someone\'s afternoon.',
+		description: 'Extract, classify and route information from invoices, forms and reports, with validation or human review where needed.',
 	},
 	{
 		icon: Database,
@@ -68,68 +60,62 @@ const capabilities = [
 ];
 
 const included = [
-	{ icon: ScanText, title: 'Trained on your content', description: 'Answers grounded in your docs, FAQs and policies, not generic web knowledge.' },
-	{ icon: Headset, title: 'Human handoff, always available', description: 'A clear path to a real person whenever the AI isn\'t the right answer.' },
+	{ icon: ScanText, title: 'Grounded in your business knowledge', description: 'Retrieves relevant information from approved documents, FAQs and policies to support context-aware answers.' },
+	{ icon: Headset, title: 'Human handoff where required', description: 'Escalation routes to your team based on agreed workflows and availability.' },
 	{ icon: Webhook, title: 'Connected to your tools', description: 'Wired into the CRM, helpdesk or inbox you already run, not a disconnected add-on.' },
-	{ icon: ShieldCheck, title: 'Data handled securely', description: 'Access scoped to what\'s needed, and your data is never used to train someone else\'s model.' },
-	{ icon: ChartLine, title: 'Monitored after launch', description: 'Usage and accuracy tracked so the tool keeps earning its place.' },
-	{ icon: KeyRound, title: 'Full ownership, no lock-in', description: 'Your accounts, your data, your integrations. Work with us further, or take it elsewhere.' },
+	{ icon: ShieldCheck, title: 'Data handled securely', description: 'Access is limited to agreed permissions. Provider data-use settings, hosting and retention are reviewed before deployment.' },
+	{ icon: ChartLine, title: 'Monitored after launch', description: 'Usage, quality and errors monitored against agreed evaluation criteria and support scope.' },
+	{ icon: KeyRound, title: 'Clear ownership & portability', description: 'Client-controlled accounts where practical, with documented integrations and clear ownership terms, subject to platform licensing.' },
 ];
 
-const techStack = [
-	{ name: 'Anthropic', slug: 'anthropic', color: '#191919' },
-	{ name: 'Claude', slug: 'claude', color: '#D97757' },
-	{ name: 'Google Gemini', slug: 'googlegemini', color: '#8E75B2' },
-	{ name: 'Meta AI', slug: 'metaai', color: '#0866FF' },
-	{ name: 'LangChain', slug: 'langchain', color: '#1C3C3C' },
-	{ name: 'n8n', slug: 'n8n', color: '#EA4B71' },
-	{ name: 'Zapier', slug: 'zapier', color: '#FF4A00' },
-	{ name: 'Make', slug: 'make', color: '#6D00CC' },
-	{ name: 'HubSpot', slug: 'hubspot', color: '#FF7A59' },
-	{ name: 'Python', slug: 'python', color: '#3776AB' },
-	{ name: 'Notion', slug: 'notion', color: '#000000' },
-	{ name: 'Zendesk', slug: 'zendesk', color: '#03363D' },
-];
-
-const logoUrl = (slug: string) => `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
-const techStackLoop = [...techStack, ...techStack];
-
-const stages = [
-	{
-		icon: ClipboardList,
-		visual: PlanVisual,
-		number: '01',
-		name: 'Discover',
-		description: 'We map the workflow or conversation the AI needs to handle before any build begins.',
-	},
-	{
-		icon: PenTool,
-		visual: DesignVisual,
-		number: '02',
-		name: 'Design',
-		description: 'The logic, tone and guardrails are planned out — what it should do, and what it should hand off.',
-	},
-	{
-		icon: Code,
-		visual: BuildVisual,
-		number: '03',
-		name: 'Build',
-		description: 'The assistant or automation is built and connected to the systems it needs to work with.',
-	},
-	{
-		icon: Send,
-		visual: LaunchVisual,
-		number: '04',
-		name: 'Deploy',
-		description: 'A controlled rollout, tested against real questions and real data before it goes live.',
-	},
-	{
-		icon: LifeBuoy,
-		visual: SupportVisual,
-		number: '05',
-		name: 'Support',
-		description: 'We monitor performance and keep refining it as your processes change.',
-	},
+// Representative options, selected according to project requirements and verified capability.
+// Icons are category illustrations, not official vendor logos.
+const platformGroups = [
+    {
+        title: 'AI models & platforms',
+        description: 'Language, reasoning and multimodal capabilities.',
+        tools: [
+            { name: 'OpenAI API', logo: 'openai.svg' },
+			{ name: 'ChatGPT', logo: 'chatgpt.svg' },
+            { name: 'Anthropic Claude', logo: 'claude.svg'},
+            { name: 'Google Gemini', logo:'gemini.svg'},
+            { name: 'Meta Llama', logo:  'meta.svg'},
+			{ name: 'Perplexity', logo: 'perplexity.svg' },
+        ],
+    },
+    {
+        title: 'Automation & orchestration',
+        description: 'Connected workflows, task automation and business agents.',
+        tools: [
+            { name: 'n8n', logo: 'n8n.svg' },
+            { name: 'Zapier', logo: 'zapier.svg'},
+            { name: 'Make', logo:  'make.svg'},
+            { name: 'Power Automate', logo: 'powerAutomate.svg' },
+            { name: 'Copilot Studio', logo: 'copilotStudio.svg' },
+        ],
+    },
+    {
+        title: 'AI engineering & data',
+        description: 'Custom agents, API development and knowledge retrieval.',
+        tools: [
+            { name: 'LangChain', logo: 'langchain.svg'},
+            { name: 'LangGraph', logo: 'langgraph.svg'},
+            { name: 'Python', logo: 'python.svg'},
+            { name: 'Node.js', logo: 'nodejs.svg'},
+            { name: 'PostgreSQL / pgvector', logo: 'postgresql.svg' },
+        ],
+    },
+    {
+        title: 'Business integrations',
+        description: 'Connecting assistants and workflows to existing business systems.',
+        tools: [
+            { name: 'HubSpot', logo: 'hubspot.svg'},
+            { name: 'Salesforce', logo:  'salesforce.svg'},
+            { name: 'Zendesk', logo:  'zendesk.svg'},
+            { name: 'Notion', logo: 'notion.svg'},
+            { name: 'Microsoft 365', logo: 'agent365.svg'},
+        ],
+    },
 ];
 
 const faqs = [
@@ -146,17 +132,17 @@ const faqs = [
 	{
 		question: 'What happens to our data?',
 		answer:
-			'Access is scoped to only what the integration needs. Your data is never used to train a third-party model, and we\'re upfront about where it\'s hosted and how long it\'s retained.',
+			'Access is scoped to the integration’s needs. Before deployment, we agree on hosting, retention, access controls and model-training settings based on the selected provider and its terms. Any use of customer data for model training requires your explicit approval.',
 	},
 	{
 		question: 'Will it work with the tools we already use?',
 		answer:
-			"Yes — it's built to connect to the CRM, helpdesk or inbox you already run, not to replace them. After launch, we monitor performance and refine it as your processes evolve.",
+			"We assess your existing CRM, helpdesk and inbox for compatible APIs, connectors and access permissions. Where integration is feasible, we connect to your tools rather than replacing them, with monitoring and refinement according to the agreed support scope.",
 	},
 ];
 ---
 
-<BaseLayout title={service.title} description={service.summary}>
+<BaseLayout title="AI Integration & Automation | Attribute Corporate Solutions" description="Business AI assistants, custom agents, workflow automation, document processing and system integrations tailored to your organization.">
 	<section class="bg-brand-bg py-12 sm:py-16">
 		<div class="mx-auto max-w-7xl px-6 lg:px-8">
 			<div class="grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
@@ -177,7 +163,7 @@ const faqs = [
 					</p>
 
 					<ul class="mt-7 flex flex-col gap-2.5" data-reveal="stagger">
-						{service.points.map((point) => (
+						{heroPoints.map((point) => (
 							<li class="flex items-center gap-2.5 text-sm text-brand-foreground">
 								<Check class="h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={2} />
 								{point}
@@ -217,7 +203,7 @@ const faqs = [
 
 	<section class="bg-brand-surface py-16 sm:py-20">
 		<div class="mx-auto max-w-6xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">What we build</h2>
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What we build</h2>
 			<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
 				{capabilities.map((capability) => (
 					<div class="rounded-2xl border border-brand-border/70 bg-brand-bg p-6">
@@ -243,7 +229,7 @@ const faqs = [
 
 	<section class="bg-brand-bg py-16 sm:py-20">
 		<div class="mx-auto max-w-6xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">What's included</h2>
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What's included</h2>
 			<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
 				{included.map((item) => (
 					<div class="flex items-start gap-3 rounded-xl border border-brand-border/70 bg-brand-bg p-4">
@@ -258,60 +244,46 @@ const faqs = [
 		</div>
 	</section>
 
-	<ServiceFlowDiagram eyebrow="How we build it" heading="From first conversation to a working assistant." steps={stages} />
+	<AiIntegrationProcessAstroComponent />
 
-	<section class="bg-brand-bg py-16 sm:py-20">
-		<div class="mx-auto px-6 mx-auto max-w-6xl px-6 lg:px-8">
-			<h2 class="text-center text-sm font-semibold uppercase tracking-[0.2em]" data-reveal="up">Technology stack</h2>
-			<p class="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed" data-reveal="up">
-				Model-agnostic and tool-agnostic — we pick what fits your systems rather than forcing every build through
-				the same stack.
-			</p>
-			<p class="sr-only">Technologies we work with: {techStack.map((tool) => tool.name).join(', ')}.</p>
-
-			<div class="relative mt-10 overflow-hidden" data-reveal="up">
-				<div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-bg to-transparent"></div>
-				<div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-bg to-transparent"></div>
-
-				<div class="tech-marquee flex w-max items-center gap-10 py-2" aria-hidden="true">
-				{techStackLoop.map((tool) => (
-						<div class="group relative flex shrink-0 items-center justify-center" title={tool.name}>
-							<span
-								class="block h-8 w-8 shrink-0 bg-brand-muted transition-colors duration-200 group-hover:[background-color:var(--brand-color)]"
-								style={`--brand-color:${tool.color}; mask-image:url(${logoUrl(tool.slug)}); mask-repeat:no-repeat; mask-size:contain; mask-position:center; -webkit-mask-image:url(${logoUrl(tool.slug)}); -webkit-mask-repeat:no-repeat; -webkit-mask-size:contain; -webkit-mask-position:center;`}
-							>
-							</span>
-							<span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-brand-foreground px-2 py-1 text-xs font-medium text-brand-bg opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-								{tool.name}
-							</span>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<style>
-		.tech-marquee {
-			animation: tech-marquee-scroll 28s linear infinite;
-		}
-		.tech-marquee:hover {
-			animation-play-state: paused;
-		}
-		@keyframes tech-marquee-scroll {
-			from {
-				transform: translateX(-50%);
-			}
-			to {
-				transform: translateX(0%);
-			}
-		}
-		@media (prefers-reduced-motion: reduce) {
-			.tech-marquee {
-				animation: none;
-			}
-		}
-	</style>
+	<section class="bg-brand-bg py-16 sm:py-20" aria-labelledby="ai-platforms-heading">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <header class="mx-auto max-w-2xl text-center" data-reveal="up">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted">Technology stack</p>
+                <h2 id="ai-platforms-heading" class="mt-4 text-3xl font-medium tracking-tight text-brand-foreground sm:text-4xl">The right intelligence. The right tools.</h2>
+                <p class="mt-4 text-sm leading-relaxed text-brand-muted">We select AI models, automation platforms and engineering tools to fit your workflow, existing systems and data requirements.</p>
+            </header>
+            <div class="mt-12 divide-y divide-brand-border/70 border-y border-brand-border/70">
+                {platformGroups.map((group) => (
+                    <div class="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:items-center md:gap-10" data-reveal="up">
+                        <div>
+                            <h3 class="text-base font-semibold text-brand-foreground">{group.title}</h3>
+                            <p class="mt-2 max-w-xs text-sm leading-relaxed text-brand-muted">{group.description}</p>
+                        </div>
+                        <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5" role="list">
+                            {group.tools.map((tool) => (
+                                <li class="group flex min-w-0 flex-col items-center gap-3 text-center">
+                                     <img
+										src={`/logos/${tool.logo}`}
+										alt=""
+										width={36}
+										height={36}
+										loading="lazy"
+										decoding="async"
+										class="h-9 w-9 shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+									/>
+									<span class="max-w-full text-xs font-medium leading-snug text-brand-muted">
+										{tool.name}
+									</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+            <p class="mt-5 text-center text-xs leading-relaxed text-brand-muted">Representative technology options. Final selection depends on project scope, compatibility, licensing and data requirements.</p>
+        </div>
+    </section>
 
 	<section class="bg-brand-bg py-16 sm:py-20">
 		<div class="mx-auto max-w-4xl px-6 lg:px-8">
@@ -335,27 +307,5 @@ const faqs = [
 			</div>
 		</div>
 	</section>
-
-	<!-- <section class="bg-brand-surface py-16 sm:py-20">
-		<div class="mx-auto max-w-7xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">Other services</h2>
-			<div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
-				{otherServices.map((other) => (
-					<a
-						href={`/services/${other.slug}`}
-						class="group flex flex-col gap-3 rounded-2xl border border-brand-border/70 bg-brand-bg p-6 transition-colors hover:border-brand-foreground"
-					>
-						<other.icon class="h-5 w-5 text-brand-accent" aria-hidden="true" stroke-width={1.75} />
-						<span class="text-base font-semibold text-brand-foreground">{other.title}</span>
-						<span class="text-sm leading-relaxed text-brand-muted">{other.blurb}</span>
-						<span class="mt-auto inline-flex items-center gap-1 text-sm font-medium text-brand-foreground opacity-0 transition-opacity group-hover:opacity-100">
-							Learn more <span aria-hidden="true">→</span>
-						</span>
-					</a>
-				))}
-			</div>
-		</div>
-	</section> -->
-
 	<ContactCta />
 </BaseLayout>

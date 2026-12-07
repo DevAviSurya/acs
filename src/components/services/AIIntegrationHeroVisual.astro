@@ -1,144 +1,102 @@
 ---
-// Generic, static "AI core" visual for the AI Integration service hero's
-// right column. Purely decorative — an abstract glowing orb with a neural
-// node/connection constellation, not a real model or client data — mirrors
-// WebsiteHeroVisual's card chrome so both service heroes read as one family.
+// Illustrative AI orchestration, not a live integration or client dashboard.
+const nodes = [
+  { title: 'Knowledge base', sub: 'Documents · Search', color: '#2563eb', tint: '#eff6ff', x: 12, y: 70, path: 'M232 151 C190 151 185 93 148 93', icon: 'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6' },
+  { title: 'CRM & sales', sub: 'Leads · Customers', color: '#0891b2', tint: '#ecfeff', x: 12, y: 151, path: 'M215 174 C185 174 177 174 148 174', icon: 'M16 21v-3a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v3 M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7 M16 8h6 M19 5v6' },
+  { title: 'Email & messaging', sub: 'Replies · Notifications', color: '#0d9488', tint: '#f0fdfa', x: 12, y: 232, path: 'M232 197 C190 197 185 255 148 255', icon: 'M3 5h18v14H3z M3 6l9 7 9-7' },
+  { title: 'AI assistants', sub: 'Support · Copilots', color: '#7c3aed', tint: '#f5f3ff', x: 412, y: 70, path: 'M328 151 C370 151 375 93 412 93', icon: 'M4 4h16v13H9l-5 4z M8 9h8 M8 12h5' },
+  { title: 'Workflow engine', sub: 'Tasks · Approvals', color: '#059669', tint: '#ecfdf5', x: 412, y: 151, path: 'M345 174 C375 174 383 174 412 174', icon: 'M13 2 5 13h7l-1 9 8-12h-7z' },
+  { title: 'APIs & systems', sub: 'ERP · Integrations', color: '#d97706', tint: '#fffbeb', x: 412, y: 232, path: 'M328 197 C370 197 375 255 412 255', icon: 'M8 5H4v14h4 M16 5h4v14h-4 M10 15l4-6' },
+];
+const count = 160;
+const points = Array.from({length: count}, (_,i) => {
+  const y = 1-2*(i+.5)/count;
+  const angle = i*Math.PI*(3-Math.sqrt(5));
+  const r = Math.sqrt(1-y*y);
+  const x = r*Math.cos(angle), z = r*Math.sin(angle);
+  return {x: x*65, y:y*65, z, size: .65 + (z+1)*.55};
+});
+const edges = points.flatMap((p,i)=>points.slice(i+1).filter(q=>Math.hypot(p.x-q.x,p.y-q.y,(p.z-q.z)*65)<20).map(q=>({p,q})));
 ---
-
-<div class="relative" aria-hidden="true">
-	<div
-		class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)]"
-		data-reveal="image"
-	>
-		<span
-			class="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-brand-border/70 bg-brand-bg/90 px-3 py-1 font-mono text-[11px] text-brand-muted backdrop-blur-sm"
-		>
-			<span class="orb-node-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green"></span>
-			Model connected
-		</span>
-
-		<div class="orb-glow absolute left-1/2 top-1/2 h-[42%] w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-full"></div>
-
-		<svg
-			class="orb-rotate absolute inset-0 h-full w-full"
-			viewBox="0 0 400 400"
-			preserveAspectRatio="xMidYMid meet"
-			fill="none"
-		>
-			<g style="transform-origin: 200px 200px;">
-				<path d="M 200 200 L 360 200" class="stroke-brand-border" stroke-width="1" />
-				<path d="M 200 200 L 200 30" class="stroke-brand-border" stroke-width="1" />
-				<path d="M 200 200 L 40 200" class="stroke-brand-border" stroke-width="1" />
-				<path d="M 200 200 L 200 370" class="stroke-brand-border" stroke-width="1" />
-
-				<path d="M 360 200 Q 345 135, 306 94" class="stroke-brand-muted/60" stroke-width="1" />
-				<path d="M 200 30 Q 135 55, 94 94" class="stroke-brand-muted/60" stroke-width="1" />
-				<path d="M 40 200 Q 55 265, 94 306" class="stroke-brand-muted/60" stroke-width="1" />
-				<path d="M 200 370 Q 265 345, 306 306" class="stroke-brand-muted/60" stroke-width="1" />
-
-				<circle cx="200" cy="200" r="3" class="fill-brand-foreground" />
-				<circle cx="360" cy="200" r="5" class="fill-brand-blue" />
-				<circle
-					cx="306"
-					cy="94"
-					r="4"
-					class="orb-node-pulse fill-brand-purple"
-					style="transform-box: fill-box; transform-origin: center; animation-delay: 0.3s;"
-				/>
-				<circle cx="200" cy="30" r="5" class="fill-brand-purple" />
-				<circle
-					cx="94"
-					cy="94"
-					r="4"
-					class="orb-node-pulse fill-brand-blue"
-					style="transform-box: fill-box; transform-origin: center; animation-delay: 0.6s;"
-				/>
-				<circle cx="40" cy="200" r="5" class="fill-brand-green" />
-				<circle
-					cx="94"
-					cy="306"
-					r="4"
-					class="orb-node-pulse fill-brand-green"
-					style="transform-box: fill-box; transform-origin: center; animation-delay: 0.9s;"
-				/>
-				<circle cx="200" cy="370" r="5" class="fill-brand-accent" />
-				<circle cx="306" cy="306" r="4" class="fill-brand-blue" />
-			</g>
-		</svg>
-	</div>
-
-	<div
-		class="absolute -bottom-6 -left-6 hidden w-28 rounded-xl border border-brand-border/70 bg-brand-bg p-2 shadow-lg sm:block"
-		data-reveal="image"
-	>
-		<div class="flex h-40 flex-col gap-2 rounded-lg bg-brand-surface p-3">
-			<div class="flex items-center gap-1.5">
-				<span class="orb-node-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green"></span>
-				<span class="h-2 w-12 rounded-full bg-brand-border"></span>
-			</div>
-			<span class="mt-1 h-7 w-16 rounded-md bg-brand-accent/15"></span>
-			<svg viewBox="0 0 100 30" class="mt-auto h-8 w-full text-brand-accent/70" fill="none">
-				<polyline
-					points="0,22 15,18 30,20 45,10 60,14 75,6 90,10 100,8"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				></polyline>
-			</svg>
-		</div>
-	</div>
+<div class="relative w-full" aria-hidden="true" data-reveal="image">
+  <svg viewBox="0 0 560 350" class="block h-auto w-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="orch-shell" cx="30%" cy="22%" r="85%">
+        <stop stop-color="#8295aa"/><stop offset=".24" stop-color="#40566d"/><stop offset=".54" stop-color="#192d42"/><stop offset=".85" stop-color="#081526"/><stop offset="1" stop-color="#020917"/>
+      </radialGradient>
+      <radialGradient id="orch-light" cx="28%" cy="17%" r="65%"><stop stop-color="#bff6ff" stop-opacity=".48"/><stop offset=".42" stop-color="#38bdf8" stop-opacity=".10"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="orch-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8faff"/><stop offset=".35" stop-color="#46c9eb"/><stop offset=".75" stop-color="#234362"/><stop offset="1" stop-color="#6ee7d8"/></linearGradient>
+      <linearGradient id="orch-scan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#67e8f9" stop-opacity="0"/><stop offset=".8" stop-color="#67e8f9" stop-opacity=".10"/><stop offset="1" stop-color="#a5f3fc" stop-opacity=".65"/></linearGradient>
+      <filter id="orch-shadow" x="-40%" y="-60%" width="180%" height="240%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity=".08"/></filter>
+      <filter id="orch-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>
+      <clipPath id="orch-clip"><circle r="65"/></clipPath>
+    </defs>
+    <g font-family="ui-sans-serif, system-ui, sans-serif">
+      <g transform="translate(280 24)">
+        <circle cx="-60" cy="-3" r="3" fill="#10b981"/>
+        <text x="-50" y="0" fill="#475569" font-size="9" font-weight="600" letter-spacing="1.15">AI ORCHESTRATION</text>
+        <path d="M-22 13h44" stroke="#cbd5e1" stroke-width=".65"/>
+      </g>
+      {nodes.map((n,i)=><g>
+        <path d={n.path} stroke={n.color} stroke-opacity=".48" stroke-width=".7" stroke-dasharray="1 4" stroke-linecap="round"/>
+        <g class="orch-particle" opacity="0">
+          <circle r="4" fill={n.color} opacity=".35" filter="url(#orch-glow)"/>
+          <circle r="2.2" fill={n.color}/>
+          <animateMotion path={n.path} dur={`${2.8+i*.17}s`} begin={`${i*.31}s`} repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.86;1" dur={`${2.8+i*.17}s`} begin={`${i*.31}s`} repeatCount="indefinite"/>
+        </g>
+      </g>)}
+      <g transform="translate(280 174)">
+        <ellipse cy="79" rx="48" ry="5" fill="#0f172a" opacity=".08" filter="url(#orch-glow)"/>
+        <circle r="83" stroke="#b6c9da" stroke-width=".6" stroke-dasharray="1 5"/>
+        <g class="orch-rotate">
+          <circle r="76" stroke="#94a3b8" stroke-width=".55" stroke-opacity=".45"/>
+          <path d="M0 -76 A76 76 0 0 1 71 -27 M0 76 A76 76 0 0 1 -71 27" stroke="#0891b2" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cy="-76" r="2" fill="#0891b2"/><circle cy="76" r="2" fill="#14b8a6"/>
+        </g>
+        <circle r="65" fill="url(#orch-shell)" stroke="url(#orch-rim)" stroke-width="1.2"/>
+        <g clip-path="url(#orch-clip)">
+          <g class="orch-mesh">
+            {edges.map(({p,q})=><line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#79d9eb" stroke-width=".45" opacity={p.z>0&&q.z>0?.38:.08}/>)}
+            {points.map(p=><circle cx={p.x} cy={p.y} r={p.size} fill={p.z>.3?'#c9f8ff':'#76a9c5'} opacity={p.z>0?.8:.2}/>)}
+          </g>
+          <circle r="65" fill="url(#orch-light)"/>
+          <g class="orch-scan"><rect x="-65" y="-24" width="130" height="24" fill="url(#orch-scan)"/><path d="M-65 0H65" stroke="#a5f3fc" stroke-width=".6" opacity=".6"/></g>
+        </g>
+        <rect x="-22" y="-22" width="44" height="44" rx="11" fill="#0c2033" stroke="#75d5e5" stroke-opacity=".85" stroke-width=".9"/>
+        <g stroke="#83d8e5" stroke-width=".8" stroke-linecap="round">
+          {[-10,0,10].map(v=><g><path d={`M${v} -26v4 M${v} 22v4 M-26 ${v}h4 M22 ${v}h4`}/></g>)}
+        </g>
+        <text x="0" y="5" text-anchor="middle" fill="#f0fdff" font-size="16" font-weight="600" letter-spacing="2">AI</text>
+      </g>
+      {nodes.map(n=><g transform={`translate(${n.x} ${n.y})`}>
+        <rect width="136" height="46" rx="9" fill="white" stroke="#e2e8f0" stroke-width=".8" filter="url(#orch-shadow)"/>
+        <rect x="8" y="9" width="28" height="28" rx="7" fill={n.tint}/>
+        <path d={n.icon} transform="translate(12 13) scale(.83)" stroke={n.color} stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="43" y="19" fill="#172b3e" font-size="10" font-weight="650">{n.title}</text>
+        <text x="43" y="32" fill="#64748b" font-size="8.5">{n.sub}</text>
+        <circle cx={n.x<280?136:0} cy="23" r="2" fill={n.color}/>
+      </g>)}
+      <text x="280" y="273" text-anchor="middle" font-size="9" letter-spacing="1.5" font-weight="600" fill="#475569">INTELLIGENCE ENGINE</text>
+      <g transform="translate(70 311)">
+        {['Understand','Reason','Execute','Monitor'].map((label,i)=><g transform={`translate(${i*112} 0)`}>
+          <circle cx="0" cy="0" r="3" fill={['#2563eb','#0891b2','#059669','#64748b'][i]}/>
+          <text x="9" y="3.5" font-size="10" font-weight="500" fill="#475569">{label}</text>
+          {i<3&&<path d="M77 0h23m-3-3 3 3-3 3" stroke="#cbd5e1" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>}
+        </g>)}
+      </g>
+    </g>
+  </svg>
 </div>
-
 <style>
-	.orb-glow {
-		background: radial-gradient(circle, color-mix(in srgb, var(--color-brand-accent) 55%, transparent) 0%, transparent 72%);
-		animation: orb-pulse 4s ease-in-out infinite;
-	}
-	.orb-rotate > g {
-		animation: orb-rotate 48s linear infinite;
-	}
-	.orb-node-pulse {
-		animation: orb-node-pulse 2.4s ease-in-out infinite;
-	}
-	@keyframes orb-pulse {
-		0%,
-		100% {
-			transform: scale(0.92);
-			opacity: 0.75;
-		}
-		50% {
-			transform: scale(1.08);
-			opacity: 1;
-		}
-	}
-	@keyframes orb-rotate {
-		from {
-			transform: rotate(0deg);
-		}
-		to {
-			transform: rotate(360deg);
-		}
-	}
-	@keyframes orb-node-pulse {
-		0%,
-		100% {
-			opacity: 0.45;
-			transform: scale(0.85);
-		}
-		50% {
-			opacity: 1;
-			transform: scale(1.2);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.orb-glow,
-		.orb-rotate > g,
-		.orb-node-pulse {
-			animation: none;
-		}
-		.orb-glow {
-			opacity: 0.9;
-		}
-	}
+  .orch-rotate { animation: orch-rotate 28s linear infinite; }
+  .orch-mesh { animation: orch-drift 12s ease-in-out infinite alternate; }
+  .orch-scan { animation: orch-scan 5s ease-in-out infinite; }
+  @keyframes orch-rotate { to { transform: rotate(360deg); } }
+  @keyframes orch-drift { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+  @keyframes orch-scan { 0%,100% { transform: translateY(-65px); opacity: 0; } 15%,80% { opacity: .8; } 90% { transform: translateY(70px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .orch-rotate,.orch-mesh,.orch-scan { animation: none; }
+    .orch-scan,.orch-particle { display: none; }
+  }
 </style>

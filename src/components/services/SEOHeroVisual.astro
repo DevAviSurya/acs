@@ -1,0 +1,128 @@
+---
+// Illustrative search experience, not actual rankings, citations or campaign results.
+const channels = [
+  { name: 'Organic search', sub: 'SEO', color: '#2563eb' },
+  { name: 'AI discovery', sub: 'AEO / GEO', color: '#7c3aed' },
+];
+---
+<div class="discovery relative mx-auto w-full max-w-[660px] py-6" data-reveal="image" aria-hidden="true">
+  <div class="mb-5 flex items-center justify-between gap-3 px-1">
+    <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Search & discovery</div>
+    <span class="text-[10px] text-slate-400">Illustrative experience</span>
+  </div>
+  <div class="searchbox relative z-10 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_8px_30px_-16px_rgba(37,99,235,.35)]">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+    <span class="min-w-0 flex-1 break-words text-sm font-medium text-slate-800"><span class="query">Best restaurants near me</span><span class="caret inline-block h-4 w-px translate-y-0.5 bg-blue-600"></span></span>
+    <span class="rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white">Search</span>
+  </div>
+  <div class="relative h-12 overflow-hidden">
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 600 48" preserveAspectRatio="none" fill="none">
+      <path d="M300 0V10 Q300 24 150 24V48" stroke="#93c5fd" stroke-width=".8" stroke-dasharray="2 4"/>
+      <path d="M300 0V10 Q300 24 450 24V48" stroke="#c4b5fd" stroke-width=".8" stroke-dasharray="2 4"/>
+      <g class="flow-particles"><circle r="2" fill="#2563eb"><animateMotion path="M300 0V10 Q300 24 150 24V48" dur="2.4s" repeatCount="indefinite"/></circle><circle r="2" fill="#7c3aed"><animateMotion path="M300 0V10 Q300 24 450 24V48" dur="2.4s" repeatCount="indefinite"/></circle></g>
+    </svg>
+  </div>
+  <div class="grid grid-cols-2 gap-3 sm:gap-5">
+    <div class="result result-one min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_10px_24px_-20px_rgba(15,23,42,.4)] sm:p-5">
+      <div class="mb-3 flex items-center gap-1.5 text-[10px] font-semibold text-blue-700 sm:text-xs"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Organic search</div>
+      <div class="mb-2 flex items-center gap-1 text-[10px] text-slate-500"><span class="h-3 w-3 rounded-full bg-blue-100"></span> example.com</div>
+      <div data-result-title class="text-xs font-semibold leading-tight text-blue-700 sm:text-sm">Best local restaurants & dining</div>
+      <p data-result-description class="mt-2 text-xs leading-relaxed text-slate-500">Explore menus, opening hours and dining options at a local restaurant.</p><div class="mt-3 flex flex-wrap gap-2 text-[10px] text-blue-600"><span data-link-one>Menu</span><span data-link-two>Reservations</span></div>
+      <div class="mt-4 border-t border-slate-100 pt-2 text-[10px] text-slate-500">Relevant content</div>
+      <div class="mt-1 text-[10px] font-medium text-emerald-700">Search visibility</div>
+    </div>
+    <div class="result result-two min-w-0 rounded-xl border border-violet-200 bg-white p-3 shadow-[0_10px_24px_-20px_rgba(124,58,237,.4)] sm:p-5">
+      <div class="mb-3 flex items-center gap-1.5 text-[10px] font-semibold text-violet-700 sm:text-xs"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg> AI answer</div>
+      <div data-answer class="text-xs leading-relaxed text-slate-700">Compare local restaurants by cuisine, menu options, opening hours and recent customer reviews.</div>
+      <div class="mt-2 flex flex-wrap gap-1"><span class="citation rounded bg-violet-50 px-1.5 py-1 text-[10px] font-medium text-violet-700">[1] example.com</span></div>
+      <div class="mt-3 border-t border-slate-100 pt-2 text-[10px] text-slate-500">Source discovery</div>
+      <div class="mt-1 text-[10px] font-medium text-violet-700">AI citations</div>
+    </div>
+
+  </div>
+  <div class="relative h-10"><svg viewBox="0 0 600 40" preserveAspectRatio="none" class="absolute inset-0 h-full w-full" fill="none"><path d="M150 0V10Q150 24 300 25V40 M450 0V10Q450 24 300 25V40" stroke="#cbd5e1" stroke-width=".8" stroke-dasharray="2 4"/><g class="flow-particles"><circle r="2" fill="#10b981"><animateMotion path="M150 0V10Q150 24 300 25V40" dur="2.8s" repeatCount="indefinite"/></circle><circle r="2" fill="#10b981"><animateMotion path="M450 0V10Q450 24 300 25V40" dur="2.8s" repeatCount="indefinite"/></circle></g></svg></div>
+  <div class="outcome mx-auto flex w-fit max-w-full items-center gap-3 rounded-xl border border-emerald-100 bg-white px-4 py-3 shadow-[0_8px_24px_-18px_rgba(5,150,105,.4)]">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5 M4 19h16 M7 15l4-4 3 2 5-7 M15 6h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><div class="text-xs font-semibold text-slate-800">More ways to be discovered</div><div class="text-[10px] text-slate-500">Organic visits · AI referrals · Enquiries</div></div>
+  </div>
+  <div class="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2">{channels.map(c => <span class="flex items-center gap-1.5 text-[10px] text-slate-500"><span class="h-1.5 w-1.5 rounded-full" style={`background:${c.color}`}></span>{c.sub}</span>)}</div>
+</div>
+<style>
+  .query { white-space:normal; }
+  .caret { margin-left:1px; }
+  .discovery.is-live .caret { animation: blink .8s step-end infinite; }
+  .result, .outcome { transition: opacity .45s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+  .discovery[data-phase="typing"] .result, .discovery[data-phase="typing"] .outcome { opacity:.55; transform:translateY(4px); }
+  .discovery[data-phase="search"] .result-two { opacity:.55; transform:translateY(4px); }
+  .discovery[data-phase="search"] .outcome, .discovery[data-phase="answer"] .outcome { opacity:.55; transform:translateY(4px); }
+  .discovery[data-phase="typing"] .flow-particles, .discovery[data-phase="search"] .outcome { transition:opacity .4s ease; }
+  .discovery[data-phase="typing"] .flow-particles { opacity:0; }
+  @keyframes blink { 50% { opacity:0; } }
+  @media(prefers-reduced-motion:reduce) { .discovery * { animation:none!important; transition:none!important; } .flow-particles,.caret { display:none; } }
+</style>
+<script>
+  const examples = [
+    { query: 'Best restaurants near me', title: 'Best local restaurants & dining', description: 'Explore menus, opening hours and dining options at a local restaurant.', links: ['Menu', 'Reservations'], answer: 'Compare local restaurants by cuisine, menu options, opening hours and recent customer reviews.' },
+    { query: 'Affordable car rentals in Vancouver', title: 'Vancouver car rental options', description: 'Explore rental vehicles, pickup locations and daily rental rates.', links: ['Vehicles', 'Rental rates'], answer: 'Compare rental providers by total price, insurance terms, mileage limits and pickup location.' },
+    { query: 'Best dentist near me', title: 'Local dental care & appointments', description: 'Explore dental services, clinic hours and appointment options near you.', links: ['Dental services', 'Appointments'], answer: 'Look for dental clinics with suitable services, convenient hours, clear fees and patient reviews.' },
+  ];
+  function initDiscovery() {
+    document.querySelectorAll<HTMLElement>('.discovery:not([data-initialized])').forEach(el => {
+      el.dataset.initialized = 'true';
+      const query = el.querySelector<HTMLElement>('.query');
+      const svgs = el.querySelectorAll<SVGSVGElement>('svg');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let timer: number | undefined;
+      let visible = false;
+      let index = 0;
+      let count = 0;
+      let phase = 0;
+      const setText = (selector: string, value: string) => { const node = el.querySelector(selector); if (node) node.textContent = value; };
+      const pause = () => svgs.forEach(svg => svg.pauseAnimations?.());
+      const render = () => {
+        const example = examples[index];
+        setText('[data-result-title]', example.title);
+        setText('[data-result-description]', example.description);
+        setText('[data-link-one]', example.links[0]);
+        setText('[data-link-two]', example.links[1]);
+        setText('[data-answer]', example.answer);
+      };
+      function tick() {
+        if (!visible || reduced.matches) return;
+        const example = examples[index];
+        let delay = 65;
+        if (phase === 0) {
+          el.dataset.phase = 'typing';
+          if (query) query.textContent = example.query.slice(0, ++count);
+          if (count >= example.query.length) { phase = 1; delay = 350; }
+        } else if (phase === 1) {
+          render(); el.dataset.phase = 'search'; phase = 2; delay = 700;
+        } else if (phase === 2) {
+          el.dataset.phase = 'answer'; phase = 3; delay = 700;
+        } else if (phase === 3) {
+          el.dataset.phase = 'complete'; phase = 4; delay = 4200;
+        } else {
+          el.dataset.phase = 'typing';
+          if (query) query.textContent = example.query.slice(0, --count);
+          delay = 28;
+          if (count <= 0) { index = (index + 1) % examples.length; phase = 0; count = 0; delay = 250; }
+        }
+        timer = window.setTimeout(tick, delay);
+      }
+      pause();
+      const sync = () => {
+        window.clearTimeout(timer);
+        const live = visible && !reduced.matches;
+        el.classList.toggle('is-live', live);
+        if (live) { svgs.forEach(svg => svg.unpauseAnimations?.()); tick(); }
+        else { pause(); if (reduced.matches) { if (query) query.textContent = examples[index].query; render(); el.dataset.phase = 'complete'; count = 0; phase = 0; } }
+      };
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.2 });
+      observer.observe(el);
+      reduced.addEventListener('change', sync);
+      document.addEventListener('astro:before-swap', () => { observer.disconnect(); window.clearTimeout(timer); reduced.removeEventListener('change', sync); pause(); }, { once: true });
+    });
+  }
+  initDiscovery();
+  document.addEventListener('astro:page-load', initDiscovery);
+</script>

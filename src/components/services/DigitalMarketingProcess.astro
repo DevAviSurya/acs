@@ -1,0 +1,120 @@
+---
+const stages = [
+  { title: 'Understand your business', description: 'We review your current marketing, customers and goals to find the right opportunities.', label: 'Brand discovery', status: 'Discover', detail: 'A clear picture of your business and what you want to achieve.' },
+  { title: 'Plan your campaign', description: 'We choose the right channels, content themes, schedule and advertising budget for your audience.', label: 'Content calendar', status: 'Plan', detail: 'A coordinated plan for social media, email, video and paid ads.' },
+  { title: 'Create & publish', description: 'We design posts, write copy, prepare short videos and launch approved campaigns.', label: 'Creative studio', status: 'Create', detail: 'Consistent branding across every customer touchpoint.' },
+  { title: 'Test & improve', description: 'We compare creative ideas, review customer responses and adjust campaigns and spending.', label: 'Campaign testing', status: 'Refine', detail: 'Test messages, review results and make informed changes.' },
+  { title: 'Measure & report', description: 'We explain what reached customers, what encouraged action and what we recommend next.', label: 'Monthly report', status: 'Review', detail: 'Clear reporting on reach, engagement, enquiries and advertising costs.' },
+];
+const channels = [{name:'Instagram',color:'#c13584',mark:'◎',note:'Posting consistency'},{name:'Facebook',color:'#1877f2',mark:'f',note:'Audience engagement'},{name:'Google Ads',color:'#4285f4',mark:'G',note:'Ad performance'},{name:'Email',color:'#54725d',mark:'✉',note:'Subscriber activity'}];
+const calendar = [{day:'Mon',type:'Social post',copy:'Morning coffee',color:'#e9dfcc'},{day:'Tue',type:'Paid ad',copy:'Weekend offer',color:'#dbe8d9'},{day:'Wed',type:'Reel',copy:'Behind the brew',color:'#e9d7c7'},{day:'Thu',type:'Email',copy:'A little treat',color:'#e7ead9'},{day:'Fri',type:'Social post',copy:'Coffee for two',color:'#e9dfcc'}];
+const icons = ['M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l5 5', 'M4 6h16 M4 12h10 M4 18h7', 'M9 18l-5-6 5-6 M15 6l5 6-5 6', 'M12 19V6 M6 11l6-6 6 6 M5 21h14', 'M4 20h16 M7 16l4-5 3 3 5-7'];
+---
+<section data-dm-process class="bg-[#f7f7f6] px-6 py-20 md:py-28">
+  <div class="mx-auto max-w-6xl">
+    <header class="mb-12 text-center md:mb-16">
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-neutral-500">How we run it</p>
+      <h2 class="text-3xl font-medium tracking-tight text-neutral-950 md:text-5xl">From your first idea to your next customer.</h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-500 md:text-base">See how we plan, create, promote and improve a campaign, using a local café as an example.</p>
+    </header>
+    <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="space-y-1" role="group" aria-label="Digital marketing stages">
+        {stages.map((s,i)=><button type="button" data-stage={i} aria-pressed={i===0?'true':'false'} class="group relative flex w-full gap-4 rounded-xl px-4 py-4 text-left transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-blue-600 aria-pressed:bg-white">
+          <span class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-500 group-aria-pressed:border-[#c7d8bb] group-aria-pressed:bg-[#edf0e5] group-aria-pressed:text-[#355e46]"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}/></svg></span>
+          <span class="flex-1"><span class="block text-xs font-medium tracking-widest text-neutral-400">0{i+1}</span><span class="mt-1 block text-base font-semibold text-neutral-900">{s.title}</span><span class="mt-1 block text-sm leading-relaxed text-neutral-500">{s.description}</span></span>
+          <span class="absolute inset-y-4 left-0 w-0.5 rounded-full bg-[#54725d] opacity-0 group-aria-pressed:opacity-100"></span>
+        </button>)}
+      </div>
+      <div class="min-w-0" aria-label="Illustrative digital marketing workspace">
+        <div class="mb-4 flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-neutral-500"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Bloom Café · Campaign studio</span><span class="text-[10px] uppercase tracking-widest text-neutral-400">Sample campaign</span></div>
+        <div class="dm-workspace-stack">
+        {stages.map((s,i)=><div data-panel={i} data-active={i===0?'true':'false'} aria-hidden={i!==0} class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-[0_18px_45px_-28px_rgba(15,23,42,0.25)] sm:p-6">
+          <div class="flex items-center justify-between gap-2 border-b border-neutral-100 pb-4"><span class="text-sm font-semibold text-neutral-800">{s.label}</span><span class="rounded-full bg-[#edf0e5] px-2 py-1 text-[10px] font-medium text-[#355e46]">{s.status}</span></div>
+          <div class="mt-5 min-h-[310px] rounded-xl bg-[#f7f7f4] p-3 sm:p-5">
+            {i===0 && <div class="space-y-4">
+              <div class="dm-enter flex items-center gap-3 rounded-xl bg-[#244c3c] p-4 text-white"><span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 font-serif text-2xl italic">b.</span><div><p class="text-[10px] uppercase tracking-widest text-[#dce4d3]">Business profile</p><p class="font-medium">Bloom Café</p><p class="text-xs text-[#dce4d3]">Goal: encourage more local visits</p></div></div>
+              <div class="grid grid-cols-2 gap-2">{channels.map((c,j)=><div class="dm-enter rounded-lg border border-neutral-200 bg-white p-3" style={`--delay:${.3+j*.3}s`}><div class="flex items-center gap-2"><span class="text-lg font-bold" style={`color:${c.color}`}>{c.mark}</span><span class="text-xs font-semibold">{c.name}</span></div><p class="mt-1 text-[11px] text-neutral-500">{c.note}</p><div class="mt-2 h-1 overflow-hidden rounded-full bg-neutral-100"><div class="dm-scan-bar h-full rounded-full bg-[#54725d]"></div></div></div>)}</div>
+              <p class="dm-enter text-xs text-neutral-600" style="--delay:1.7s">Opportunity: coordinate regular posts with local promotions.</p>
+            </div>}
+            {i===1 && <div class="space-y-4">
+              <div class="dm-enter flex items-center justify-between gap-2"><div><p class="text-sm font-semibold">Your week of marketing</p><p class="text-xs text-neutral-500">Example publishing schedule</p></div><span class="rounded-full bg-white px-3 py-1 text-[10px] text-[#355e46]">Week 01</span></div>
+              <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">{calendar.map((d,j)=><div class="dm-enter min-w-0 rounded-lg border border-neutral-200 bg-white p-2" style={`--delay:${.35+j*.32}s`}><p class="mb-2 text-[10px] font-semibold text-neutral-500">{d.day}</p><div class="flex min-h-[86px] flex-col justify-between rounded-md p-2" style={`background:${d.color}`}><span class="text-[10px] font-semibold text-[#244c3c]">{d.type}</span><span class="text-[11px] leading-tight text-[#244c3c]">{d.copy}</span></div></div>)}</div>
+              <div class="dm-enter rounded-lg bg-white p-3 text-xs text-neutral-600" style="--delay:2s"><span class="font-semibold text-[#244c3c]">Audience:</span> local coffee lovers · nearby workers · returning customers</div>
+            </div>}
+            {i===2 && <div class="grid grid-cols-2 gap-3">
+              <div class="dm-enter overflow-hidden rounded-xl border border-neutral-200 bg-white p-2.5"><div class="mb-2 flex items-center gap-2"><span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#244c3c] font-serif italic text-white">b.</span><span class="text-[11px] font-semibold">bloom.cafe</span></div><div class="overflow-hidden rounded-lg bg-[#e9dfcc] p-3 text-[#244c3c]"><p class="text-[9px] tracking-widest">BLOOM CAFÉ</p><p class="mt-1 font-serif text-xl leading-tight">Slow mornings.<br/>Good coffee.</p><svg viewBox="0 0 150 90" class="mt-2 w-full" aria-hidden="true"><ellipse cx="75" cy="72" rx="57" ry="9" fill="#b5a68f" opacity=".5"/><ellipse cx="75" cy="52" rx="48" ry="28" fill="#faf2e4"/><path d="M101 32q34-9 24 17-5 12-25 9" fill="none" stroke="#faf2e4" stroke-width="9"/><path d="M43 34h63l-6 27q-25 20-51 0z" fill="#fff8ed"/><ellipse cx="74" cy="34" rx="31" ry="17" fill="#a7663d"/><path d="M74 44q-30-19-10-17l10 6 10-6q20-2-10 17" fill="#f5e5c6"/><g class="dm-steam" fill="none" stroke="#fff8ed" stroke-width="2" stroke-linecap="round"><path d="M66 19q-5-7 0-14M80 19q5-7 0-14"/></g></svg></div><div class="mt-2 flex items-center gap-2 text-xs text-neutral-500"><span class="dm-heart text-lg text-rose-500">♡</span><span>Social post</span></div></div>
+              <div class="space-y-2"><div class="dm-enter rounded-lg border border-neutral-200 bg-white p-2.5" style="--delay:.5s"><p class="mb-2 text-[10px] text-neutral-500">Sponsored ad</p><div class="rounded-lg bg-[#244c3c] p-3 text-[#f6efdd]"><p class="font-serif text-xl">Coffee for two.</p><p class="mt-1 text-[10px]">Bring a friend this weekend.</p><span class="mt-3 inline-block rounded bg-[#f6efdd] px-2 py-1 text-[10px] text-[#244c3c]">Get directions</span></div></div><div class="dm-enter rounded-lg border border-neutral-200 bg-white p-3" style="--delay:1s"><p class="text-[10px] text-neutral-500">Email campaign</p><p class="mt-1 font-serif text-lg text-[#244c3c]">A little treat.</p><p class="text-[11px] text-neutral-600">15% off your next coffee.</p></div><div class="dm-enter rounded-lg bg-[#edf0e5] p-2 text-center text-[10px] text-[#355e46]" style="--delay:1.7s">✓ Ready for approval & publishing</div></div>
+            </div>}
+            {i===3 && <div class="space-y-4"><div class="dm-enter"><p class="text-sm font-semibold">Which message works better?</p><p class="text-xs text-neutral-500">Example creative test · no actual campaign data</p></div><div class="grid grid-cols-2 gap-3">{[{name:'Version A',copy:'Coffee for two.',bg:'#244c3c',fg:'#f6efdd',width:'48%'},{name:'Version B',copy:'15% off your next coffee.',bg:'#e9dfcc',fg:'#244c3c',width:'76%'}].map((v,j)=><div class="dm-enter rounded-lg border border-neutral-200 bg-white p-2.5" style={`--delay:${.4+j*.5}s`}><p class="mb-2 text-[10px] font-semibold text-neutral-500">{v.name}</p><div class="flex min-h-[105px] items-center rounded-md p-3" style={`background:${v.bg};color:${v.fg}`}><p class="font-serif text-xl leading-tight">{v.copy}</p></div><p class="mb-1 mt-3 text-[10px] text-neutral-500">Sample response</p><div class="h-2 overflow-hidden rounded-full bg-neutral-100"><div class="dm-grow h-full rounded-full bg-[#54725d]" style={`--target:${v.width};--delay:${1+j*.3}s`}></div></div></div>)}</div><div class="dm-enter rounded-lg bg-white p-3 text-xs text-neutral-600" style="--delay:2.5s">Review response, cost and customer actions before changing the budget.</div></div>}
+            {i===4 && <div class="space-y-4"><div class="dm-enter flex items-center justify-between"><div><p class="text-sm font-semibold">Your monthly marketing report</p><p class="text-[11px] text-neutral-500">Example metrics, not client results</p></div><span class="rounded-full bg-[#edf0e5] px-2 py-1 text-[10px] text-[#355e46]">Month 01</span></div><div class="grid grid-cols-2 gap-2">{[{label:'People reached',value:'2,400'},{label:'Post interactions',value:'186'},{label:'Offer clicks',value:'72'},{label:'Recorded enquiries',value:'14'}].map((m,j)=><div class="dm-enter rounded-lg border border-neutral-200 bg-white p-3" style={`--delay:${.3+j*.28}s`}><p class="text-[10px] text-neutral-500">{m.label}</p><p class="mt-1 text-xl font-semibold tabular-nums text-[#244c3c]">{m.value}</p></div>)}</div><div class="dm-enter rounded-lg bg-white p-3" style="--delay:1.5s"><p class="text-xs font-semibold text-[#244c3c]">Next month’s priorities</p><p class="mt-1 text-xs leading-relaxed text-neutral-600">Review advertising costs, repeat useful content and test a new offer.</p></div></div>}
+          </div>
+          <div class="mt-4 flex items-center gap-2 text-xs leading-relaxed text-slate-500"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#54725d]"></span>{s.detail}</div>
+        </div>)}
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-4"><div class="flex flex-1 gap-1.5" aria-hidden="true">{stages.map((_,i)=><span data-progress={i} class:list={['h-1 flex-1 rounded-full transition-colors',i===0?'bg-[#54725d]':'bg-neutral-200']}></span>)}</div><button type="button" data-play class="text-xs font-medium text-neutral-500 hover:text-neutral-900" aria-pressed="false">Play demo</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  function setupDMProcess() {
+    document.querySelectorAll<HTMLElement>('[data-dm-process]').forEach(root => {
+      if (root.dataset.initialized) return;
+      root.dataset.initialized = 'true';
+      const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stage]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+      const progress = Array.from(root.querySelectorAll<HTMLElement>('[data-progress]'));
+      const play = root.querySelector<HTMLButtonElement>('[data-play]');
+      let active = 0;
+      let timer: number | undefined;
+      let visible = false;
+      let playing = false;
+      root.dataset.running = "false";
+      function motionState(){root.dataset.running=String(visible && !reduced.matches);}
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function select(index: number) {
+        active = index;
+        buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+        panels.forEach((p,i)=>{p.dataset.active=String(i===index);p.setAttribute('aria-hidden',String(i!==index));});
+        progress.forEach((p,i)=>{p.classList.toggle('bg-[#54725d]',i===index);p.classList.toggle('bg-neutral-200',i!==index);});
+      }
+      function sync() {
+        motionState();
+        window.clearInterval(timer); timer=undefined;
+        if (playing && visible && !reduced.matches) timer=window.setInterval(()=>select((active+1)%buttons.length),8500);
+        if(play){play.textContent=playing?'Pause demo':'Play demo';play.setAttribute('aria-pressed',String(playing));}
+      }
+      buttons.forEach((b,i)=>b.addEventListener('click',()=>{playing=false;sync();select(i);}));
+      play?.addEventListener('click',()=>{playing=!playing;sync();});
+      const onMotionChange = () => { if(reduced.matches) playing=false; if(play) play.disabled=reduced.matches; sync(); };
+      reduced.addEventListener('change',onMotionChange);
+      onMotionChange();
+      let started=false;
+      const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!started){started=true;playing=!reduced.matches;}sync();},{threshold:0.15});
+      observer.observe(root);
+      document.addEventListener('astro:before-swap',()=>{observer.disconnect();window.clearInterval(timer);reduced.removeEventListener('change',onMotionChange);},{once:true});
+    });
+  }
+  setupDMProcess();
+  document.addEventListener('astro:page-load',setupDMProcess);
+</script>
+
+<style>
+  .dm-workspace-stack { display:grid; isolation:isolate; }
+  [data-panel] { grid-area:1/1; min-width:0; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(6px); transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1),visibility 0s linear .65s; }
+  [data-panel][data-active="true"] { opacity:1; visibility:visible; pointer-events:auto; transform:none; z-index:1; transition-delay:.08s,.08s,0s; }
+  [data-running="true"] [data-active="true"] .dm-enter { animation:dm-enter .6s cubic-bezier(.22,1,.36,1) both; animation-delay:var(--delay,.15s); }
+  [data-running="true"] [data-active="true"] .dm-scan-bar { animation:dm-scan 2s ease-in-out both; animation-delay:var(--delay,.2s); }
+  .dm-grow { width:var(--target); }
+  [data-running="true"] [data-active="true"] .dm-grow { animation:dm-grow 1.5s ease both; animation-delay:var(--delay,1s); }
+  [data-running="true"] [data-active="true"] .dm-steam { animation:dm-steam 2.8s ease-in-out infinite; }
+  [data-running="true"] [data-active="true"] .dm-heart { animation:dm-heart 3s ease-in-out infinite; }
+  @keyframes dm-enter { from {opacity:0;transform:translateY(7px);} to {opacity:1;transform:none;} }
+  @keyframes dm-scan { from {width:0;} to {width:100%;} }
+  @keyframes dm-grow { from {width:0;} to {width:var(--target);} }
+  @keyframes dm-steam { 0%,100% {opacity:.25;transform:translateY(2px);} 50% {opacity:.9;transform:translateY(-3px);} }
+  @keyframes dm-heart { 0%,75%,100% {transform:scale(1);} 85% {transform:scale(1.2);} }
+  .dm-scan-bar {width:100%;}
+  @media(prefers-reduced-motion:reduce) { [data-panel] {transition:none;transform:none;} [data-dm-process] * {animation:none!important;} }
+</style>

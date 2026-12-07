@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchCheck from '@lucide/astro/icons/search-check';
+import FileText from '@lucide/astro/icons/file-text';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import Braces from '@lucide/astro/icons/braces';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Link2 from '@lucide/astro/icons/link-2';
+import ClipboardCheck from '@lucide/astro/icons/clipboard-check';
+import Target from '@lucide/astro/icons/target';
+import Bot from '@lucide/astro/icons/bot';
+import Building2 from '@lucide/astro/icons/building';
+import LineChart from '@lucide/astro/icons/chart-line';
+import KeyRound from '@lucide/astro/icons/key-round';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Check from '@lucide/astro/icons/check';
+import ContactCta from '../../components/home/ContactCta.astro';
+import SEOHeroVisual from '../../components/services/SEOHeroVisual.astro';
+import SEOProcess from '../../components/services/SEOProcess.astro';
+import { allServices } from '../../data/services';
+
+const service = allServices.find((s) => s.slug === 'seo-aeo')!;
+const otherServices = allServices.filter((s) => s.slug !== 'seo-aeo');
+
+const heroPoints = ['Technical and on-page SEO', 'Answer & generative engine optimization (AEO / GEO)', 'Local search, structured data and authority building'];
+
+const proofPoints = ['No ranking guarantees, just real reporting', 'Search and AI visibility', 'Technical fixes included', 'Clear monthly reporting'];
+
+const capabilities = [
+	{
+		icon: SearchCheck,
+		title: 'Technical SEO & site health',
+		description: 'Crawlability, indexing, speed and Core Web Vitals audited and fixed, so search engines can read the site properly.',
+	},
+	{
+		icon: FileText,
+		title: 'On-page & content optimization',
+		description: 'Titles, headings and content matched to what your customers are actually searching for, not just keyword density.',
+	},
+	{
+		icon: Sparkles,
+		title: 'Answer & generative engine optimization',
+		description: 'Clear, structured content designed to improve discoverability in AI-powered answers across ChatGPT, Perplexity and Google AI Overviews.',
+	},
+	{
+		icon: Braces,
+		title: 'Structured data & schema markup',
+		description: 'Machine-readable markup that helps search engines understand your pages and can support eligibility for rich results.',
+	},
+	{
+		icon: MapPin,
+		title: 'Local SEO & Google Business Profile',
+		description: 'Map pack visibility, "near me" signals, and consistent listings and reviews for businesses that serve a local area.',
+	},
+	{
+		icon: Link2,
+		title: 'Link building & authority',
+		description: 'White-hat backlinks and digital PR that build the credibility search engines and AI models both weigh.',
+	},
+];
+
+const included = [
+	{ icon: ClipboardCheck, title: 'Audit first, always', description: 'Every engagement starts with a full technical and content audit, not a guess at what to fix.' },
+	{ icon: Target, title: 'Content mapped to real intent', description: 'Pages built around what customers actually search for, not keyword-stuffed copy.' },
+	{ icon: Bot, title: 'Structured data & validation', description: 'Relevant schema markup helps search engines understand your pages and supports eligible rich results.' },
+	{ icon: Building2, title: 'Local presence covered', description: 'Google Business Profile, citations and reviews kept consistent, for businesses that serve a local area.' },
+	{ icon: LineChart, title: 'Monthly reporting, both surfaces', description: 'Rankings and traffic, and whether AI engines are citing you — reported together, every month.' },
+	{ icon: KeyRound, title: 'Full ownership, no lock-in', description: 'Your Search Console, Analytics and Business Profile stay in your name. Work with us further, or take it elsewhere.' },
+];
+
+// Suggested toolkit: publish only platforms used in client engagements.
+// Inline Lucide fallbacks keep every item visible without relying on external logo CDNs.
+const platformGroups = [
+    {
+        title: 'Search & analytics',
+        description: 'Indexing, local visibility and organic performance.',
+        tools: [
+            { name: 'Google Search Console', icon: SearchCheck, color: '#4285F4' },
+            { name: 'Google Analytics 4', icon: LineChart, color: '#E37400' },
+            { name: 'Bing Webmaster Tools', icon: SearchCheck, color: '#008373' },
+            { name: 'Google Business Profile', icon: MapPin, color: '#4285F4' },
+        ],
+    },
+    {
+        title: 'Technical SEO & research',
+        description: 'Site audits, keyword research, authority and structured data.',
+        tools: [
+            { name: 'Semrush', icon: Target, color: '#FF642D' },
+            { name: 'Ahrefs', icon: Link2, color: '#356DF3' },
+            { name: 'Screaming Frog', icon: SearchCheck, color: '#548B32' },
+            { name: 'PageSpeed Insights', icon: LineChart, color: '#4285F4' },
+            { name: 'Schema.org', icon: Braces, color: '#005A9C' },
+            { name: 'Rich Results Test', icon: ClipboardCheck, color: '#4285F4' },
+        ],
+    },
+    {
+        title: 'AI search & answer engines',
+        description: 'Answer discovery, source mentions and citation visibility.',
+        tools: [
+            { name: 'ChatGPT Search', icon: Bot, color: '#343A40' },
+            { name: 'Google Gemini', icon: Sparkles, color: '#5268D9' },
+            { name: 'Perplexity', icon: SearchCheck, color: '#168C91' },
+            { name: 'Microsoft Copilot', icon: Sparkles, color: '#087EA4' },
+            { name: 'Google AI Overviews & AI Mode', icon: Sparkles, color: '#4285F4' },
+        ],
+    },
+];
+
+const faqs = [
+	{
+		question: 'How much does SEO & AEO cost?',
+		answer:
+			'It depends on the size of the site, how competitive the market is, and how much ground needs covering. After a short discovery conversation and an initial audit, you get a clear, scoped quote rather than a flat package price.',
+	},
+	{
+		question: 'Can you guarantee a #1 ranking or an AI citation?',
+		answer:
+			"No honest agency can — search engines and AI models control their own results, not us. What we commit to is the technical health, content and structured data that give you the best real shot, reported monthly against your own Search Console and analytics data.",
+	},
+	{
+		question: "What's the difference between SEO and AEO/GEO?",
+		answer:
+			"SEO is the work that gets a page ranked in traditional search results. AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) are about being the specific answer or source that AI tools like ChatGPT, Perplexity and Google's AI Overviews pull from and cite. We build for both from the same content and technical foundation.",
+	},
+	{
+		question: 'Who owns the accounts and the data?',
+		answer:
+			"You do. Your Google Search Console, Analytics and Business Profile stay in your name from day one. We work through access you grant — nothing is locked to us, and everything stays with you if you ever move on.",
+	},
+];
+---
+
+<BaseLayout title="SEO & AEO Services | Attribute Corporate Solutions" description="Technical SEO, local search, content optimization and AI answer-engine visibility for businesses.">
+	<section class="bg-brand-bg py-12 sm:py-16">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<div class="grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
+				<div class="max-w-xl">
+					<p class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading" data-reveal="up">
+						<a href="/services" class="text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground">
+							← All services
+						</a> / SEO &amp; AEO
+					</p>
+
+					<h1 class="mt-3 text-3xl font-extralight tracking-[-0.02em] text-brand-foreground sm:text-4xl lg:text-5xl" data-reveal="text">
+						Be found in search.<br />Be discovered by AI.
+					</h1>
+
+					<p class="mt-6 max-w-xl text-sm leading-relaxed text-brand-muted" data-reveal="up">
+						We improve your website’s technical foundation, content and structured data to help customers discover your business through organic search and AI-powered answers.
+					</p>
+
+					<ul class="mt-7 flex flex-col gap-2.5" data-reveal="stagger">
+						{heroPoints.map((point) => (
+							<li class="flex items-center gap-2.5 text-sm text-brand-foreground">
+								<Check class="h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={2} />
+								{point}
+							</li>
+						))}
+					</ul>
+
+					<div class="mt-8 flex flex-wrap gap-3" data-reveal="up">
+						<a
+							href="/contact"
+							class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
+						>
+							Request an SEO audit
+							<span aria-hidden="true">↗</span>
+						</a>
+						<a
+							href="/portfolio"
+							class="inline-flex items-center gap-1.5 rounded-full border border-brand-border px-6 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-surface"
+						>
+							See our work
+						</a>
+					</div>
+
+					<ul class="mt-8 flex flex-wrap gap-2" data-reveal="stagger">
+						{proofPoints.map((point) => (
+							<li class="rounded-full border border-brand-border/70 px-3.5 py-1.5 text-xs font-medium text-brand-muted">
+								{point}
+							</li>
+						))}
+					</ul>
+				</div>
+
+				<SEOHeroVisual />
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-brand-surface py-16 sm:py-20">
+		<div class="mx-auto max-w-6xl px-6 lg:px-8">
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What we do</h2>
+			<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+				{capabilities.map((capability) => (
+					<div class="rounded-2xl border border-brand-border/70 bg-brand-bg p-6">
+						<capability.icon class="h-7 w-7 text-brand-accent" aria-hidden="true" stroke-width={1.5} />
+						<h3 class="mt-4 text-lg font-semibold text-brand-foreground">{capability.title}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-brand-muted">{capability.description}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-brand-bg py-16 sm:py-20">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
+			<p
+				class="mx-auto max-w-3xl text-3xl font-semibold tracking-[-0.01em] text-brand-foreground sm:text-4xl"
+				data-reveal="text"
+			>
+				Search is evolving. Your visibility strategy should too.
+			</p>
+		</div>
+	</section>
+
+	<section class="bg-brand-bg py-16 sm:py-20">
+		<div class="mx-auto max-w-6xl px-6 lg:px-8">
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What's included</h2>
+			<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+				{included.map((item) => (
+					<div class="flex items-start gap-3 rounded-xl border border-brand-border/70 bg-brand-bg p-4">
+						<item.icon class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={1.75} />
+						<div>
+							<p class="text-sm font-semibold text-brand-foreground">{item.title}</p>
+							<p class="mt-1 text-sm leading-relaxed text-brand-muted">{item.description}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<SEOProcess />
+
+	<section class="bg-brand-bg py-16 sm:py-20" aria-labelledby="seo-platforms-heading">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <header class="mx-auto max-w-2xl text-center" data-reveal="up">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted">Tools &amp; platforms</p>
+                <h2 id="seo-platforms-heading" class="mt-4 text-3xl font-medium tracking-tight text-brand-foreground sm:text-4xl">Built for search. Ready for AI.</h2>
+                <p class="mt-4 text-sm leading-relaxed text-brand-muted">Our SEO and AEO toolkit combines technical auditing, search analytics and AI discovery platforms to assess, improve and monitor organic visibility.</p>
+            </header>
+            <div class="mt-12 divide-y divide-brand-border/70 border-y border-brand-border/70">
+                {platformGroups.map((group) => (
+                    <div class="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:items-center md:gap-10" data-reveal="up">
+                        <div>
+                            <h3 class="text-base font-semibold text-brand-foreground">{group.title}</h3>
+                            <p class="mt-2 max-w-xs text-sm leading-relaxed text-brand-muted">{group.description}</p>
+                        </div>
+                        <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6" role="list">
+                            {group.tools.map((tool) => (
+                                <li class="group flex min-w-0 flex-col items-center gap-3 text-center">
+                                    <tool.icon class="h-8 w-8 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-1" style={`color:${tool.color}`} stroke-width={1.5} aria-hidden="true" />
+                                    <span class="max-w-full text-xs font-medium leading-snug text-brand-muted">{tool.name}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+	<section class="bg-brand-bg py-16 sm:py-20">
+		<div class="mx-auto max-w-4xl px-6 lg:px-8">
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">
+				Frequently asked questions
+			</h2>
+			<div class="mt-8 flex flex-col divide-y divide-brand-border/70 border-b border-brand-border/70" data-reveal="stagger">
+				{faqs.map((faq) => (
+					<details class="group py-5">
+						<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-brand-foreground">
+							{faq.question}
+							<ChevronDown
+								class="h-5 w-5 shrink-0 text-brand-muted transition-transform duration-200 group-open:rotate-180"
+								aria-hidden="true"
+								stroke-width={1.75}
+							/>
+						</summary>
+						<p class="mt-3 max-w-3xl text-sm leading-relaxed text-brand-muted">{faq.answer}</p>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- <section class="bg-brand-surface py-16 sm:py-20">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">Other services</h2>
+			<div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+				{otherServices.map((other) => (
+					<a
+						href={`/services/${other.slug}`}
+						class="group flex flex-col gap-3 rounded-2xl border border-brand-border/70 bg-brand-bg p-6 transition-colors hover:border-brand-foreground"
+					>
+						<other.icon class="h-5 w-5 text-brand-accent" aria-hidden="true" stroke-width={1.75} />
+						<span class="text-base font-semibold text-brand-foreground">{other.title}</span>
+						<span class="text-sm leading-relaxed text-brand-muted">{other.blurb}</span>
+						<span class="mt-auto inline-flex items-center gap-1 text-sm font-medium text-brand-foreground opacity-0 transition-opacity group-hover:opacity-100">
+							Learn more <span aria-hidden="true">→</span>
+						</span>
+					</a>
+				))}
+			</div>
+		</div>
+	</section> -->
+
+	<ContactCta />
+</BaseLayout>
