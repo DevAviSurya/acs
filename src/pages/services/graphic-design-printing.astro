@@ -27,14 +27,10 @@ import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Check from '@lucide/astro/icons/check';
 import ContactCta from '../../components/home/ContactCta.astro';
 import GraphicDesignPrintingHeroVisual from '../../components/services/GraphicDesignPrintingHeroVisual.astro';
-import ServiceFlowDiagram from '../../components/services/ServiceFlowDiagram.astro';
-import PrintDesignVisual from '../../components/services/flow-visuals/PrintDesignVisual.astro';
-import PrintRefineVisual from '../../components/services/flow-visuals/PrintRefineVisual.astro';
-import PrintProofVisual from '../../components/services/flow-visuals/PrintProofVisual.astro';
-import PrintPrepareVisual from '../../components/services/flow-visuals/PrintPrepareVisual.astro';
+import GraphicDesignProcess from '../../components/services/GraphicDesignProcess.astro';
 
-const heroPoints = ['Brand identity, logos & style guides', 'Marketing collateral, packaging & signage', 'Commercial & large-format print production'];
-const proofPoints = ['In-house design team', 'Print-ready file prep', 'Material & finish sourcing', 'Proofing before production'];
+const heroPoints = ['Logo design, visual identity & brand systems', 'Typography, layout design & campaign creative', 'Social graphics, branded assets & marketing materials'];
+const proofPoints = ['Creative concepts', 'Brand consistency', 'Editable source files', 'Design-led collaboration'];
 
 const capabilities = [
 	{
@@ -83,36 +79,6 @@ const included = [
 	{ icon: Truck, title: 'Delivery & installation', description: 'Collateral delivered where it needs to be, with installation coordinated for signage and displays.' },
 ];
 
-const stages = [
-	{
-		icon: PenTool,
-		visual: PrintDesignVisual,
-		number: '01',
-		name: 'Design',
-		description: 'Develop a cohesive visual identity through typography, layout and artwork.',
-	},
-	{
-		icon: Palette,
-		visual: PrintRefineVisual,
-		number: '02',
-		name: 'Refine',
-		description: 'Explore colour, material and finish options that complement the brand.',
-	},
-	{
-		icon: Eye,
-		visual: PrintProofVisual,
-		number: '03',
-		name: 'Proof',
-		description: 'Visualize the proposed design on a realistic product mockup before approval.',
-	},
-	{
-		icon: PrinterCheck,
-		visual: PrintPrepareVisual,
-		number: '04',
-		name: 'Prepare',
-		description: 'Check artwork, colour specifications and trim requirements before production.',
-	},
-];
 
 const printCapabilities = [
 	{
@@ -189,15 +155,15 @@ const faqs = [
 					<p class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading" data-reveal="up">
 						<a href="/services" class="text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground">
 							← All services
-						</a> / Graphic Design &amp; Printing
+						</a> / Graphic Design
 					</p>
 
 					<h1 class="mt-3 text-3xl font-extralight tracking-[-0.02em] text-brand-foreground sm:text-4xl lg:text-5xl" data-reveal="text">
-						Distinctive by design. Ready for print.
+						Turning ideas into powerful visuals.
 					</h1>
 
 					<p class="mt-6 max-w-xl text-sm leading-relaxed text-brand-muted" data-reveal="up">
-						From brand identity and marketing collateral to packaging and large-format signage, we design and produce every piece to a consistent, premium standard.
+						From distinctive logos and visual identities to illustrations and campaign graphics, we create designs that capture attention, communicate your message and make your brand memorable.
 					</p>
 
 					<ul class="mt-7 flex flex-col gap-2.5" data-reveal="stagger">
@@ -282,11 +248,7 @@ const faqs = [
 		</div>
 	</section>
 
-	<ServiceFlowDiagram
-		eyebrow="How we work"
-		heading="From first concept to a finished, printed piece."
-		steps={stages}
-	/>
+	<GraphicDesignProcess />
 
 	<section class="bg-brand-bg py-16 sm:py-20">
 		<div class="mx-auto max-w-6xl px-6 lg:px-8">

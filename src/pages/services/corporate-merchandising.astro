@@ -25,12 +25,8 @@ import PackageCheck from '@lucide/astro/icons/package-check';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Check from '@lucide/astro/icons/check';
 import ContactCta from '../../components/home/ContactCta.astro';
+import CorporateMerchandisingProcess from '../../components/services/CorporateMerchandisingProcess.astro';
 import CorporateMerchandisingHeroVisual from '../../components/services/CorporateMerchandisingHeroVisual.astro';
-import ServiceFlowDiagram from '../../components/services/ServiceFlowDiagram.astro';
-import MerchSourceVisual from '../../components/services/flow-visuals/MerchSourceVisual.astro';
-import MerchCustomizeVisual from '../../components/services/flow-visuals/MerchCustomizeVisual.astro';
-import MerchApproveVisual from '../../components/services/flow-visuals/MerchApproveVisual.astro';
-import MerchFulfilVisual from '../../components/services/flow-visuals/MerchFulfilVisual.astro';
 
 const heroPoints = ['Branded apparel, drinkware & promotional gifts', 'Bulk sourcing, decoration & fulfilment', 'Event kits & onboarding packs, delivered complete'];
 const proofPoints = ['Trusted supplier network', 'Sample approval before production', 'Warehousing & reorder management', 'Bulk & event-site delivery'];
@@ -80,37 +76,6 @@ const included = [
 	{ icon: Warehouse, title: 'Inventory management', description: 'Stock held and tracked on your behalf, so reordering is a message, not a new project.' },
 	{ icon: Truck, title: 'Delivery & logistics', description: 'Bulk delivery, drop-shipping or event-site delivery, coordinated from a single order.' },
 	{ icon: Users, title: 'Dedicated account support', description: 'One team managing suppliers, timelines and reorders, start to finish.' },
-];
-
-const stages = [
-	{
-		icon: Handshake,
-		visual: MerchSourceVisual,
-		number: '01',
-		name: 'Source',
-		description: 'Match products and suppliers to the brand, budget and quantity needed.',
-	},
-	{
-		icon: PenTool,
-		visual: MerchCustomizeVisual,
-		number: '02',
-		name: 'Customize',
-		description: 'Apply logo placement, colours and decoration method to each product.',
-	},
-	{
-		icon: BadgeCheck,
-		visual: MerchApproveVisual,
-		number: '03',
-		name: 'Approve',
-		description: 'Review a physical sample against brand standard before production starts.',
-	},
-	{
-		icon: Truck,
-		visual: MerchFulfilVisual,
-		number: '04',
-		name: 'Fulfil',
-		description: 'Produce, pack and deliver the full order — kitted and ready, on schedule.',
-	},
 ];
 
 const merchCapabilities = [
@@ -281,11 +246,7 @@ const faqs = [
 		</div>
 	</section>
 
-	<ServiceFlowDiagram
-		eyebrow="How we work"
-		heading="From product selection to a kitted, delivered order."
-		steps={stages}
-	/>
+	<CorporateMerchandisingProcess />
 
 	<section class="bg-brand-bg py-16 sm:py-20">
 		<div class="mx-auto max-w-6xl px-6 lg:px-8">

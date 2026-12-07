@@ -1,0 +1,342 @@
+---
+interface Props {
+  imageBase?: string;
+}
+const { imageBase = "/images/merchandise/process" } = Astro.props;
+const stages = [
+  {
+    label: "Select",
+    title: "Select your products.",
+    description:
+      "Choose merchandise that suits your audience, brand and budget. We help you find the right products, materials and quantities.",
+    detail: "Product selection · Materials · Sourcing",
+    image: "select.webp",
+    alt: "Unbranded navy T-shirt, commuter backpack and stainless steel bottle arranged in a studio",
+  },
+  {
+    label: "Customize",
+    title: "Make it yours.",
+    description:
+      "Bring your identity to everyday essentials with carefully chosen embroidery, printing, engraving and logo placement.",
+    detail: "Embroidery · Logo placement · Decoration",
+    image: "customize.webp",
+    alt: "Close-up of an embroidery machine stitching a cream chevron and gold dot onto navy fabric",
+  },
+  {
+    label: "Approve",
+    title: "Perfect every detail.",
+    description:
+      "Review product samples, colours, material quality and branding placement before the approved design moves into bulk production.",
+    detail: "Physical samples · Colour matching · Quality review",
+    image: "approve.webp",
+    alt: "Hands reviewing branded apparel alongside fabric swatches and a branded steel bottle",
+  },
+  {
+    label: "Deliver",
+    title: "Ready to deliver.",
+    description:
+      "We coordinate production, packing and delivery, including complete onboarding and event kits where required.",
+    detail: "Production · Kitting · Delivery",
+    image: "deliver.webp",
+    alt: "Open kraft welcome kit with a branded navy shirt, stainless steel bottle, notebook and pen",
+  },
+];
+---
+
+<section data-merch-process class="bg-brand-bg py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <header class="mx-auto max-w-3xl text-center" data-reveal="up">
+      <p class="text-xs font-semibold uppercase tracking-[.2em] text-brand-muted">
+        How we work
+      </p>
+      <h2 class="mt-4 text-3xl font-medium tracking-tight text-brand-foreground sm:text-4xl">
+        From everyday essentials to your brand.
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-brand-muted">
+        We manage every detail, from selecting the right products to delivering
+        beautifully branded merchandise.
+      </p>
+    </header>
+    <div class="mt-10 sm:mt-14" data-reveal="up">
+      <div class="mp-showcase grid overflow-hidden rounded-2xl bg-[#f1eee8] lg:grid-cols-[1.7fr_1fr]">
+        <div class="mp-photo relative isolate aspect-[16/10] overflow-hidden bg-[#e8e1d7] lg:aspect-auto lg:min-h-[420px]">
+          {stages.map((stage, i) => (
+            <div
+              data-mp-scene={i}
+              class:list={[
+                "mp-scene absolute inset-0",
+                { "is-active": i === 0 },
+              ]}
+              aria-hidden={i !== 0 ? "true" : "false"}
+            >
+              <img
+                src={`${imageBase}/${stage.image}`}
+                alt={stage.alt}
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width="810"
+                height="450"
+              />
+            </div>
+          ))}
+          <span class="absolute bottom-3 left-3 rounded-full bg-black/50 px-3 py-1.5 text-[10px] text-white sm:bottom-5 sm:left-5">
+            Illustrative product photography
+          </span>
+        </div>
+        <div class="flex min-h-[245px] flex-col justify-center px-6 py-8 sm:px-10 lg:px-10">
+          {stages.map((stage, i) => (
+            <div data-mp-copy={i} hidden={i !== 0} class="mp-copy">
+              <p class="text-xs font-medium uppercase tracking-[.18em] text-[#79613e]">
+                Step 0{i + 1} / 04
+              </p>
+              <h3 class="mt-4 text-2xl font-medium tracking-tight text-brand-foreground sm:text-3xl">
+                {stage.title}
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-brand-muted">
+                {stage.description}
+              </p>
+              <p class="mt-6 border-t border-black/10 pt-4 text-xs leading-relaxed text-brand-muted">
+                {stage.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div
+        class="mt-5 grid grid-cols-2 gap-4 sm:mt-7 sm:grid-cols-4 sm:gap-6"
+        aria-label="Merchandise process stages"
+      >
+        {stages.map((stage, i) => (
+          <button
+            type="button"
+            data-mp-button={i}
+            aria-pressed={i === 0 ? "true" : "false"}
+            class="mp-button group min-w-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <span class="mp-thumb relative block aspect-[16/9] overflow-hidden rounded-lg bg-[#eeeae2]">
+              <img
+                src={`${imageBase}/${stage.image}`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="810"
+                height="450"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </span>
+            <span class="mp-track mt-3 block h-[2px] overflow-hidden bg-[#ddd9d2]">
+              <span class="block h-full bg-[#b08b57]"></span>
+            </span>
+            <span class="mt-3 flex items-center gap-2 text-sm font-medium text-brand-foreground">
+              <span class="text-xs tabular-nums text-brand-muted">
+                0{i + 1}
+              </span>
+              {stage.label}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .mp-scene {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.65s ease,
+      visibility 0.65s;
+  }
+  .mp-scene.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .mp-scene.is-active img {
+    animation: mp-camera 7s ease-out both;
+  }
+  .mp-copy:not([hidden]) {
+    animation: mp-copy-in 0.45s ease both;
+  }
+  .mp-thumb {
+    opacity: 0.72;
+    transition: opacity 0.3s ease;
+  }
+  .mp-button:hover .mp-thumb,
+  .mp-button[aria-pressed="true"] .mp-thumb {
+    opacity: 1;
+  }
+  .mp-button[aria-pressed="true"] .mp-thumb {
+    outline: 2px solid #b08b57;
+    outline-offset: 2px;
+  }
+  .mp-track span {
+    width: 0;
+  }
+  .mp-button[aria-pressed="true"] .mp-track span {
+    width: 100%;
+  }
+  .mp-button.is-running .mp-track span {
+    animation: mp-progress 7s linear both;
+  }
+  @keyframes mp-camera {
+    from {
+      transform: scale(1.015);
+    }
+    to {
+      transform: scale(1.065);
+    }
+  }
+  @keyframes mp-copy-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes mp-progress {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mp-scene,
+    .mp-thumb {
+      transition: none;
+    }
+    .mp-scene img,
+    .mp-copy,
+    .mp-track span {
+      animation: none !important;
+    }
+  }
+</style>
+<script>
+  function initMerchTransformation() {
+    document
+      .querySelectorAll<HTMLElement>("[data-merch-process]:not([data-mp-init])")
+      .forEach((root) => {
+        const scenes = Array.from(
+          root.querySelectorAll<HTMLElement>("[data-mp-scene]"),
+        );
+        const copies = Array.from(
+          root.querySelectorAll<HTMLElement>("[data-mp-copy]"),
+        );
+        const buttons = Array.from(
+          root.querySelectorAll<HTMLButtonElement>("[data-mp-button]"),
+        );
+        const showcase = root.querySelector<HTMLElement>(".mp-showcase");
+        if (!showcase || !buttons.length) return;
+        root.dataset.mpInit = "true";
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const abort = new AbortController();
+        const opts = { signal: abort.signal };
+        let active = 0,
+          visible = false,
+          hover = false,
+          focused = false;
+        let timer: number | undefined;
+        function stop() {
+          window.clearTimeout(timer);
+          buttons.forEach((b) => b.classList.remove("is-running"));
+        }
+
+        function schedule() {
+          stop();
+
+          if (document.hidden || motion.matches) return;
+
+          const b = buttons[active];
+
+          void b.offsetWidth;
+
+          b.classList.add("is-running");
+
+          timer = window.setTimeout(() => {
+            show((active + 1) % buttons.length);
+          }, 7000);
+        }
+        function show(i: number) {
+          active = i;
+          scenes.forEach((s, j) => {
+            s.classList.toggle("is-active", j === i);
+            s.setAttribute("aria-hidden", String(j !== i));
+          });
+          copies.forEach((c, j) => (c.hidden = j !== i));
+          buttons.forEach((b, j) =>
+            b.setAttribute("aria-pressed", String(j === i)),
+          );
+          schedule();
+        }
+        buttons.forEach((b, i) =>
+          b.addEventListener("click", () => show(i), opts),
+        );
+        root.addEventListener(
+          "mouseenter",
+          () => {
+            hover = true;
+            schedule();
+          },
+          opts,
+        );
+        root.addEventListener(
+          "mouseleave",
+          () => {
+            hover = false;
+            schedule();
+          },
+          opts,
+        );
+        root.addEventListener(
+          "focusin",
+          () => {
+            focused = true;
+            schedule();
+          },
+          opts,
+        );
+        root.addEventListener(
+          "focusout",
+          (e) => {
+            if (
+              !(e.relatedTarget instanceof Node) ||
+              !root.contains(e.relatedTarget)
+            ) {
+              focused = false;
+              schedule();
+            }
+          },
+          opts,
+        );
+        motion.addEventListener("change", schedule, opts);
+        document.addEventListener("visibilitychange", schedule, opts);
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            visible = entry.isIntersecting;
+            schedule();
+          },
+          { threshold: 0.2 },
+        );
+        observer.observe(showcase);
+        document.addEventListener(
+          "astro:before-swap",
+          () => {
+            stop();
+            observer.disconnect();
+            abort.abort();
+            delete root.dataset.mpInit;
+          },
+          { once: true, signal: abort.signal },
+        );
+      });
+  }
+  initMerchTransformation();
+  document.addEventListener("astro:page-load", initMerchTransformation);
+  
+</script>

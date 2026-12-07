@@ -1,123 +1,80 @@
 ---
-// Illustrative print-collateral mockups; no actual client artwork or brand affiliation.
-const pieces = ['Business card', 'Brochure & letterhead', 'Packaging mockup', 'Signage & banners'];
+// Original graphic design study: a kinetic abstract bird built from vector shapes.
+const palette = ['#5545D9', '#F56B50', '#F5C84C', '#198F83', '#27303C'];
 ---
-<div data-gdp-showcase data-reveal="image" class="gdp-showcase relative mx-auto w-full max-w-[640px] py-4" role="img" aria-label="Illustrative print collateral set: a branded business card, a folded brochure, a packaging mockup with a foil finish, and large-format signage artwork prepared for production.">
-  <div aria-hidden="true">
-    <div class="mb-5 flex items-center justify-between gap-3">
-      <span class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.18em] text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> One identity. Every surface.</span>
-      <span class="text-[10px] text-slate-400">Sample collateral</span>
-    </div>
-    <div class="gdp-layout grid grid-cols-2 items-start gap-3 sm:gap-5">
-      <div class="flex min-w-0 flex-col gap-3 sm:gap-5">
-        <div class="gdp-card gdp-card-business rounded-2xl border border-slate-200 bg-white p-2.5 shadow-[0_14px_35px_-24px_rgba(15,23,42,.28)] sm:p-3.5">
-          <div class="mb-3 flex items-center gap-2">
-            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#2b2824] font-serif text-xs italic text-white">a.</span>
-            <div class="min-w-0 flex-1"><p class="truncate text-[11px] font-semibold text-slate-800">Amber &amp; Oak</p><p class="text-[9px] text-slate-400">Business card</p></div>
-          </div>
-          <div class="relative isolate overflow-hidden rounded-lg bg-[#2b2824] px-3 py-5 sm:px-4 sm:py-6">
-            <svg viewBox="0 0 64 44" class="mx-auto h-9 w-14" fill="none">
-              <path d="M32 10 L24 28 L40 28 Z" stroke="#f0ead9" stroke-width="1.6" stroke-linejoin="round" />
-              <circle cx="32" cy="21" r="6" stroke="#9c5a3c" stroke-width="1.6" />
-            </svg>
-            <p class="mt-2 text-center font-serif text-[10px] italic tracking-[.08em] text-[#f0ead9]">Amber &amp; Oak</p>
-            <span class="gdp-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"></span>
-          </div>
-          <div class="mt-2.5 flex items-center gap-1.5">
-            <span class="gdp-swatch h-3 w-3 rounded-full" style="background:#9c5a3c"></span>
-            <span class="gdp-swatch h-3 w-3 rounded-full" style="background:#4b5d44"></span>
-            <span class="gdp-swatch h-3 w-3 rounded-full" style="background:#f0ead9; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);"></span>
-            <span class="ml-auto text-[9px] font-medium text-slate-400">Brand palette</span>
-          </div>
-        </div>
-        <div class="gdp-card gdp-card-brochure rounded-xl border border-slate-200 bg-white p-2.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,.3)] sm:p-3.5">
-          <div class="mb-2 flex items-center gap-2 text-[10px] font-medium text-slate-600">
-            <svg viewBox="0 0 24 24" class="h-4 w-4 text-[#6b6862]" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/></svg>
-            Tri-fold brochure
-          </div>
-          <div class="flex gap-1 overflow-hidden rounded-lg">
-            <div class="h-14 flex-1 bg-[#f0ead9]"></div>
-            <div class="gdp-fold h-14 flex-1 origin-left bg-[#e7ddc4]"></div>
-            <div class="h-14 flex-1 bg-[#f0ead9]"></div>
-          </div>
-        </div>
-      </div>
-      <div class="flex min-w-0 flex-col gap-3 pt-5 sm:gap-5 sm:pt-8">
-        <div class="gdp-card gdp-card-package rounded-xl border border-slate-200 bg-white p-2.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,.3)] sm:p-3.5">
-          <div class="mb-2 flex items-center gap-2"><span class="text-[10px] font-semibold text-slate-800">Packaging mockup</span><span class="ml-auto text-[9px] text-slate-500">Foil finish</span></div>
-          <div class="relative isolate flex h-[94px] items-center justify-center overflow-hidden rounded-lg bg-[#ddc6a2] sm:h-[112px]">
-            <svg viewBox="0 0 150 110" class="h-20 w-28" fill="none">
-              <rect x="30" y="24" width="90" height="70" rx="3" fill="#f3e6cf" stroke="#c7ad83" stroke-width="1.5" />
-              <path d="M75 34 L63 54 L87 54 Z" stroke="#2b2824" stroke-width="1.6" stroke-linejoin="round" fill="none" />
-              <circle cx="75" cy="45" r="5.5" stroke="#9c5a3c" stroke-width="1.6" fill="none" />
-            </svg>
-            <span class="gdp-sheen-wide pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
-          </div>
-        </div>
-        <div class="gdp-card gdp-card-signage rounded-xl border border-slate-200 bg-white p-2.5 sm:p-3.5">
-          <div class="mb-2 flex items-center gap-2 text-[10px] font-medium text-slate-600">
-            <svg viewBox="0 0 24 24" class="h-4 w-4 text-[#2b2824]" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="1.5"/><path d="M8 18v2M16 18v2"/></svg>
-            Large-format signage
-          </div>
-          <div class="relative h-12 overflow-hidden rounded-lg bg-[#4b5d44]">
-            <span class="absolute inset-0 flex items-center justify-center font-serif text-sm italic text-[#f0ead9]">Amber &amp; Oak</span>
-          </div>
-          <div class="mt-2 flex items-center gap-1.5">
-            <span class="gdp-ready inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-semibold text-emerald-700">
-              <svg viewBox="0 0 24 24" class="h-2.5 w-2.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-              Print ready
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[10px] font-medium text-slate-500 sm:gap-x-4">
-      <span>Design</span><span class="text-slate-300">→</span><span>Produce</span><span class="text-slate-300">→</span><span class="text-[#4b5d44]">Deliver, finished</span>
-    </div>
-    <div class="sr-only">{pieces.join(', ')}</div>
-  </div>
+<div class="creative-hero relative mx-auto w-full max-w-[680px] min-w-0" data-creative-hero data-reveal="image" role="img" aria-label="An original abstract bird illustration with animated vector construction, colour editing, typography and pattern design.">
+  <svg viewBox="0 0 640 540" class="block h-auto w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id="ch-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#27303c" opacity=".45"/></pattern>
+      <pattern id="ch-lines" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#fff" stroke-width="2" opacity=".7"/></pattern>
+      <clipPath id="ch-wing"><path d="M155 135C282 135 353 210 353 335C230 335 155 264 155 135Z"/></clipPath>
+    </defs>
+    <!-- Open asymmetric composition, not a framed design application. -->
+    <g font-family="Arial,sans-serif" fill="#27303c">
+      <text x="38" y="49" font-size="10" letter-spacing="2.5">VISUAL EXPLORATION</text>
+      <path d="M38 61H128" stroke="#27303c" stroke-width="1"/>
+      <text x="601" y="49" text-anchor="end" font-size="10" letter-spacing="1.5">FORM STUDY / 01</text>
+      <text x="36" y="480" font-size="65" font-weight="900" letter-spacing="-4">Make</text>
+      <text x="205" y="480" font-family="Georgia,serif" font-size="72" font-style="italic" letter-spacing="-4">it visual.</text>
+      <text x="39" y="507" font-size="10" letter-spacing="2.1">ILLUSTRATION / IDENTITY / ART DIRECTION</text>
+    </g>
+    <!-- Quiet construction geometry. -->
+    <g stroke="#27303c" stroke-width=".8" fill="none" opacity=".17"><circle cx="352" cy="258" r="158"/><circle cx="352" cy="258" r="111"/><path d="M352 77V433M175 258H530M226 132L478 384M226 384L478 132" stroke-dasharray="4 5"/></g>
+    <rect x="50" y="222" width="72" height="115" fill="url(#ch-dots)"/>
+    <!-- Original abstract bird: wing, body, head, beak and tail. -->
+    <g transform="translate(353 335)"><g class="ch-tail" fill="#198f83"><path d="M0 0L-108 69L-42 69L22 13Z"/><path d="M13 8L-30 91H18L49 12Z" fill="#27303c"/></g></g>
+    <path d="M237 335H353A116 116 0 0 0 469 219V189H353A116 116 0 0 0 237 305Z" fill="#27303c"/>
+    <path d="M353 189A87 87 0 0 1 527 189H353Z" fill="#f56b50"/>
+    <path d="M469 189H558L527 226H469Z" fill="#f5c84c"/>
+    <circle cx="489" cy="163" r="8" fill="#27303c"/><circle cx="491" cy="160" r="2" fill="#fff"/>
+    <path class="ch-wing" d="M155 135C282 135 353 210 353 335C230 335 155 264 155 135Z" fill="#5545d9"/>
+    <g clip-path="url(#ch-wing)"><circle cx="155" cy="335" r="155" fill="#f5c84c"/><circle cx="155" cy="335" r="111" fill="#f56b50"/><circle cx="155" cy="335" r="68" fill="#198f83"/><path d="M155 135L353 335H155Z" fill="url(#ch-lines)"/></g>
+    <!-- Actual cubic curve controls, aligned with the wing. -->
+    <g class="ch-edit" fill="none" stroke="#5545d9" stroke-width="1.3">
+      <path d="M155 135H282M353 335V210M353 335H230M155 135V264" opacity=".8"/>
+      <path class="ch-trace" pathLength="1" d="M155 135C282 135 353 210 353 335C230 335 155 264 155 135Z" stroke-width="2.4"/>
+      <g fill="#fff"><circle cx="282" cy="135" r="4"/><circle cx="353" cy="210" r="4"/><circle cx="230" cy="335" r="4"/><circle cx="155" cy="264" r="4"/><rect x="150" y="130" width="10" height="10"/><rect x="348" y="330" width="10" height="10"/></g>
+    </g>
+    <!-- Typography specimen integrated as a separate small design study. -->
+    <g transform="translate(43 92)" font-family="Georgia,serif"><text x="0" y="66" font-size="64" font-style="italic" fill="#27303c">Aa</text><path d="M0 70H87M0 18H87" stroke="#5545d9" stroke-width=".8" stroke-dasharray="3 3"/></g>
+    <!-- Colour palette with precise selection animation. -->
+    <g transform="translate(575 248)">
+      {palette.map((colour, i) => <rect x="0" y={i * 32} width="23" height="23" rx="5" fill={colour}/>)}
+      <rect class="ch-palette" x="-4" y="-4" width="31" height="31" rx="8" stroke="#27303c" fill="none" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(353 335)"><g class="ch-cursor"><path d="M0 0L10 24L15 14L25 10Z" fill="#27303c" stroke="#fff" stroke-width="1.5"/><rect x="19" y="20" width="65" height="19" rx="4" fill="#27303c"/><text x="51" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fff">Edit path</text></g></g>
+    <g transform="translate(535 446)" stroke="#27303c" fill="none"><circle r="24"/><path d="M-24 0H24M0-24V24"/><circle r="12" fill="#f5c84c" stroke="none"/></g>
+  </svg>
 </div>
 <style>
-  .gdp-card { position: relative; }
-  .gdp-card::after { content: ''; position: absolute; inset: -1px; border: 1px solid #9c5a3c; border-radius: inherit; opacity: 0; pointer-events: none; }
-  .gdp-showcase.is-live .gdp-card::after { animation: gdp-highlight 14s ease-in-out infinite; }
-  .gdp-showcase.is-live .gdp-card-package::after { animation-delay: 2.6s; }
-  .gdp-showcase.is-live .gdp-card-brochure::after { animation-delay: 5.2s; }
-  .gdp-showcase.is-live .gdp-card-signage::after { animation-delay: 7.8s; }
-  .gdp-showcase.is-live .gdp-sheen { animation: gdp-sheen-sweep 6s ease-in-out infinite; }
-  .gdp-showcase.is-live .gdp-sheen-wide { animation: gdp-sheen-sweep 5s ease-in-out infinite; animation-delay: 1s; }
-  .gdp-showcase.is-live .gdp-fold { animation: gdp-fold-shift 14s ease-in-out infinite; }
-  .gdp-showcase.is-live .gdp-swatch { animation: gdp-swatch-pulse 14s ease-in-out infinite; }
-  .gdp-showcase.is-live .gdp-swatch:nth-child(2) { animation-delay: .3s; }
-  .gdp-showcase.is-live .gdp-swatch:nth-child(3) { animation-delay: .6s; }
-  .gdp-showcase.is-live .gdp-ready { animation: gdp-ready-pop 14s ease-in-out infinite; animation-delay: 8s; }
-  @keyframes gdp-highlight { 0%, 23%, 100% { opacity: 0; } 5%, 16% { opacity: .65; } }
-  @keyframes gdp-sheen-sweep { from { transform: translateX(-120%); } to { transform: translateX(420%); } }
-  @keyframes gdp-fold-shift { 0%, 40%, 100% { transform: scaleX(1); opacity: 1; } 20% { transform: scaleX(.94); opacity: .85; } }
-  @keyframes gdp-swatch-pulse { 0%, 7%, 14%, 100% { transform: scale(1); } 10% { transform: scale(1.3); } }
-  @keyframes gdp-ready-pop { 0%, 100% { transform: scale(1); } 2%, 6% { transform: scale(1.12); } 4% { transform: scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .gdp-showcase *, .gdp-showcase *::after { animation: none !important; } }
+  .ch-trace { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .ch-tail { transform-box: fill-box; transform-origin: right top; }
+  .creative-hero.is-live .ch-trace { animation: ch-draw 10s ease-in-out infinite; }
+  .creative-hero.is-live .ch-edit { animation: ch-edit 10s ease-in-out infinite; }
+  .creative-hero.is-live .ch-cursor { animation: ch-cursor 10s ease-in-out infinite; }
+  .creative-hero.is-live .ch-palette { animation: ch-palette 10s ease-in-out infinite; }
+  .creative-hero.is-live .ch-tail { animation: ch-tail 10s ease-in-out infinite; }
+  @keyframes ch-draw { 0%,100% {stroke-dashoffset:0} 12% {stroke-dashoffset:1} 48%,90% {stroke-dashoffset:0} }
+  @keyframes ch-edit { 0%,48%,100% {opacity:1} 65%,85% {opacity:.25} }
+  @keyframes ch-cursor { 0%,100% {transform:translate(0,0)} 12% {transform:translate(-198px,-200px)} 26% {transform:translate(-71px,-200px)} 48% {transform:translate(0,0)} 65%,80% {transform:translate(222px,-23px)} }
+  @keyframes ch-palette { 0%,55%,100% {transform:translateY(0)} 68% {transform:translateY(32px)} 80% {transform:translateY(64px)} 90% {transform:translateY(96px)} }
+  @keyframes ch-tail { 0%,55%,100% {transform:rotate(0)} 72% {transform:rotate(-7deg)} 85% {transform:rotate(3deg)} }
+  @media(prefers-reduced-motion:reduce) { .creative-hero * {animation:none!important} }
 </style>
 <script>
-  function initGraphicDesignPrintingShowcase() {
-    document.querySelectorAll<HTMLElement>('[data-gdp-showcase]:not([data-initialized])').forEach(el => {
+  function initCreativeHero() {
+    document.querySelectorAll<HTMLElement>('[data-creative-hero]:not([data-initialized])').forEach(el => {
       el.dataset.initialized = 'true';
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let visible = false;
       const sync = () => el.classList.toggle('is-live', visible && !motion.matches && !document.hidden);
-      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.15 });
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .15 });
       observer.observe(el);
       motion.addEventListener('change', sync);
       document.addEventListener('visibilitychange', sync);
-      document.addEventListener('astro:before-swap', () => {
-        observer.disconnect();
-        motion.removeEventListener('change', sync);
-        document.removeEventListener('visibilitychange', sync);
-        el.classList.remove('is-live');
-        delete el.dataset.initialized;
-      }, { once: true });
+      document.addEventListener('astro:before-swap', () => { observer.disconnect(); motion.removeEventListener('change', sync); document.removeEventListener('visibilitychange', sync); el.classList.remove('is-live'); delete el.dataset.initialized; }, {once:true});
     });
   }
-  initGraphicDesignPrintingShowcase();
-  document.addEventListener('astro:page-load', initGraphicDesignPrintingShowcase);
+  initCreativeHero();
+  document.addEventListener('astro:page-load', initCreativeHero);
 </script>
