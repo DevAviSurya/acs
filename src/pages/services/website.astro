@@ -117,25 +117,110 @@ const included = [
   },
 ];
 
-const techStack = [
-  { name: "Astro", slug: "astro", color: "#FF5D01" },
-  { name: "React", slug: "react", color: "#61DAFB" },
-  { name: "Next.js", slug: "nextdotjs", color: "#000000" },
-  { name: "Angular", slug: "angular", color: "#DD0031" },
-  { name: "TypeScript", slug: "typescript", color: "#3178C6" },
-  { name: "Tailwind CSS", slug: "tailwindcss", color: "#06B6D4" },
-  { name: "Node.js", slug: "nodedotjs", color: "#339933" },
-  { name: "PHP", slug: "php", color: "#777BB4" },
-  { name: "WordPress", slug: "wordpress", color: "#21759B" },
-  { name: "Shopify", slug: "shopify", color: "#7AB55C" },
-  { name: "Stripe", slug: "stripe", color: "#635BFF" },
-  { name: "PostgreSQL", slug: "postgresql", color: "#4169E1" },
-  { name: "MySQL", slug: "mysql", color: "#4479A1" },
+const techGroups = [
+  {
+    "title": "Websites & interfaces",
+    "description": "Fast, responsive experiences.",
+    "tools": [
+      {
+        "name": "Astro",
+        "slug": "astro",
+        "color": "#FF5D01"
+      },
+      {
+        "name": "React",
+        "slug": "react",
+        "color": "#087EA4"
+      },
+      {
+        "name": "Next.js",
+        "slug": "nextdotjs",
+        "color": "#000000"
+      },
+      {
+        "name": "Angular",
+        "slug": "angular",
+        "color": "#DD0031"
+      },
+      {
+        "name": "JavaScript",
+        "slug": "javascript",
+        "color": "#B89B00"
+      },
+      {
+        "name": "TypeScript",
+        "slug": "typescript",
+        "color": "#3178C6"
+      },
+      {
+        "name": "Tailwind CSS",
+        "slug": "tailwindcss",
+        "color": "#0891B2"
+      },
+      {
+        "name": "GSAP",
+        "slug": "gsap",
+        "color": "#538500"
+      }
+    ]
+  },
+  {
+    "title": "Applications & databases",
+    "description": "Business logic, integrations and data.",
+    "tools": [
+      {
+        "name": "Node.js",
+        "slug": "nodedotjs",
+        "color": "#339933"
+      },
+      {
+        "name": "Express.js",
+        "slug": "express",
+        "color": "#222222"
+      },
+      {
+        "name": "PHP",
+        "slug": "php",
+        "color": "#777BB4"
+      },
+      {
+        "name": "PostgreSQL",
+        "slug": "postgresql",
+        "color": "#4169E1"
+      },
+      {
+        "name": "MySQL",
+        "slug": "mysql",
+        "color": "#4479A1"
+      }
+    ]
+  },
+  {
+    "title": "Commerce & content",
+    "description": "Manage content, sell online and accept payments.",
+    "tools": [
+      {
+        "name": "WordPress",
+        "slug": "wordpress",
+        "color": "#21759B"
+      },
+      {
+        "name": "Shopify",
+        "slug": "shopify",
+        "color": "#598C24"
+      },
+      {
+        "name": "Stripe",
+        "slug": "stripe",
+        "color": "#635BFF"
+      }
+    ]
+  }
 ];
 
+// Pin the icon version to avoid unexpected changes from @latest.
 const logoUrl = (slug: string) =>
-  `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
-const techStackLoop = [...techStack, ...techStack];
+  `https://cdn.jsdelivr.net/npm/simple-icons@v14.15.0/icons/${slug}.svg`;
 
 const stages = [
   {
@@ -207,7 +292,7 @@ const faqs = [
 <BaseLayout title={service.title} description={service.summary}>
   <section class="bg-brand-bg py-12 sm:py-16">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
+      <div class="grid gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
         <div class="max-w-xl">
           <p
             class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading"
@@ -357,74 +442,38 @@ const faqs = [
     steps={stages}
   />
 
-  <section class="bg-brand-bg py-16 sm:py-20">
-    <div class="mx-auto px-6 mx-auto max-w-6xl px-6 lg:px-8">
-      <h2
-        class="text-center text-sm text-brand-muted font-semibold uppercase tracking-[0.2em] text-brand-muted"
-        data-reveal="up"
-      >
+  <section class="bg-brand-bg py-16 sm:py-20" aria-labelledby="technology-stack">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <h2 id="technology-stack" class="text-center text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">
         Technology stack
       </h2>
-      <p
-        class="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed"
-        data-reveal="up"
-      >
-        The tools behind every build — we pick what's right for the job rather
-        than forcing every project through the same stack.
+      <p class="mx-auto mt-4 max-w-2xl text-center text-3xl font-semibold tracking-tight text-brand-foreground" data-reveal="text">
+        The right technology for the right solution.
       </p>
-      <p class="sr-only">
-        Technologies we work with:{" "}
-        {techStack.map((tool) => tool.name).join(", ")}.
+      <p class="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-brand-muted" data-reveal="up">
+        From responsive websites to online stores and custom business applications, we choose tools based on your requirements, performance and long-term maintainability.
       </p>
-
-      <div class="relative mt-10 overflow-hidden" data-reveal="up">
-        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-bg to-transparent"></div>
-        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-bg to-transparent"></div>
-
-        <div
-          class="tech-marquee flex w-max items-center gap-10 py-2"
-          aria-hidden="true"
-        >
-          {techStackLoop.map((tool) => (
-            <div
-              class="group relative flex shrink-0 items-center justify-center"
-              title={tool.name}
-            >
-              <span
-                class="block h-8 w-8 shrink-0 bg-brand-muted transition-colors duration-200 group-hover:[background-color:var(--brand-color)]"
-                style={`--brand-color:${tool.color}; mask-image:url(${logoUrl(tool.slug)}); mask-repeat:no-repeat; mask-size:contain; mask-position:center; -webkit-mask-image:url(${logoUrl(tool.slug)}); -webkit-mask-repeat:no-repeat; -webkit-mask-size:contain; -webkit-mask-position:center;`}
-              ></span>
-              <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-brand-foreground px-2 py-1 text-xs font-medium text-brand-bg opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-                {tool.name}
-              </span>
+      <div class="mt-10 border-y border-brand-border/70" data-reveal="up">
+        {techGroups.map((group, index) => (
+          <div class:list={["grid gap-5 py-7 sm:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] sm:items-center sm:gap-8", index > 0 && "border-t border-brand-border/70"]}>
+            <div>
+              <h3 class="text-sm font-semibold text-brand-foreground">{group.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-brand-muted">{group.description}</p>
             </div>
-          ))}
-        </div>
+            <ul class="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-8">
+              {group.tools.map((tool) => (
+                <li class="tech-tool group flex min-w-0 flex-col items-center gap-2 text-center">
+                  <span aria-hidden="true" class="tech-logo block h-7 w-7 bg-brand-muted transition-colors duration-300 group-hover:[background-color:var(--tech-color)]" style={`--tech-color:${tool.color};mask-image:url(${logoUrl(tool.slug)});-webkit-mask-image:url(${logoUrl(tool.slug)});mask-size:contain;-webkit-mask-size:contain;mask-position:center;-webkit-mask-position:center;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;`}></span>
+                  <span class="text-[11px] leading-tight text-brand-muted transition-colors group-hover:text-brand-foreground">{tool.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
+      <p class="mt-5 text-center text-xs leading-relaxed text-brand-muted">Technology choices are tailored to each project, not a fixed package.</p>
     </div>
   </section>
-
-  <style>
-    .tech-marquee {
-      animation: tech-marquee-scroll 28s linear infinite;
-    }
-    .tech-marquee:hover {
-      animation-play-state: paused;
-    }
-    @keyframes tech-marquee-scroll {
-      from {
-        transform: translateX(-50%);
-      }
-      to {
-        transform: translateX(0%);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .tech-marquee {
-        animation: none;
-      }
-    }
-  </style>
 
   <section class="bg-brand-bg py-16 sm:py-20">
     <div class="mx-auto max-w-4xl px-6 lg:px-8">

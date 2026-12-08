@@ -1,0 +1,482 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LayoutTemplate from "@lucide/astro/icons/layout-template";
+import ShoppingCart from "@lucide/astro/icons/shopping-cart";
+import AppWindow from "@lucide/astro/icons/app-window";
+import Pencil from "@lucide/astro/icons/pencil";
+import Rocket from "@lucide/astro/icons/rocket";
+import MousePointerClick from "@lucide/astro/icons/mouse-pointer-click";
+import SearchCheck from "@lucide/astro/icons/search-check";
+import ChartLine from "@lucide/astro/icons/chart-line";
+import Cloud from "@lucide/astro/icons/cloud";
+import Smartphone from "@lucide/astro/icons/smartphone";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import KeyRound from "@lucide/astro/icons/key-round";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import Check from "@lucide/astro/icons/check";
+import ClipboardList from "@lucide/astro/icons/clipboard-list";
+import PenTool from "@lucide/astro/icons/pen-tool";
+import Code from "@lucide/astro/icons/code";
+import Send from "@lucide/astro/icons/send";
+import LifeBuoy from "@lucide/astro/icons/life-buoy";
+import PlanVisual from "../../components/services/flow-visuals/PlanVisual.astro";
+import DesignVisual from "../../components/services/flow-visuals/DesignVisual.astro";
+import BuildVisual from "../../components/services/flow-visuals/BuildVisual.astro";
+import LaunchVisual from "../../components/services/flow-visuals/LaunchVisual.astro";
+import SupportVisual from "../../components/services/flow-visuals/SupportVisual.astro";
+import ContactCta from "../../components/home/ContactCta.astro";
+import WebsiteHeroVisual from "../../components/services/WebsiteHeroVisual.astro";
+import ServiceFlowDiagram from "../../components/services/ServiceFlowDiagram.astro";
+import { allServices } from "../../data/services";
+
+const service = allServices.find((s) => s.slug === "website")!;
+const otherServices = allServices.filter((s) => s.slug !== "website");
+
+const proofPoints = [
+  "No templates",
+  "Mobile-first by default",
+  "SEO-ready foundations",
+  "Support after launch",
+];
+
+const capabilities = [
+  {
+    icon: LayoutTemplate,
+    title: "Custom websites & brand sites",
+    description:
+      "Marketing sites designed around your business and your customers, not a theme pulled off the shelf.",
+  },
+  {
+    icon: ShoppingCart,
+    title: "E-commerce & online stores",
+    description:
+      "Storefronts built to sell — product catalogues, checkout flows and payments that work the way you do business.",
+  },
+  {
+    icon: AppWindow,
+    title: "Web apps & client portals",
+    description:
+      "Dashboards, booking tools and member areas built for real workflows, not just pages that scroll.",
+  },
+  {
+    icon: Pencil,
+    title: "CMS & easy-edit platforms",
+    description:
+      "Sites your own team can update with confidence — no developer required for day-to-day changes.",
+  },
+  {
+    icon: Rocket,
+    title: "Landing & campaign pages",
+    description:
+      "Focused pages built fast for a single offer, launch or ad campaign, and built to convert.",
+  },
+  {
+    icon: MousePointerClick,
+    title: "UX, UI & conversion design",
+    description:
+      "Layouts shaped around how visitors actually decide, so attention turns into enquiries.",
+  },
+];
+
+const included = [
+  {
+    icon: SearchCheck,
+    title: "Search-ready foundations",
+    description:
+      "Technical SEO basics, structured data and clean markup from day one.",
+  },
+  {
+    icon: ChartLine,
+    title: "Analytics & tracking",
+    description:
+      "Visitor and conversion tracking wired in and verified before launch.",
+  },
+  {
+    icon: Cloud,
+    title: "Hosting & domain guidance",
+    description:
+      "Clear recommendations on hosting, domain and SSL, set up correctly.",
+  },
+  {
+    icon: Smartphone,
+    title: "Tested across devices",
+    description:
+      "Every breakpoint checked — phone, tablet and desktop — before it ships.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Launch-week warranty",
+    description:
+      "A support window right after launch to catch and fix anything that surfaces.",
+  },
+  {
+    icon: KeyRound,
+    title: "Full ownership, no lock-in",
+    description:
+      "Your code, your domain, your accounts. Work with us further, or take it elsewhere.",
+  },
+];
+
+const techStack = [
+  { name: "Astro", slug: "astro", color: "#FF5D01" },
+  { name: "React", slug: "react", color: "#61DAFB" },
+  { name: "Next.js", slug: "nextdotjs", color: "#000000" },
+  { name: "Angular", slug: "angular", color: "#DD0031" },
+  { name: "TypeScript", slug: "typescript", color: "#3178C6" },
+  { name: "Tailwind CSS", slug: "tailwindcss", color: "#06B6D4" },
+  { name: "Node.js", slug: "nodedotjs", color: "#339933" },
+  { name: "PHP", slug: "php", color: "#777BB4" },
+  { name: "WordPress", slug: "wordpress", color: "#21759B" },
+  { name: "Shopify", slug: "shopify", color: "#7AB55C" },
+  { name: "Stripe", slug: "stripe", color: "#635BFF" },
+  { name: "PostgreSQL", slug: "postgresql", color: "#4169E1" },
+  { name: "MySQL", slug: "mysql", color: "#4479A1" },
+];
+
+const logoUrl = (slug: string) =>
+  `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
+const techStackLoop = [...techStack, ...techStack];
+
+const stages = [
+  {
+    icon: ClipboardList,
+    visual: PlanVisual,
+    number: "01",
+    name: "Plan",
+    description:
+      "We start with your goals, audience and content before any design begins.",
+  },
+  {
+    icon: PenTool,
+    visual: DesignVisual,
+    number: "02",
+    name: "Design",
+    description:
+      "A visual direction that reflects your brand, built for clarity and conversion.",
+  },
+  {
+    icon: Code,
+    visual: BuildVisual,
+    number: "03",
+    name: "Build",
+    description:
+      "Clean, maintainable development — fast-loading, responsive, and built to last.",
+  },
+  {
+    icon: Send,
+    visual: LaunchVisual,
+    number: "04",
+    name: "Launch",
+    description:
+      "A confident launch, with testing across devices and a clear handover.",
+  },
+  {
+    icon: LifeBuoy,
+    visual: SupportVisual,
+    number: "05",
+    name: "Support",
+    description:
+      "We stay on after launch — monitoring, updates and improvements as you grow.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Why build custom instead of using a template builder?",
+    answer:
+      "A drag-and-drop builder can get a page online quickly, but it tends to look generic and gets harder to extend as you grow. A custom build is designed around how your business actually sells, and it stays yours to adapt.",
+  },
+  {
+    question: "How long does a typical project take?",
+    answer:
+      "It depends on scope — a focused marketing site moves faster than a store or a web app with integrations. After a short discovery conversation, you get a clear plan and timeline before any build work starts.",
+  },
+  {
+    question: "Who owns the site and code once it launches?",
+    answer:
+      "You do. Code, design files, domain and accounts are set up in your name from the start, so you are never locked into working with us to keep your own site running.",
+  },
+  {
+    question: "What happens after the site goes live?",
+    answer:
+      "We don't disappear after launch. A support window covers anything that needs fixing right away, and we're available afterwards for updates, monitoring and ongoing improvements.",
+  },
+];
+---
+
+<BaseLayout title={service.title} description={service.summary}>
+  <section class="bg-brand-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
+        <div class="max-w-xl">
+          <p
+            class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading"
+            data-reveal="up"
+          >
+            <a
+              href="/services"
+              class="text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground"
+            >
+              ← All services
+            </a>{" "}
+            / Website &amp; App Development
+          </p>
+
+          <h1
+            class="mt-3 text-3xl font-extralight tracking-[-0.02em] text-brand-foreground sm:text-4xl lg:text-5xl"
+            data-reveal="text"
+          >
+            Websites, stores and apps built around your business.
+          </h1>
+
+          <p
+            class="mt-6 max-w-xl text-sm leading-relaxed text-brand-muted"
+            data-reveal="up"
+          >
+            No templates, no shortcuts. We design and build the site your
+            customers decide on — fast to load, clear to navigate, and built to
+            turn visits into enquiries.
+          </p>
+
+          <ul class="mt-7 flex flex-col gap-2.5" data-reveal="stagger">
+            {service.points.map((point) => (
+              <li class="flex items-center gap-2.5 text-sm text-brand-foreground">
+                <Check
+                  class="h-4 w-4 shrink-0 text-brand-accent"
+                  aria-hidden="true"
+                  stroke-width={2}
+                />
+                {point}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3" data-reveal="up">
+            <a
+              href="/contact"
+              class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
+            >
+              Request a quote
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="/portfolio"
+              class="inline-flex items-center gap-1.5 rounded-full border border-brand-border px-6 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-surface"
+            >
+              See our work
+            </a>
+          </div>
+
+          <ul class="mt-8 flex flex-wrap gap-2" data-reveal="stagger">
+            {proofPoints.map((point) => (
+              <li class="rounded-full border border-brand-border/70 px-3.5 py-1.5 text-xs font-medium text-brand-muted">
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <WebsiteHeroVisual />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <h2
+        class="text-sm font-semibold uppercase tracking-[0.2em] text-center text-brand-muted"
+        data-reveal="up"
+      >
+        What we build
+      </h2>
+      <div
+        class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal="stagger"
+      >
+        {capabilities.map((capability) => (
+          <div class="rounded-2xl border border-brand-border/70 bg-brand-bg p-6">
+            <capability.icon
+              class="h-7 w-7 text-brand-accent"
+              aria-hidden="true"
+              stroke-width={1.5}
+            />
+            <h3 class="mt-4 text-lg font-semibold text-brand-foreground">
+              {capability.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              {capability.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-bg py-16 sm:py-20">
+    <div class="mx-auto px-6 mx-auto max-w-6xl px-6 lg:px-8 text-center">
+      <h2
+        class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center text-brand-muted"
+        data-reveal="up"
+      >
+        What's included
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-2xl text-center text-3xl font-semibold"
+        data-reveal="text"
+      >
+        Built custom. Owned by you. Supported after launch.
+      </p>
+      <div
+        class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal="stagger"
+      >
+        {included.map((item) => (
+          <div class="flex items-start gap-3 rounded-xl border border-brand-border/70 bg-brand-bg p-4">
+            <item.icon
+              class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent"
+              aria-hidden="true"
+              stroke-width={1.75}
+            />
+            <div>
+              <p class="text-sm font-semibold text-brand-foreground">
+                {item.title}
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-brand-muted">
+                {item.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceFlowDiagram
+    eyebrow="How we build it"
+    heading="From first idea to ongoing support."
+    steps={stages}
+  />
+
+  <section class="bg-brand-bg py-16 sm:py-20">
+    <div class="mx-auto px-6 mx-auto max-w-6xl px-6 lg:px-8">
+      <h2
+        class="text-center text-sm text-brand-muted font-semibold uppercase tracking-[0.2em] text-brand-muted"
+        data-reveal="up"
+      >
+        Technology stack
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed"
+        data-reveal="up"
+      >
+        The tools behind every build — we pick what's right for the job rather
+        than forcing every project through the same stack.
+      </p>
+      <p class="sr-only">
+        Technologies we work with:{" "}
+        {techStack.map((tool) => tool.name).join(", ")}.
+      </p>
+
+      <div class="relative mt-10 overflow-hidden" data-reveal="up">
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-bg to-transparent"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-bg to-transparent"></div>
+
+        <div
+          class="tech-marquee flex w-max items-center gap-10 py-2"
+          aria-hidden="true"
+        >
+          {techStackLoop.map((tool) => (
+            <div
+              class="group relative flex shrink-0 items-center justify-center"
+              title={tool.name}
+            >
+              <span
+                class="block h-8 w-8 shrink-0 bg-brand-muted transition-colors duration-200 group-hover:[background-color:var(--brand-color)]"
+                style={`--brand-color:${tool.color}; mask-image:url(${logoUrl(tool.slug)}); mask-repeat:no-repeat; mask-size:contain; mask-position:center; -webkit-mask-image:url(${logoUrl(tool.slug)}); -webkit-mask-repeat:no-repeat; -webkit-mask-size:contain; -webkit-mask-position:center;`}
+              ></span>
+              <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-brand-foreground px-2 py-1 text-xs font-medium text-brand-bg opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                {tool.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .tech-marquee {
+      animation: tech-marquee-scroll 28s linear infinite;
+    }
+    .tech-marquee:hover {
+      animation-play-state: paused;
+    }
+    @keyframes tech-marquee-scroll {
+      from {
+        transform: translateX(-50%);
+      }
+      to {
+        transform: translateX(0%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tech-marquee {
+        animation: none;
+      }
+    }
+  </style>
+
+  <section class="bg-brand-bg py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-6 lg:px-8">
+      <h2
+        class="text-sm font-semibold uppercase tracking-[0.2em] text-center text-brand-muted"
+        data-reveal="up"
+      >
+        Frequently asked questions
+      </h2>
+      <div
+        class="mt-8 flex flex-col divide-y divide-brand-border/70 border-b border-brand-border/70"
+        data-reveal="stagger"
+      >
+        {faqs.map((faq) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-brand-foreground">
+              {faq.question}
+              <ChevronDown
+                class="h-5 w-5 shrink-0 text-brand-muted transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+                stroke-width={1.75}
+              />
+            </summary>
+            <p class="mt-3 max-w-3xl text-sm leading-relaxed text-brand-muted">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- <section class="bg-brand-surface py-16 sm:py-20">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">Other services</h2>
+			<div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+				{otherServices.map((other) => (
+					<a
+						href={`/services/${other.slug}`}
+						class="group flex flex-col gap-3 rounded-2xl border border-brand-border/70 bg-brand-bg p-6 transition-colors hover:border-brand-foreground"
+					>
+						<other.icon class="h-5 w-5 text-brand-accent" aria-hidden="true" stroke-width={1.75} />
+						<span class="text-base font-semibold text-brand-foreground">{other.title}</span>
+						<span class="text-sm leading-relaxed text-brand-muted">{other.blurb}</span>
+						<span class="mt-auto inline-flex items-center gap-1 text-sm font-medium text-brand-foreground opacity-0 transition-opacity group-hover:opacity-100">
+							Learn more <span aria-hidden="true">→</span>
+						</span>
+					</a>
+				))}
+			</div>
+		</div>
+	</section> -->
+
+  <ContactCta />
+</BaseLayout>
