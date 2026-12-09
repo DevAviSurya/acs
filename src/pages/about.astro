@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCta from '../components/home/ContactCta.astro';
+
+const capabilities = [
+  { title: 'Build.', eyebrow: 'Technology', description: 'Digital experiences and business systems designed around the way you work.', items: ['Websites & custom applications', 'AI integration & automation'], href: '/services' },
+  { title: 'Grow.', eyebrow: 'Visibility', description: 'Help the right people discover your business, understand its value and take the next step.', items: ['SEO, AEO & GEO', 'Digital marketing'], href: '/services' },
+  { title: 'Express.', eyebrow: 'Brand experience', description: 'Create a consistent identity across digital channels and the things people hold in their hands.', items: ['Graphic design & printing', 'Corporate merchandising'], href: '/services' },
+];
+const principles = [
+  { title: 'Understand before we build.', description: 'Start with the business problem, the people affected and the outcome that matters. Technology follows purpose.' },
+  { title: 'Make quality tangible.', description: 'Care about the details that customers actually experience: usability, reliability, clarity and finish.' },
+  { title: 'Keep the conversation clear.', description: 'Discuss scope, trade-offs, costs and progress in plain language so decisions are easier to make.' },
+  { title: 'Own the outcome.', description: 'Coordinate the work, check what is delivered and agree on what happens after launch.' },
+  { title: 'Stay curious. Keep improving.', description: 'Explore better tools and methods, including AI, where they solve a real problem rather than add complexity.' },
+];
+const partners = [
+  { title: 'Small & growing businesses', text: 'Establish a credible presence, simplify everyday operations and build a foundation that can grow with you.' },
+  { title: 'Established organizations', text: 'Improve existing digital experiences, connect workflows and keep brand execution consistent across teams.' },
+  { title: 'Agencies & creative teams', text: 'Extend your delivery capacity with behind-the-scenes support for development, automation, design production and merchandise coordination.' },
+];
+const collaboration = [
+  { title: 'Your client stays yours.', text: 'We respect your client ownership and do not independently solicit clients introduced through your engagement.' },
+  { title: 'Your brand, your process.', text: 'White-label delivery is available by agreement. We work within your tools, standards and communication channels.' },
+  { title: 'Your project lead stays in charge.', text: 'We align with your project manager on scope, milestones, quality checks and escalation.' },
+  { title: 'Confidential by design.', text: 'We can work under agreed NDAs, access controls and confidentiality requirements.' },
+  { title: 'Capacity with accountability.', text: 'We confirm fit and availability before committing, and coordinate delivery and handover against the agreed scope.' },
+];
+const experience = [
+  { title: 'Hands-on technical work', text: 'An understanding of the detail, discipline and problem-solving behind day-to-day IT delivery.' },
+  { title: 'Operations & processes', text: 'A practical perspective on how technology, people, workflows and service quality connect.' },
+  { title: 'Management & delivery', text: 'An understanding of business priorities, team coordination, stakeholder expectations and accountability.' },
+];
+---
+
+<BaseLayout title="About Attribute Corporate Solutions" description="Meet Attribute Corporate Solutions, a Vancouver-based business bringing technology, AI, digital growth and brand experiences together with a focus on quality and accountability.">
+  <section aria-labelledby="about-heading" class="overflow-hidden bg-brand-bg py-16 sm:py-24 lg:py-28">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:px-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-muted">About Attribute · Vancouver, BC</p>
+        <h1 id="about-heading" class="mt-7 text-[clamp(2.8rem,6vw,5.8rem)] font-medium leading-[0.99] tracking-[-0.065em] text-brand-foreground">Good work.<br /> <span class="text-brand-muted">Made to matter.</span></h1>
+        <p class="mt-8 max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg">We bring technology, creativity and business thinking together to help organizations build better experiences, work more effectively and show up with confidence.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/contact" class="inline-flex items-center gap-3 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90">Let's talk <span aria-hidden="true">↗</span></a>
+          <a href="/services" class="inline-flex items-center gap-3 rounded-full border border-brand-border px-6 py-3 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-surface">Explore our capabilities <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="relative aspect-[5/4] w-full overflow-hidden rounded-[2rem] border border-brand-border/70 bg-[#f5f4f1]" aria-hidden="true">
+        <svg viewBox="0 0 560 448" class="absolute inset-0 h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><pattern id="about-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#27303c" stroke-opacity=".08"/></pattern><linearGradient id="about-plane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46515e"/><stop offset="1" stop-color="#27303c"/></linearGradient></defs>
+          <rect width="560" height="448" fill="url(#about-grid)"/>
+          <path d="M91 353 280 67 469 353" stroke="#27303c" stroke-opacity=".17" stroke-dasharray="5 7"/>
+          <path d="M117 339 280 92 443 339 394 339 280 165 166 339Z" fill="url(#about-plane)"/>
+          <path d="M280 92 305 129 166 339 117 339Z" fill="#53606d"/>
+          <path d="M166 339 280 165 394 339" stroke="#ffffff" stroke-opacity=".18"/>
+          <circle cx="280" cy="339" r="20" fill="#b08b57"/>
+          <path d="M280 40V66M72 339H108M452 339H488M280 371V401" stroke="#27303c" stroke-opacity=".25"/>
+          <text x="28" y="33" font-size="10" letter-spacing="2" fill="#6c7074">FORM / PURPOSE / QUALITY</text>
+          <text x="532" y="421" text-anchor="end" font-size="10" letter-spacing="2" fill="#6c7074">ATTRIBUTE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-heading" class="bg-brand-bg py-16 sm:py-24">
+    <div class="mx-auto grid max-w-7xl gap-8 border-t border-brand-border px-6 pt-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-8">
+      <div><p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Our story</p><h2 id="story-heading" class="mt-5 max-w-md text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl">Different disciplines. A shared purpose.</h2></div>
+      <div class="space-y-6 text-base leading-relaxed text-brand-muted sm:text-lg">
+        <p class="text-xl leading-snug tracking-tight text-brand-foreground sm:text-2xl">Businesses rarely need just a website, an automation or a campaign. They need these things to work together.</p>
+        <p>Attribute was created around that idea. We bring digital development, intelligent automation, marketing and brand execution into one connected offering, reducing the friction of coordinating separate providers.</p>
+        <p>Based in Vancouver, British Columbia, we approach each engagement with a practical business mindset: understand the need, choose the right solution and deliver work that is useful beyond the day it launches.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="founders-heading" class="bg-brand-bg py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-10 border-t border-brand-border pt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">The people behind Attribute</p>
+          <h2 id="founders-heading" class="mt-5 text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl">Built on experience.<br />Grounded in practice.</h2>
+          <div class="mt-9 grid grid-cols-2 gap-6 border-y border-brand-border py-6">
+            <div><p class="text-4xl font-medium tracking-tight text-brand-foreground sm:text-5xl">2</p><p class="mt-2 text-xs text-brand-muted">Engineering-educated founders</p></div>
+            <div><p class="text-4xl font-medium tracking-tight text-brand-foreground sm:text-5xl">15 years</p><p class="mt-2 text-xs text-brand-muted">IT industry experience</p></div>
+          </div>
+        </div>
+        <div class="space-y-5 text-base leading-relaxed text-brand-muted sm:text-lg">
+          <p class="text-xl leading-snug tracking-tight text-brand-foreground sm:text-2xl">We have experienced IT from the ground up — from hands-on technical roles to management responsibilities.</p>
+          <p>Attribute was founded by two IT professionals with engineering backgrounds and 15 years of experience across different industry domains. Our careers have taken us through the everyday realities of technical work, operational processes and management.</p>
+          <p>That journey gives us a perspective that connects the detail of implementation with the bigger picture of business delivery. We understand the people doing the work, the processes that keep it moving and the expectations of those accountable for the outcome.</p>
+          <p>We bring that understanding to Attribute: practical solutions, clear communication and a commitment to work that supports the business beyond launch.</p>
+        </div>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {experience.map(item => <article class="border-t border-brand-border pt-6"><span aria-hidden="true" class="block h-1.5 w-1.5 rounded-full bg-[#b08b57]"></span><h3 class="mt-4 text-lg font-medium tracking-tight text-brand-foreground">{item.title}</h3><p class="mt-3 text-sm leading-relaxed text-brand-muted">{item.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="meaning-heading" class="bg-brand-surface py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">What our name means</p>
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <h2 id="meaning-heading" aria-label="attribute" class="text-[clamp(3.4rem,10vw,8.5rem)] font-medium leading-[0.9] tracking-[-0.075em] text-brand-foreground">attr<span class="relative inline-block">ı<span aria-hidden="true" class="absolute left-1/2 top-[0.025em] h-[0.105em] w-[0.105em] -translate-x-1/2 rounded-full bg-[#b08b57]"></span></span>bute</h2>
+        <div class="border-l-2 border-[#b08b57] pl-6"><p class="text-xs uppercase tracking-[0.18em] text-brand-muted">A defining quality.</p><p class="mt-4 text-lg leading-relaxed text-brand-foreground">The qualities of our work should be visible in what we deliver — thoughtful design, dependable execution and attention to detail. Our name is a reminder of that standard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="capabilities-heading" class="bg-brand-bg py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Connected capabilities</p>
+      <h2 id="capabilities-heading" class="mt-5 max-w-3xl text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl">From the first idea to the finished experience.</h2>
+      <div class="mt-12 grid gap-8 lg:grid-cols-3 lg:gap-0">
+        {capabilities.map((item, i) => <article class:list={['group border-t border-brand-border pt-7 lg:px-8', i === 0 && 'lg:pl-0', i === 2 && 'lg:pr-0', i !== 0 && 'lg:border-l']}><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-brand-muted"><span>{item.eyebrow}</span></div><h3 class="mt-8 text-5xl font-medium tracking-[-0.06em] text-brand-foreground">{item.title}</h3><p class="mt-4 min-h-[4.5rem] text-sm leading-relaxed text-brand-muted">{item.description}</p><ul class="mt-6 divide-y divide-brand-border/70 border-y border-brand-border/70">{item.items.map(text => <li class="py-3 text-sm text-brand-foreground">{text}</li>)}</ul><a href={item.href} class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground hover:underline">Explore services <span aria-hidden="true">↗</span></a></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="principles-heading" class="bg-brand-bg py-16 sm:py-24">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
+      <div><p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Our principles</p><h2 id="principles-heading" class="mt-5 text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl">What guides<br />our work.</h2><p class="mt-5 max-w-sm text-sm leading-relaxed text-brand-muted">Not a list of abstract values. A set of expectations we aim to bring to every engagement.</p></div>
+      <div class="divide-y divide-brand-border border-y border-brand-border">{principles.map((item) => <article class="grid grid-cols-[0.5rem_1fr] gap-4 py-6 sm:gap-6"><span aria-hidden="true" class="mt-2 h-2 w-2 rounded-full bg-[#b08b57]"></span><div><h3 class="text-lg font-medium tracking-tight text-brand-foreground sm:text-xl">{item.title}</h3><p class="mt-2 text-sm leading-relaxed text-brand-muted">{item.description}</p></div></article>)}</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="partners-heading" class="bg-brand-surface py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Who we work with</p><h2 id="partners-heading" class="mt-5 max-w-3xl text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl">Built around your business, not ours.</h2>
+      <div class="mt-12 grid gap-8 md:grid-cols-3">{partners.map(item => <article class="border-t border-brand-border pt-6"><h3 class="mt-5 text-xl font-medium tracking-tight text-brand-foreground">{item.title}</h3><p class="mt-3 text-sm leading-relaxed text-brand-muted">{item.text}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="collaboration-heading" class="bg-brand-bg py-20 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20 lg:px-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Your delivery partner</p>
+        <h2 id="collaboration-heading" class="mt-5 text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl">Your clients. Your brand.<br /><span class="text-brand-muted">Our delivery support.</span></h2>
+        <p class="mt-6 text-lg leading-relaxed text-brand-foreground">When demand exceeds your team's capacity, you need experienced people who can contribute without disrupting the relationships you have built.</p>
+        <p class="mt-4 text-base leading-relaxed text-brand-muted">We partner with agencies and internal teams to provide design, engineering and delivery support behind the scenes. We can work under your brand, follow your established processes and coordinate with your project lead, so your team remains the trusted face of the engagement.</p>
+        <p class="mt-4 text-base leading-relaxed text-brand-muted">Whether you need help with overflow, a specialist capability or a project that needs additional momentum, our role is to strengthen your delivery — not compete for your client.</p>
+        <a href="/contact" class="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90">Discuss a partnership <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="divide-y divide-brand-border border-y border-brand-border">
+        {collaboration.map(item => <article class="flex items-start gap-4 py-5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="mt-0.5 h-5 w-5 shrink-0 text-[#b08b57]"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 class="text-base font-semibold text-brand-foreground">{item.title}</h3><p class="mt-2 text-sm leading-relaxed text-brand-muted">{item.text}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="evolve-heading" class="bg-brand-bg pb-20 sm:pb-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8"><div class="relative overflow-hidden rounded-3xl bg-[#27303c] px-7 py-12 text-white sm:px-12 sm:py-16 lg:px-16"><div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-40 h-[32rem] w-[32rem] rounded-full border border-white/10"></div><div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-28 h-[26rem] w-[26rem] rounded-full border border-white/10"></div><p class="relative text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Looking forward</p><h2 id="evolve-heading" class="relative mt-5 max-w-3xl text-3xl font-medium tracking-[-0.04em] sm:text-5xl">Human judgment.<br /><span class="text-[#d0b58e]">Better tools.</span></h2><p class="relative mt-6 max-w-xl text-base leading-relaxed text-white/75">Technology keeps changing. We explore AI and emerging tools to improve how work gets done, while keeping people responsible for decisions, quality and the experience we deliver.</p><a href="/services" class="relative mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white hover:underline">Discover our capabilities <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+  <ContactCta />
+</BaseLayout>

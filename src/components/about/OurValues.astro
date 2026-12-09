@@ -1,0 +1,54 @@
+---
+import Target from '@lucide/astro/icons/target';
+import Gem from '@lucide/astro/icons/gem';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+
+const values = [
+	{
+		icon: Target,
+		title: 'Accountability',
+		description: 'One team owns the outcome, end to end — no passing problems between vendors.',
+	},
+	{
+		icon: Gem,
+		title: 'Craft, not shortcuts',
+		description: 'Attention to detail across code, design, content and print, every time.',
+	},
+	{
+		icon: MessageCircle,
+		title: 'Clear communication',
+		description: 'Plain-language updates and honest timelines — no surprises along the way.',
+	},
+	{
+		icon: TrendingUp,
+		title: 'Built to scale with you',
+		description: 'Solutions designed to grow alongside your business, not hold it back.',
+	},
+];
+---
+
+<section class="bg-brand-bg py-20 sm:py-28">
+	<div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
+		<p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading" data-reveal="up">
+			What we stand for
+		</p>
+		<h2 class="mt-6 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl" data-reveal="text">
+			Principles that shape every engagement
+		</h2>
+
+		<div class="mt-14 grid gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
+			{values.map((value) => (
+				<div class="group flex flex-col items-center gap-4 text-center">
+					<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-brand-border bg-brand-bg text-brand-accent transition-colors duration-300 group-hover:border-brand-foreground group-hover:bg-brand-foreground group-hover:text-brand-bg">
+						<value.icon class="h-6 w-6" aria-hidden="true" stroke-width={1.5} />
+					</div>
+					<div>
+						<h3 class="text-lg font-semibold text-brand-foreground">{value.title}</h3>
+						<p class="mt-1.5 text-sm leading-relaxed text-brand-muted">{value.description}</p>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>

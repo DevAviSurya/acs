@@ -1,0 +1,30 @@
+---
+import { companyStats } from '../../data/stats';
+---
+
+<section class="bg-brand-surface py-16 sm:py-20">
+	<div class="mx-auto max-w-7xl px-6 lg:px-8">
+		<div
+			class="grid grid-cols-2 gap-px overflow-hidden bg-brand-border/70 sm:grid-cols-3 lg:grid-cols-6"
+			data-reveal="stagger"
+		>
+			{companyStats.map((stat) => (
+				<div class="flex flex-col items-center gap-1.5 bg-brand-bg px-1.5 py-6 text-center sm:gap-2 sm:px-3 sm:py-8">
+					<span class="text-[9px] font-semibold uppercase tracking-[0.1em] text-brand-accent sm:text-[10px] md:text-xs">
+						{stat.title}
+					</span>
+					<p class="text-2xl font-semibold tracking-tight text-brand-foreground sm:text-3xl md:text-4xl lg:text-5xl">
+						<span data-stat-value={stat.value}>{stat.value}</span>
+						{stat.suffix && <span class="text-[0.6em] align-top">{stat.suffix}</span>}
+					</p>
+					<p class="text-[9px] leading-snug text-brand-muted sm:text-[10px] md:text-xs">{stat.description}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<script>
+	import { initStatCounters } from '../../scripts/stat-counter';
+	initStatCounters();
+</script>

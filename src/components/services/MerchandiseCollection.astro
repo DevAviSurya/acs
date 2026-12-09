@@ -1,0 +1,255 @@
+---
+const groups = [
+  {
+    "name": "Apparel & wearables",
+    "tabs": [
+      {
+        "name": "Polos & t-shirts",
+        "products": [
+          {
+            "name": "Classic T-shirt",
+            "id": "t-shirt",
+            "branding": "Screen printing · Heat transfer"
+          },
+          {
+            "name": "Classic polo",
+            "id": "polo",
+            "branding": "Embroidery · Print"
+          },
+          {
+            "name": "Performance tee",
+            "id": "performance-tee",
+            "branding": "Heat transfer · Print"
+          },
+          {
+            "name": "Long-sleeve tee",
+            "id": "long-sleeve",
+            "branding": "Screen printing"
+          }
+        ]
+      },
+      {
+        "name": "Outerwear & fleece",
+        "products": [
+          {
+            "name": "Pullover hoodie",
+            "id": "hoodie",
+            "branding": "Embroidery · Print"
+          },
+          {
+            "name": "Quarter-zip fleece",
+            "id": "quarter-zip",
+            "branding": "Embroidery"
+          },
+          {
+            "name": "Softshell jacket",
+            "id": "jacket",
+            "branding": "Embroidery · Heat transfer"
+          },
+          {
+            "name": "Insulated vest",
+            "id": "vest",
+            "branding": "Embroidery"
+          }
+        ]
+      },
+      {
+        "name": "Bags & totes",
+        "products": [
+          {
+            "name": "Commuter backpack",
+            "id": "backpack",
+            "branding": "Embroidery · Patch"
+          },
+          {
+            "name": "Laptop bag",
+            "id": "laptop-bag",
+            "branding": "Embroidery · Print"
+          },
+          {
+            "name": "Canvas tote",
+            "id": "tote",
+            "branding": "Screen printing"
+          },
+          {
+            "name": "Travel duffel",
+            "id": "duffel",
+            "branding": "Embroidery · Print"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Drinkware & office gifts",
+    "tabs": [
+      {
+        "name": "Mugs & tumblers",
+        "products": [
+          {
+            "name": "Ceramic mug",
+            "id": "mug",
+            "branding": "Custom printing"
+          },
+          {
+            "name": "Travel mug",
+            "id": "travel-mug",
+            "branding": "Print · Engraving"
+          },
+          {
+            "name": "Insulated tumbler",
+            "id": "tumbler",
+            "branding": "Laser engraving"
+          },
+          {
+            "name": "Handled tumbler",
+            "id": "handled-tumbler",
+            "branding": "Print · Engraving"
+          }
+        ]
+      },
+      {
+        "name": "Bottles & flasks",
+        "products": [
+          {
+            "name": "Insulated bottle",
+            "id": "bottle",
+            "branding": "Laser engraving"
+          },
+          {
+            "name": "Sports bottle",
+            "id": "sports-bottle",
+            "branding": "Custom printing"
+          },
+          {
+            "name": "Vacuum flask",
+            "id": "flask",
+            "branding": "Laser engraving"
+          },
+          {
+            "name": "Glass bottle",
+            "id": "glass-bottle",
+            "branding": "Custom printing"
+          }
+        ]
+      },
+      {
+        "name": "Notebooks & journals",
+        "products": [
+          {
+            "name": "Hardcover notebook",
+            "id": "notebook",
+            "branding": "Print · Debossing"
+          },
+          {
+            "name": "Spiral notebook",
+            "id": "spiral",
+            "branding": "Custom printing"
+          },
+          {
+            "name": "Executive journal",
+            "id": "journal",
+            "branding": "Debossing"
+          },
+          {
+            "name": "Cork notebook",
+            "id": "cork",
+            "branding": "Custom printing"
+          }
+        ]
+      },
+      {
+        "name": "Tech & everyday accessories",
+        "products": [
+          {
+            "name": "Wireless charger",
+            "id": "charger",
+            "branding": "Custom printing"
+          },
+          {
+            "name": "Power bank",
+            "id": "power-bank",
+            "branding": "Print · Engraving"
+          },
+          {
+            "name": "Executive pen",
+            "id": "pen",
+            "branding": "Laser engraving"
+          },
+          {
+            "name": "Desk mat",
+            "id": "desk-mat",
+            "branding": "Print · Debossing"
+          }
+        ]
+      }
+    ]
+  }
+];
+---
+<merchandise-showroom class="block bg-brand-bg py-16 sm:py-20">
+  <section class="mx-auto max-w-6xl px-6 lg:px-8" aria-label="Merchandise capabilities">
+    <header class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Merchandise capabilities</p>
+      <h2 class="mt-4 text-3xl font-medium tracking-tight text-brand-foreground sm:text-4xl">Products made for your brand.</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-brand-muted">Explore merchandise for your people, brand and occasion. Colours, sizes and finishes are confirmed during sourcing.</p>
+    </header>
+    <div class="mt-9 flex flex-wrap justify-center gap-2" role="group" aria-label="Product groups">
+      {groups.map((group,g) => <button type="button" data-group={g} aria-pressed={g===0?'true':'false'} class="rounded-full border border-brand-border px-5 py-3 text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground aria-pressed:bg-brand-foreground aria-pressed:text-brand-bg">{group.name}</button>)}
+    </div>
+    {groups.map((group,g) => <div data-group-panel={g} hidden={g!==0}>
+      <div class="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 border-b border-brand-border" role="group" aria-label={group.name+' categories'}>
+        {group.tabs.map((tab,t) => <button type="button" data-tab={t} aria-pressed={t===0?'true':'false'} class="border-b-2 border-transparent px-1 py-3 text-sm text-brand-muted transition-colors hover:text-brand-foreground aria-pressed:border-brand-accent aria-pressed:text-brand-foreground">{tab.name}</button>)}
+      </div>
+      {group.tabs.map((tab,t) => <div data-tab-panel={t} hidden={t!==0}>
+        <div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+          {tab.products.map(product => <article class="group min-w-0">
+            <div class="relative aspect-square overflow-hidden rounded-xl bg-[#f5f4f2]">
+              <img src={`/images/merchandise/${product.id}.webp`} alt={product.name} width="800" height="800" loading={g===0&&t===0?'eager':'lazy'} decoding="async" class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none" data-product-photo />
+              <div hidden data-photo-fallback class="absolute inset-0 grid place-items-center p-4 text-center text-xs text-brand-muted">Product photography pending</div>
+            </div>
+            <h3 class="mt-4 text-sm font-semibold text-brand-foreground sm:text-base">{product.name}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-brand-muted">{product.branding}</p>
+            <a href={`/contact?product=${encodeURIComponent(product.name)}`} class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand-foreground underline-offset-4 hover:underline">Enquire <span aria-hidden="true">↗</span></a>
+          </article>)}
+        </div>
+      </div>)}
+    </div>)}
+    <p class="mt-6 text-xs text-brand-muted" aria-live="polite" data-status>Showing 4 product types</p>
+    <div class="mt-8 flex flex-col gap-4 border-y border-brand-border py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div><h3 class="text-lg font-semibold text-brand-foreground">Your products. Your identity.</h3><p class="mt-1 text-sm text-brand-muted">We coordinate decoration, kitting and delivery around your requirements.</p></div>
+      <a href="/contact" class="inline-flex w-fit rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground">Request a quote ↗</a>
+    </div>
+  </section>
+</merchandise-showroom>
+<script>
+  class MerchandiseShowroom extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      const groups = [...this.querySelectorAll<HTMLButtonElement>('[data-group]')];
+      const panels = [...this.querySelectorAll<HTMLElement>('[data-group-panel]')];
+      const status = this.querySelector<HTMLElement>('[data-status]');
+      const activateTab = (panel: HTMLElement, index: number) => {
+        panel.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+        panel.querySelectorAll<HTMLElement>('[data-tab-panel]').forEach((item,i)=>{item.hidden=i!==index;});
+        const active=panel.querySelector<HTMLElement>(`[data-tab-panel="${index}"]`);
+        if(status && active) status.textContent=`Showing ${active.querySelectorAll('article').length} product types`;
+      };
+      groups.forEach((button,index)=>button.addEventListener('click',()=>{
+        groups.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+        panels.forEach((panel,i)=>panel.hidden=i!==index);
+        activateTab(panels[index],0);
+      }));
+      panels.forEach(panel=>panel.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((button,index)=>button.addEventListener('click',()=>activateTab(panel,index))));
+      this.querySelectorAll<HTMLImageElement>('[data-product-photo]').forEach(img=>{
+        const fail=()=>{img.hidden=true; const fallback=img.parentElement?.querySelector<HTMLElement>('[data-photo-fallback]'); if(fallback) fallback.hidden=false;};
+        img.addEventListener('error',fail); if(img.complete && !img.naturalWidth) fail();
+      });
+    }
+  }
+  if (!customElements.get('merchandise-showroom')) customElements.define('merchandise-showroom', MerchandiseShowroom);
+</script>
+<style>
+  [hidden] { display: none !important; }
+</style>

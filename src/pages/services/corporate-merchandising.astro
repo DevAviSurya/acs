@@ -1,4 +1,5 @@
 ---
+import MerchandiseCollection from '../../components/services/MerchandiseCollection.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Shirt from '@lucide/astro/icons/shirt';
 import Gift from '@lucide/astro/icons/gift';
@@ -10,18 +11,6 @@ import Users from '@lucide/astro/icons/users';
 import BadgeCheck from '@lucide/astro/icons/badge-check';
 import ClipboardCheck from '@lucide/astro/icons/clipboard-check';
 import Truck from '@lucide/astro/icons/truck';
-import ShoppingBag from '@lucide/astro/icons/shopping-bag';
-import Backpack from '@lucide/astro/icons/backpack';
-import Glasses from '@lucide/astro/icons/glasses';
-import CupSoda from '@lucide/astro/icons/cup-soda';
-import BottleWine from '@lucide/astro/icons/bottle-wine';
-import Notebook from '@lucide/astro/icons/notebook';
-import Watch from '@lucide/astro/icons/watch';
-import PenTool from '@lucide/astro/icons/pen-tool';
-import Stamp from '@lucide/astro/icons/stamp';
-import Zap from '@lucide/astro/icons/zap';
-import Flame from '@lucide/astro/icons/flame';
-import PackageCheck from '@lucide/astro/icons/package-check';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Check from '@lucide/astro/icons/check';
 import ContactCta from '../../components/home/ContactCta.astro';
@@ -76,49 +65,6 @@ const included = [
 	{ icon: Warehouse, title: 'Inventory management', description: 'Stock held and tracked on your behalf, so reordering is a message, not a new project.' },
 	{ icon: Truck, title: 'Delivery & logistics', description: 'Bulk delivery, drop-shipping or event-site delivery, coordinated from a single order.' },
 	{ icon: Users, title: 'Dedicated account support', description: 'One team managing suppliers, timelines and reorders, start to finish.' },
-];
-
-const merchCapabilities = [
-	{
-		title: 'Apparel & wearables',
-		description: 'Decorated consistently across sizes, colours and styles.',
-		items: [
-			{ name: 'Polos & t-shirts', icon: Shirt },
-			{ name: 'Outerwear & fleece', icon: Backpack },
-			{ name: 'Bags & totes', icon: ShoppingBag },
-			{ name: 'Eyewear & accessories', icon: Glasses },
-		],
-	},
-	{
-		title: 'Drinkware & office gifts',
-		description: 'Everyday items that keep the brand in hand and on the desk.',
-		items: [
-			{ name: 'Mugs & tumblers', icon: CupSoda },
-			{ name: 'Bottles & flasks', icon: BottleWine },
-			{ name: 'Notebooks & journals', icon: Notebook },
-			{ name: 'Tech & everyday accessories', icon: Watch },
-		],
-	},
-	{
-		title: 'Decoration methods',
-		description: 'Matched to the product, material and finish the job needs.',
-		items: [
-			{ name: 'Embroidery', icon: PenTool },
-			{ name: 'Screen printing', icon: Stamp },
-			{ name: 'Laser engraving', icon: Zap },
-			{ name: 'Heat transfer & vinyl', icon: Flame },
-		],
-	},
-	{
-		title: 'Fulfilment & kitting',
-		description: 'The logistics behind the scenes that get a bulk order delivered complete.',
-		items: [
-			{ name: 'Warehousing', icon: Warehouse },
-			{ name: 'Pick & pack', icon: PackageCheck },
-			{ name: 'Kitting & bundles', icon: Boxes },
-			{ name: 'Shipping & tracking', icon: Truck },
-		],
-	},
 ];
 
 const faqs = [
@@ -248,33 +194,7 @@ const faqs = [
 
 	<CorporateMerchandisingProcess />
 
-	<section class="bg-brand-bg py-16 sm:py-20">
-		<div class="mx-auto max-w-6xl px-6 lg:px-8">
-			<header class="text-center" data-reveal="up">
-				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Merchandise capabilities</p>
-				<h2 class="mt-4 text-3xl font-medium tracking-tight text-brand-foreground sm:text-4xl">The right product, decoration and fulfilment.</h2>
-				<p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-brand-muted">From a single onboarding kit to a company-wide apparel rollout, we match the product, decoration method and fulfilment to what the order actually needs.</p>
-			</header>
-			<div class="mt-10 divide-y divide-brand-border/70 border-y border-brand-border/70">
-				{merchCapabilities.map((group) => (
-					<div class="grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center" data-reveal="up">
-						<div>
-							<h3 class="text-base font-semibold text-brand-foreground">{group.title}</h3>
-							<p class="mt-2 text-sm leading-relaxed text-brand-muted">{group.description}</p>
-						</div>
-						<ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4" role="list">
-							{group.items.map((item) => (
-								<li class="flex min-w-0 flex-col items-center gap-2.5 text-center">
-									<item.icon class="h-7 w-7 text-brand-accent" aria-hidden="true" stroke-width={1.5} />
-									<span class="max-w-full text-xs font-medium leading-snug text-brand-muted">{item.name}</span>
-								</li>
-							))}
-						</ul>
-					</div>
-				))}
-			</div>
-		</div>
-	</section>
+	<MerchandiseCollection />
 
 	<section class="bg-brand-bg py-16 sm:py-20">
 		<div class="mx-auto max-w-4xl px-6 lg:px-8">

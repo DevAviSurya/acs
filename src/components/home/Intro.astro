@@ -1,16 +1,7 @@
 ---
-import { serviceCategories, allServices } from '../../data/services';
-import { industries } from '../../data/industries';
+import { allServices } from '../../data/services';
+import { companyStats } from '../../data/stats';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-
-const stats: { value: number; suffix?: string; title: string; description: string }[] = [
-	{ value: 10, suffix: '+', title: 'Clients', description: 'Clients served' },
-	{ value: 20, suffix: '+', title: 'Projects', description: 'Projects delivered' },
-	{ value: industries.length, title: 'Verticals', description: 'Industry verticals' },
-	{ value: allServices.length, title: 'Disciplines', description: 'Disciplines under one roof' },
-	{ value: serviceCategories.length, title: 'Solutions', description: 'Connected solution groups' },
-	{ value: 1, title: 'Contact', description: 'Point of contact, start to finish' },
-];
 ---
 
 <section class="bg-brand-bg py-20 sm:py-28">
@@ -61,7 +52,7 @@ const stats: { value: number; suffix?: string; title: string; description: strin
 			class="mt-16 grid grid-cols-6 gap-px overflow-hidden bg-brand-border/70"
 			data-reveal="stagger"
 		>
-			{stats.map((stat) => (
+			{companyStats.map((stat) => (
 				<div class="flex flex-col items-center gap-1.5 bg-brand-bg px-1.5 py-6 text-center transition-colors duration-300 sm:gap-2 sm:px-3 sm:py-8">
 					<span class="text-[9px] font-semibold uppercase tracking-[0.1em] text-brand-accent sm:text-[10px] md:text-xs">
 						{stat.title}
@@ -78,35 +69,6 @@ const stats: { value: number; suffix?: string; title: string; description: strin
 </section>
 
 <script>
-	const statEls = document.querySelectorAll<HTMLElement>('[data-stat-value]');
-	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	const animateValue = (el: HTMLElement, target: number) => {
-		const duration = 900;
-		const startTime = performance.now();
-		const tick = (now: number) => {
-			const t = Math.min(1, (now - startTime) / duration);
-			const eased = 1 - (1 - t) ** 3;
-			el.textContent = Math.round(target * eased).toLocaleString('en-US');
-			if (t < 1) window.requestAnimationFrame(tick);
-		};
-		window.requestAnimationFrame(tick);
-	};
-
-	if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (!entry.isIntersecting) continue;
-					const el = entry.target as HTMLElement;
-					const target = Number(el.dataset.statValue ?? el.textContent ?? '0');
-					el.textContent = '0';
-					animateValue(el, target);
-					observer.unobserve(el);
-				}
-			},
-			{ threshold: 0.4 },
-		);
-		for (const el of statEls) observer.observe(el);
-	}
+	import { initStatCounters } from '../../scripts/stat-counter';
+	initStatCounters();
 </script>
