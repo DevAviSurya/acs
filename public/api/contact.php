@@ -66,6 +66,8 @@ $firstName = trim((string) ($_POST['firstName'] ?? ''));
 $lastName = trim((string) ($_POST['lastName'] ?? ''));
 $company = trim((string) ($_POST['company'] ?? ''));
 $email = trim((string) ($_POST['email'] ?? ''));
+$phone = trim((string) ($_POST['phone'] ?? ''));
+$interest = trim((string) ($_POST['interest'] ?? ''));
 $projectMessage = trim((string) ($_POST['message'] ?? ''));
 $honeypot = trim((string) ($_POST['contact_hp'] ?? ''));
 $startedAt = (string) ($_POST['started_at'] ?? '');
@@ -94,12 +96,24 @@ if ($lastName === '' || mb_strlen($lastName) > 120) {
 	$errors['lastName'] = 'Enter your last name.';
 }
 
-if ($company === '' || mb_strlen($company) > 160) {
-	$errors['company'] = 'Enter your company name.';
+// Company is optional on the dedicated contact page's fuller form, but
+// ContactCta.astro's compact form still always sends a non-empty value.
+if ($company !== '' && mb_strlen($company) > 160) {
+	$errors['company'] = 'That company name is too long.';
 }
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 	$errors['email'] = 'Enter a valid email address.';
+}
+
+// Phone and interest are both optional, new fields used only by the
+// dedicated contact page's form — just sanity-check length when present.
+if ($phone !== '' && mb_strlen($phone) > 40) {
+	$errors['phone'] = 'That phone number is too long.';
+}
+
+if ($interest !== '' && mb_strlen($interest) > 160) {
+	$errors['interest'] = 'That selection is too long.';
 }
 
 if ($projectMessage === '' || mb_strlen($projectMessage) > 5000) {
@@ -118,9 +132,17 @@ $headerSafeLastName = str_replace(["\r", "\n"], '', $lastName);
 
 $subject = 'New enquiry from ' . $headerSafeFirstName . ' ' . $headerSafeLastName;
 $body = "Name: {$firstName} {$lastName}\n"
-	. "Company: {$company}\n"
-	. "Email: {$email}\n"
-	. "Page: {$page}\n\n"
+	. "Email: {$email}\n";
+if ($company !== '') {
+	$body .= "Company: {$company}\n";
+}
+if ($phone !== '') {
+	$body .= "Phone: {$phone}\n";
+}
+if ($interest !== '') {
+	$body .= "Interested in: {$interest}\n";
+}
+$body .= "Page: {$page}\n\n"
 	. "Message:\n{$projectMessage}\n";
 
 $headers = [

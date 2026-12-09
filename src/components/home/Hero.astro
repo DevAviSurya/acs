@@ -12,7 +12,7 @@ interface Props {
 	startProjectHref?: string;
 }
 
-const { startProjectHref = '/contact' } = Astro.props;
+const { startProjectHref = '/connect' } = Astro.props;
 
 // Built here at build time, where importing allServices (and the Lucide icon
 // components it carries) is free — only this plain, serializable summary
@@ -91,7 +91,7 @@ const examplePrompts = [
 		<div class="hero-service-choices" data-service-choices hidden>
 			<p class="hero-service-choices-label">Which service fits best?</p>
 			<div class="hero-service-choices-list" data-service-choices-list></div>
-			<a href="/contact" class="hero-service-choices-contact">Not sure? Talk to us →</a>
+			<a href="/connect" class="hero-service-choices-contact">Not sure? Talk to us →</a>
 		</div>
 	</div>
 
@@ -764,7 +764,7 @@ const examplePrompts = [
 	};
 
 	const goToContact = (value: string) => {
-		window.location.href = value ? `/contact?brief=${encodeURIComponent(value)}` : '/contact';
+		window.location.href = value ? `/connect?brief=${encodeURIComponent(value)}` : '/connect';
 	};
 
 	form?.addEventListener('submit', (event) => {

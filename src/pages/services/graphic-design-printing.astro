@@ -177,7 +177,7 @@ const faqs = [
 
 					<div class="mt-8 flex flex-wrap gap-3" data-reveal="up">
 						<a
-							href="/contact"
+							href="/connect"
 							class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
 						>
 							Request a quote
@@ -221,20 +221,15 @@ const faqs = [
 	</section>
 
 	<section class="bg-brand-bg py-16 sm:py-20">
-		<div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
+		<div class="mx-auto max-w-6xl px-6 lg:px-8">
+			<h2 class="text-sm  mt-4 font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What's included</h2>
 			<p
-				class="mx-auto max-w-3xl text-3xl font-semibold tracking-[-0.01em] text-brand-foreground sm:text-4xl"
+				class="mx-auto mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.01em] text-brand-foreground sm:text-4xl text-center"
 				data-reveal="text"
 			>
 				Consistent branding. Premium production. Every touchpoint covered.
 			</p>
-		</div>
-	</section>
-
-	<section class="bg-brand-bg py-16 sm:py-20">
-		<div class="mx-auto max-w-6xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What's included</h2>
-			<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+			<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
 				{included.map((item) => (
 					<div class="flex items-start gap-3 rounded-xl border border-brand-border/70 bg-brand-bg p-4">
 						<item.icon class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={1.75} />

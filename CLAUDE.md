@@ -20,6 +20,8 @@ and generate qualified business inquiries.
 - Astro with TypeScript
 - Tailwind CSS v4
 - GSAP for advanced animations
+- Three.js for 3D rendering
+- Lenis for smooth scrolling
 - HTML5 video backgrounds
 - Lucide icons
 - Static site generation
@@ -59,7 +61,7 @@ Design principles:
 - Responsive, mobile-first layouts
 
 Brand colours (provisional):
-- use color theme used by  websites manus.im and https://claude.com/product/claude-code
+- Use a color theme similar to manus.im and elevenlabs.io.
 
 ## Homepage Sections
 1. Header and navigation
@@ -133,9 +135,7 @@ Hosting: GoDaddy cPanel
 9. Report errors instead of hiding them.
 10. Do not deploy or modify production without approval.
 
-
 ## 3D Rendering and Animation Standards
-
 - Use Three.js for 3D rendering, realistic materials, lighting and camera management.
 - Use GSAP for animation sequencing and transformations.
 - Use GSAP ScrollTrigger for scroll-driven animations, viewport pinning and release.

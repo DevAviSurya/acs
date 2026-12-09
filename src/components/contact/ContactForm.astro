@@ -1,0 +1,300 @@
+---
+import { siteConfig } from '../../config/site';
+import { allServices } from '../../data/services';
+
+const interestOptions = [...allServices.map((service) => ({ value: service.slug, label: service.title })), { value: 'not-sure', label: 'Not sure yet' }];
+---
+
+<div class="rounded-3xl border border-brand-border bg-brand-bg p-8 sm:p-10" data-reveal="up">
+	<form class="contact-page-form" data-contact-page-form action={siteConfig.contact.endpoint} method="POST">
+		<script is:inline>
+			document.currentScript?.closest('[data-contact-page-form]')?.setAttribute('data-js', 'true');
+		</script>
+
+		<div class="sr-only" aria-hidden="true">
+			<label for="contact-page-hp">Leave this field blank</label>
+			<input id="contact-page-hp" type="text" name="contact_hp" tabindex="-1" autocomplete="off" />
+		</div>
+		<input type="hidden" name="started_at" data-contact-page-started-at value="" />
+		<input type="hidden" name="page" data-contact-page-page value="" />
+
+		<div class="contact-page-success hidden flex-col items-start gap-2" data-contact-page-success>
+			<p class="text-lg font-medium text-brand-foreground">Thanks — we've got your message and will be in touch shortly.</p>
+			<p class="text-sm text-brand-muted">We typically reply within 1 business day.</p>
+		</div>
+
+		<div class="contact-page-fields flex flex-col gap-5" data-contact-page-fields>
+			<div class="grid gap-5 sm:grid-cols-2">
+				<div>
+					<label for="contact-page-first-name" class="text-sm font-medium text-brand-foreground">First name</label>
+					<input
+						id="contact-page-first-name"
+						name="firstName"
+						type="text"
+						autocomplete="given-name"
+						required
+						aria-describedby="contact-page-firstName-error"
+						class="contact-page-field mt-2 w-full rounded-xl border border-brand-border bg-brand-bg px-4 py-2.5 text-sm text-brand-foreground focus:border-brand-foreground focus:outline-none"
+					/>
+					<p class="contact-page-error mt-1.5 text-xs font-medium text-red-600" id="contact-page-firstName-error" hidden></p>
+				</div>
+				<div>
+					<label for="contact-page-last-name" class="text-sm font-medium text-brand-foreground">Last name</label>
+					<input
+						id="contact-page-last-name"
+						name="lastName"
+						type="text"
+						autocomplete="family-name"
+						required
+						aria-describedby="contact-page-lastName-error"
+						class="contact-page-field mt-2 w-full rounded-xl border border-brand-border bg-brand-bg px-4 py-2.5 text-sm text-brand-foreground focus:border-brand-foreground focus:outline-none"
+					/>
+					<p class="contact-page-error mt-1.5 text-xs font-medium text-red-600" id="contact-page-lastName-error" hidden></p>
+				</div>
+			</div>
+
+			<div class="grid gap-5 sm:grid-cols-2">
+				<div>
+					<label for="contact-page-email" class="text-sm font-medium text-brand-foreground">Email</label>
+					<input
+						id="contact-page-email"
+						name="email"
+						type="email"
+						autocomplete="email"
+						required
+						aria-describedby="contact-page-email-error"
+						class="contact-page-field mt-2 w-full rounded-xl border border-brand-border bg-brand-bg px-4 py-2.5 text-sm text-brand-foreground focus:border-brand-foreground focus:outline-none"
+					/>
+					<p class="contact-page-error mt-1.5 text-xs font-medium text-red-600" id="contact-page-email-error" hidden></p>
+				</div>
+				<div>
+					<label for="contact-page-phone" class="text-sm font-medium text-brand-foreground">Phone <span class="text-brand-muted">(optional)</span></label>
+					<input
+						id="contact-page-phone"
+						name="phone"
+						type="tel"
+						autocomplete="tel"
+						aria-describedby="contact-page-phone-error"
+						class="contact-page-field mt-2 w-full rounded-xl border border-brand-border bg-brand-bg px-4 py-2.5 text-sm text-brand-foreground focus:border-brand-foreground focus:outline-none"
+					/>
+					<p class="contact-page-error mt-1.5 text-xs font-medium text-red-600" id="contact-page-phone-error" hidden></p>
+				</div>
+			</div>
+
+			<div>
+				<label for="contact-page-company" class="text-sm font-medium text-brand-foreground">Company <span class="text-brand-muted">(optional)</span></label>
+				<input
+					id="contact-page-company"
+					name="company"
+					type="text"
+					autocomplete="organization"
+					aria-describedby="contact-page-company-error"
+					class="contact-page-field mt-2 w-full rounded-xl border border-brand-border bg-brand-bg px-4 py-2.5 text-sm text-brand-foreground focus:border-brand-foreground focus:outline-none"
+				/>
+				<p class="contact-page-error mt-1.5 text-xs font-medium text-red-600" id="contact-page-company-error" hidden></p>
+			</div>
+
+			<fieldset>
+				<legend class="text-sm font-medium text-brand-foreground">I'm interested in <span class="text-brand-muted">(optional)</span></legend>
+				<div class="mt-3 flex flex-wrap gap-2">
+					{
+						interestOptions.map((option) => (
+							<div>
+								<input
+									type="radio"
+									name="interest"
+									id={`contact-page-interest-${option.value}`}
+									value={option.value}
+									class="peer sr-only"
+								/>
+								<label
+									for={`contact-page-interest-${option.value}`}
+									class="cursor-pointer rounded-full border border-brand-border px-4 py-2 text-sm text-brand-foreground transition-colors peer-checked:border-brand-accent peer-checked:bg-brand-accent peer-checked:text-brand-accent-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-brand-foreground/40"
+								>
+									{option.label}
+								</label>
+							</div>
+						))
+					}
+				</div>
+			</fieldset>
+
+			<div>
+				<div class="flex items-baseline justify-between">
+					<label for="contact-page-message" class="text-sm font-medium text-brand-foreground">Message</label>
+					<span class="text-xs text-brand-muted" data-contact-page-counter>0 / 500</span>
+				</div>
+				<textarea
+					id="contact-page-message"
+					name="message"
+					rows="4"
+					maxlength="500"
+					required
+					aria-describedby="contact-page-message-error"
+					class="contact-page-field mt-2 w-full resize-none rounded-xl border border-brand-border bg-brand-bg px-4 py-2.5 text-sm text-brand-foreground focus:border-brand-foreground focus:outline-none"
+				></textarea>
+				<p class="contact-page-error mt-1.5 text-xs font-medium text-red-600" id="contact-page-message-error" hidden></p>
+			</div>
+
+			<button
+				type="submit"
+				data-contact-page-submit
+				class="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+			>
+				Send request
+			</button>
+			<p class="text-xs text-brand-muted">We'll get back to you within 1 business day — no sales scripts.</p>
+			<p class="contact-page-submit-error text-sm font-medium text-red-600" role="alert" data-contact-page-submit-error hidden></p>
+		</div>
+	</form>
+</div>
+
+<style>
+	[data-js][data-submitted] .contact-page-fields {
+		display: none;
+	}
+
+	[data-js][data-submitted] .contact-page-success {
+		display: flex;
+	}
+
+	.contact-page-field[data-error] {
+		border-color: rgb(248 113 113) !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contact-page-field {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-contact-page-form]');
+
+	// Local testing only: set to true to exercise the success UI without a
+	// working PHP backend (PHP doesn't run under `astro dev`). Leave false so
+	// the deployed page always posts to the real endpoint.
+	const DISABLE_PHP_SUBMIT = false;
+
+	if (form) {
+		const submitButton = form.querySelector<HTMLButtonElement>('[data-contact-page-submit]');
+		const submitError = form.querySelector<HTMLElement>('[data-contact-page-submit-error]');
+		const startedAtField = form.querySelector<HTMLInputElement>('[data-contact-page-started-at]');
+		const pageField = form.querySelector<HTMLInputElement>('[data-contact-page-page]');
+		const messageField = form.querySelector<HTMLTextAreaElement>('#contact-page-message');
+		const counter = form.querySelector<HTMLElement>('[data-contact-page-counter]');
+
+		if (startedAtField) startedAtField.value = new Date().toISOString();
+		if (pageField) pageField.value = window.location.pathname;
+
+		const updateCounter = () => {
+			if (!messageField || !counter) return;
+			counter.textContent = `${messageField.value.length} / 500`;
+		};
+		messageField?.addEventListener('input', updateCounter);
+		updateCounter();
+
+		const requiredFields = ['firstName', 'lastName', 'email', 'message'] as const;
+		const validators: Record<string, (value: string) => string | null> = {
+			firstName: (value) => (value.trim() ? null : 'Enter your first name.'),
+			lastName: (value) => (value.trim() ? null : 'Enter your last name.'),
+			email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? null : 'Enter a valid email address.'),
+			message: (value) => (value.trim() ? null : 'Tell us a little about your project.'),
+		};
+
+		const fieldFor = (name: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`);
+		const errorFor = (name: string) => form.querySelector<HTMLElement>(`#contact-page-${name}-error`);
+
+		const clearError = (name: string) => {
+			const error = errorFor(name);
+			if (error) error.hidden = true;
+			const field = fieldFor(name);
+			field?.removeAttribute('aria-invalid');
+			field?.removeAttribute('data-error');
+		};
+
+		const showError = (name: string, message: string) => {
+			const error = errorFor(name);
+			if (error) {
+				error.textContent = message;
+				error.hidden = false;
+			}
+			const field = fieldFor(name);
+			field?.setAttribute('aria-invalid', 'true');
+			field?.setAttribute('data-error', '');
+			return field;
+		};
+
+		requiredFields.forEach((name) => {
+			fieldFor(name)?.addEventListener('input', () => clearError(name));
+		});
+
+		const setSubmitting = (submitting: boolean) => {
+			if (submitButton) submitButton.disabled = submitting;
+			form.setAttribute('aria-busy', String(submitting));
+		};
+
+		const showSubmitError = (message: string) => {
+			if (submitError) {
+				submitError.textContent = message;
+				submitError.hidden = false;
+			}
+		};
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (submitError) submitError.hidden = true;
+
+			let firstInvalid: HTMLElement | null = null;
+			for (const name of requiredFields) {
+				const field = fieldFor(name);
+				const message = validators[name](field?.value ?? '');
+				if (message) {
+					const invalidField = showError(name, message);
+					if (!firstInvalid) firstInvalid = invalidField ?? null;
+				} else {
+					clearError(name);
+				}
+			}
+
+			if (firstInvalid) {
+				firstInvalid.focus();
+				return;
+			}
+
+			setSubmitting(true);
+
+			if (DISABLE_PHP_SUBMIT) {
+				console.info('[ContactForm] PHP submission disabled for local testing.');
+				window.setTimeout(() => {
+					setSubmitting(false);
+					form.setAttribute('data-submitted', 'true');
+				}, 400);
+				return;
+			}
+
+			try {
+				const body = new FormData(form);
+				const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? form.getAttribute('action') ?? '';
+				const response = await fetch(endpoint, {
+					method: 'POST',
+					body,
+					headers: { Accept: 'application/json' },
+				});
+				const data = await response.json().catch(() => null);
+				if (response.ok && data?.ok) {
+					form.setAttribute('data-submitted', 'true');
+				} else {
+					showSubmitError(data?.message ?? 'Something went wrong sending your message. Please try again.');
+				}
+			} catch {
+				showSubmitError('Something went wrong sending your message. Please try again.');
+			} finally {
+				setSubmitting(false);
+			}
+		});
+
+		form.setAttribute('novalidate', '');
+	}
+</script>

@@ -1,0 +1,72 @@
+---
+import Phone from '@lucide/astro/icons/phone';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import HoursIndicator from './HoursIndicator.astro';
+import { siteConfig } from '../../config/site';
+
+const rows = [
+	{
+		icon: Phone,
+		label: 'Call us',
+		value: siteConfig.contact.phone,
+		href: `tel:${siteConfig.contact.phone.replace(/[^\d+]/g, '')}`,
+		note: siteConfig.contact.hours.display,
+		hoursStatus: true,
+	},
+	{
+		icon: Mail,
+		label: 'Email us',
+		value: siteConfig.contact.email,
+		href: `mailto:${siteConfig.contact.email}`,
+		note: 'We reply within 1 business day.',
+		hoursStatus: false,
+	},
+	{
+		icon: MapPin,
+		label: 'Based in',
+		value: siteConfig.contact.location,
+		href: null,
+		note: 'Working with clients across North America.',
+		hoursStatus: false,
+	},
+];
+---
+
+<div>
+	<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">Get in touch</p>
+	<h2
+		id="contact-form-heading"
+		data-reveal="text"
+		class="mt-5 text-3xl font-medium tracking-[-0.04em] text-brand-foreground sm:text-5xl"
+	>
+		Tell us about<br />the work ahead.
+	</h2>
+	<p class="mt-5 max-w-sm text-sm leading-relaxed text-brand-muted">
+		Share a few details and a member of our team will follow up — usually within one business day.
+	</p>
+
+	<div class="mt-10 divide-y divide-brand-border border-y border-brand-border" data-reveal="stagger">
+		{
+			rows.map((row) => (
+				<article class="flex items-start gap-4 py-5">
+					<row.icon class="mt-0.5 h-5 w-5 shrink-0 text-brand-muted" aria-hidden="true" stroke-width={1.7} />
+					<div>
+						<h3 class="text-base font-semibold text-brand-foreground">{row.label}</h3>
+						{row.href ? (
+							<a href={row.href} class="mt-1 block text-sm text-brand-muted transition-colors hover:text-brand-foreground">
+								{row.value}
+							</a>
+						) : (
+							<p class="mt-1 text-sm text-brand-muted">{row.value}</p>
+						)}
+						<div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-brand-muted">
+							<span>{row.note}</span>
+							{row.hoursStatus && <HoursIndicator />}
+						</div>
+					</div>
+				</article>
+			))
+		}
+	</div>
+</div>

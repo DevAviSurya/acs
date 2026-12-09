@@ -14,5 +14,5 @@ export const mainNav: NavItem[] = [
 	{ label: 'Services', href: '/services', megaMenu: true },
 	{ label: 'Portfolio', href: '/portfolio' },
 	{ label: 'About', href: '/about' },
-	{ label: 'Contact', href: '/contact' },
+	{ label: 'Contact', href: '/connect' },
 ];

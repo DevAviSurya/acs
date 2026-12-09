@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactInfo from '../components/contact/ContactInfo.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+import Clock from '@lucide/astro/icons/clock';
+import MapPin from '@lucide/astro/icons/map-pin';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import HoursIndicator from '../components/contact/HoursIndicator.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+	title="Contact"
+	description="Get in touch with Attribute Corporate Solutions. Tell us about your project and our team will follow up with next steps."
+>
+	<section aria-labelledby="contact-hero-heading" class="bg-brand-bg py-16 sm:py-24 lg:py-28">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<p class="text-xs text-center font-semibold uppercase tracking-[0.22em] text-brand-muted" data-reveal="up">
+				Contact Attribute · Vancouver, BC
+			</p>
+			<h1
+				id="contact-hero-heading"
+				data-reveal="text"
+				class="mt-5 text-center text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[0.99] tracking-[-0.06em] text-brand-foreground"
+			>
+				Let's talk about <span class="text-brand-muted">the work ahead.</span>
+			</h1>
+			<p class="mt-6  text-center text-sm leading-relaxed text-brand-muted sm:text-lg" data-reveal="up">
+				Tell us a bit about your project and we'll follow up with next steps — no scripts, no sales queue.
+			</p>
+
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-brand-border pt-6 text-sm text-brand-muted text-center"
+				data-reveal="stagger"
+			>
+				<span class="inline-flex items-center gap-2">
+					<Clock class="h-4 w-4 shrink-0" aria-hidden="true" stroke-width={1.7} />
+					<HoursIndicator />
+				</span>
+				<span class="inline-flex items-center gap-2">
+					<MapPin class="h-4 w-4 shrink-0" aria-hidden="true" stroke-width={1.7} />
+					{siteConfig.contact.location}
+				</span>
+				<span class="inline-flex items-center gap-2">
+					<MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" stroke-width={1.7} />
+					Real people — no scripts
+				</span>
+			</div>
+		</div>
+	</section>
+
+	<section aria-labelledby="contact-form-heading" class="bg-brand-surface py-20 sm:py-28">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<div class="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+				<ContactInfo />
+				<ContactForm />
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<script>
+	import { siteConfig } from '../config/site';
+
+	const { days, startHour, startTimeZone, endHour, endTimeZone } = siteConfig.contact.hours;
+
+	const hourInZone = (date: Date, timeZone: string) => {
+		const parts = new Intl.DateTimeFormat('en-US', {
+			timeZone,
+			hour: 'numeric',
+			minute: 'numeric',
+			hourCycle: 'h23',
+		}).formatToParts(date);
+		const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0);
+		const minute = Number(parts.find((part) => part.type === 'minute')?.value ?? 0);
+		return hour + minute / 60;
+	};
+
+	const weekdayInZone = (date: Date, timeZone: string) => {
+		const label = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(date);
+		const weekdays: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+		return weekdays[label] ?? -1;
+	};
+
+	const now = new Date();
+	const isOpenDay = (days as readonly number[]).includes(weekdayInZone(now, startTimeZone));
+	const isOpen = isOpenDay && hourInZone(now, startTimeZone) >= startHour && hourInZone(now, endTimeZone) < endHour;
+
+	document.querySelectorAll<HTMLElement>('[data-hours-status]').forEach((el) => {
+		el.textContent = isOpen ? 'Open now' : 'Currently closed';
+	});
+
+	document.querySelectorAll<HTMLElement>('[data-hours-dot]').forEach((el) => {
+		el.toggleAttribute('data-open', isOpen);
+	});
+</script>
