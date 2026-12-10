@@ -112,102 +112,48 @@ const experience = [
   description="Meet Attribute Corporate Solutions, a Vancouver-based business bringing technology, AI, digital growth and brand experiences together with a focus on quality and accountability."
 >
   <section
-    aria-labelledby="about-heading"
-    class="overflow-hidden bg-brand-bg py-16 sm:py-24 lg:py-28"
+    aria-labelledby="contact-hero-heading"
+    class="bg-brand-bg py-16 sm:py-24 lg:py-28"
   >
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:px-8">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-muted">
-          About Attribute · Vancouver, BC
-        </p>
-        <h1
-          id="about-heading"
-          class="mt-7 text-[clamp(2.8rem,4vw,4.8rem)] font-light leading-[0.99] tracking-[-0.065em] text-brand-foreground"
-        >
-          Good work.
-          <br /> <span class="text-brand-muted">Made to matter.</span>
-        </h1>
-        <p class="mt-8 max-w-xl text-sm leading-relaxed text-brand-muted sm:text-sm">
-          We bring technology, creativity and business thinking together to help
-          organizations build better experiences, work more effectively and show
-          up with confidence.
-        </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a
-            href="/connect"
-            class="inline-flex items-center gap-3 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
-          >
-            Let's talk <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="/services"
-            class="inline-flex items-center gap-3 rounded-full border border-brand-border px-6 py-3 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-surface"
-          >
-            Explore our capabilities <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-      <div
-        class="relative aspect-[5/4] w-full overflow-hidden rounded-[2rem] border border-brand-border/70 bg-[#f5f4f1]"
-        aria-hidden="true"
+    <div class="mx-auto max-w-5xl px-6 lg:px-8">
+      <p
+        class="text-xs text-center font-semibold uppercase tracking-[0.22em] text-brand-muted"
+        data-reveal="up"
       >
-        <svg
-          viewBox="0 0 560 448"
-          class="absolute inset-0 h-full w-full"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+        About Attribute · Vancouver, BC
+      </p>
+      <h1
+        id="contact-hero-heading"
+        data-reveal="text"
+        class="mt-5 text-center text-[clamp(2.6rem,4vw,4rem)] font-light leading-[0.99] tracking-[-0.06em] text-brand-foreground"
+      >
+        Good work <span class="text-brand-muted">Made to matter.</span>
+      </h1>
+      <p
+        class="mt-6 mx-w-5xl text-center text-sm leading-relaxed text-brand-muted sm:text-lg"
+        data-reveal="up"
+      >
+        Illustrative examples of the work we deliver across websites, AI
+        integration, search visibility, marketing, design and merchandise — real
+        case studies are added here as projects complete.
+      </p>
+
+      <div
+        class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-6 text-sm text-brand-muted text-center"
+        data-reveal="stagger"
+      >
+        <a
+          href="#work"
+          class="group mt-7 inline-flex min-h-11 items-center gap-3 font-heading text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-8 transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
         >
-          <defs>
-            <pattern
-              id="about-grid"
-              width="32"
-              height="32"
-              patternUnits="userSpaceOnUse"
-            >
-              <path d="M32 0H0V32" stroke="#27303c" stroke-opacity=".08" />
-            </pattern>
-            <linearGradient id="about-plane" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#46515e" />
-              <stop offset="1" stop-color="#27303c" />
-            </linearGradient>
-          </defs>
-          <rect width="560" height="448" fill="url(#about-grid)" />
-          <path
-            d="M91 353 280 67 469 353"
-            stroke="#27303c"
-            stroke-opacity=".17"
-            stroke-dasharray="5 7"
-          />
-          <path
-            d="M117 339 280 92 443 339 394 339 280 165 166 339Z"
-            fill="url(#about-plane)"
-          />
-          <path d="M280 92 305 129 166 339 117 339Z" fill="#53606d" />
-          <path
-            d="M166 339 280 165 394 339"
-            stroke="#ffffff"
-            stroke-opacity=".18"
-          />
-          <circle cx="280" cy="339" r="20" fill="#b08b57" />
-          <path
-            d="M280 40V66M72 339H108M452 339H488M280 371V401"
-            stroke="#27303c"
-            stroke-opacity=".25"
-          />
-          <text x="28" y="33" font-size="10" letter-spacing="2" fill="#6c7074">
-            FORM / PURPOSE / QUALITY
-          </text>
-          <text
-            x="532"
-            y="421"
-            text-anchor="end"
-            font-size="10"
-            letter-spacing="2"
-            fill="#6c7074"
+          Browse the work{" "}
+          <span
+            aria-hidden="true"
+            class="inline-block transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none"
           >
-            ATTRIBUTE
-          </text>
-        </svg>
+            ↓
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -520,7 +466,7 @@ const experience = [
 
   <section aria-labelledby="evolve-heading" class="bg-brand-bg pb-20 sm:pb-28">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl bg-brand-surface px-7 py-12  sm:px-12 sm:py-16 lg:px-16">
+      <div class="relative overflow-hidden rounded-3xl bg-brand-surface px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
         <div
           aria-hidden="true"
           class="pointer-events-none absolute -right-24 -top-40 h-[32rem] w-[32rem] rounded-full border border-black/10"
@@ -547,7 +493,7 @@ const experience = [
         </p>
         <a
           href="/services"
-          class="relative mt-7 inline-flex items-center gap-2 text-sm font-semibold  hover:underline"
+          class="relative mt-7 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
         >
           Discover our capabilities <span aria-hidden="true">↗</span>
         </a>

@@ -1,155 +1,60 @@
-# Attribute Corporate Solutions (ACS)
+# CLAUDE.md
 
-## Project Overview
-Build a premium, modern corporate website for
-Attribute Corporate Solutions.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-The website showcases six services:
-1. Website
-2. AI Integration
-3. SEO & AEO
-4. Digital Marketing
-5. Graphic Design & Printing
-6. Corporate Merchandising
+## Project
 
-Primary goal:
-Establish corporate credibility, showcase capabilities,
-and generate qualified business inquiries.
+Marketing site for Attribute Corporate Solutions (ACS), built with Astro + TypeScript, Tailwind v4, GSAP, Lenis, and Three.js. Fully static output (`astro build`), deployed as plain files to GoDaddy cPanel hosting — no Node server in production, no SSR, no React/Vue/other frameworks, no database or backend framework. The six services it sells (Website, AI Integration, SEO & AEO, Digital Marketing, Graphic Design & Printing, Corporate Merchandising) drive most of the content model — see `src/data/services.ts`.
 
-## Technology Stack
-- Astro with TypeScript
-- Tailwind CSS v4
-- GSAP for advanced animations
-- Three.js for 3D rendering
-- Lenis for smooth scrolling
-- HTML5 video backgrounds
-- Lucide icons
-- Static site generation
-- GoDaddy cPanel hosting
+## Commands
 
-Do not introduce React, Angular, Next.js, databases,
-or backend frameworks without approval.
+```sh
+npm run dev       # astro dev — local dev server at localhost:4321
+npm run build     # astro check && astro build — type-checks, then builds to ./dist/
+npm run preview   # astro preview — serve the built ./dist/ output locally
+npm run check     # astro check — type/diagnostics only, no build
+```
+
+There is no lint script and no automated test runner — `astro check` is the only verification command. `playwright` is a devDependency used solely by `capture-ascend.mjs`, a one-off screenshot script (not a test suite). Prettier (`prettier-plugin-astro`) formats `.astro`/`.ts` files per `.prettierrc`; there's no `format` script, so run `npx prettier --write .` directly if needed.
+
+The PHP contact endpoint (`public/api/contact.php`) does not run under `npm run dev`. To exercise it locally, run `php -S localhost:8787 -t public` and set `PUBLIC_CONTACT_ENDPOINT` in `.env` (see `.env.example`); otherwise the form posts to the production-relative path from `src/config/site.ts`.
 
 ## Architecture
-Use a component-based architecture.
 
-src/
-- pages/ Routes and page composition
-- layouts/ Shared layouts
-- components/ Reusable UI and feature components
-- data/ Structured service and navigation data
-- assets/ Optimized images
-- styles/ Global styles and design tokens
-- scripts/ Client-side animation utilities
-- config/ Site configuration
+### Services as the central data model
 
-public/
-- videos/ Optimized background videos
-- fonts/ Locally hosted fonts when appropriate
+`src/data/services.ts` defines `serviceCategories` (3 categories × 2 services = `allServices`), each with a `slug`, icon, and copy. This feeds:
+- `src/pages/services/index.astro` (overview) and `src/pages/services/[slug].astro`, a **dynamic catch-all** whose `getStaticPaths` explicitly excludes the six slugs that have their own bespoke page file (`website.astro`, `ai-integration.astro`, `seo-aeo.astro`, `digital-marketing.astro`, `graphic-design-printing.astro`, `corporate-merchandising.astro`). When adding a 7th service, it gets the generic `[slug].astro` template automatically; when fleshing out one of the six further, edit its dedicated page, not `[slug].astro`.
+- The homepage services tab/showcase, `ServicesMegaMenu.astro`, and the "other services" cross-links.
 
-## Design Direction
-Use a premium corporate visual identity inspired by:
-- https://elevenlabs.io/
+### Homepage services showcase (tab + autoplay demo system)
 
-Design principles:
-- Premium, minimal, modern
-- Strong typography
-- Generous whitespace
-- Cinematic hero video
-- Smooth, restrained animations
-- Consistent visual hierarchy
-- Responsive, mobile-first layouts
+`src/components/home/ServicesShowcase.astro` renders one tab per service and a shared-grid-cell stage where only the active panel is visible (`aria-hidden`/`visibility`, not `display:none`, so the stage never resizes on tab switch). Its script owns tab selection, keyboard/arrow nav, and an autoplay loop that advances every ~1.8s unless paused (reduced motion, manual pause, or tab not in viewport — tracked via a `reasons` Set).
 
-Brand colours (provisional):
-- Use a color theme similar to manus.im and elevenlabs.io.
+Each service has either a bespoke "live" demo component (`WebsiteShowcase.astro`, `AIIntegrationShowcase.astro`, `SEOShowcase.astro`, `DigitalMarketingShowcase.astro`, `GraphicDesignShowcase.astro`, `CorporateMerchandisingShowcase.astro`, wired in `ServicesShowcase.astro`'s `livePanels` map) or falls back to `service-panels/StaticServicePreview.astro`. A live demo:
+- Builds a paused GSAP timeline and registers it on `window.__servicesTimelines[slug]` so `ServicesShowcase.astro`'s script can drive it without a direct import.
+- Listens for `services:activate` / `services:pause` / `services:resume` `CustomEvent`s dispatched on `document` (detail: `{ slug }`) — it only reacts when `detail.slug` matches its own `MY_SLUG`.
+- **Guards every DOM lookup it needs and silently falls back to static markup (no animation, no error) if any element is missing** — e.g. `WebsiteShowcase.astro`'s `if (!browser || !wireframeLayer || ...) { /* leave static defaults */ }`. This means a renamed or removed `data-*` hook doesn't throw; it just makes the whole timeline silently never run. When a showcase "does nothing," check its guard condition and `data-*` attributes first, in both the template and its `<script>`.
 
-## Homepage Sections
-1. Header and navigation
-2. Cinematic video hero
-3. Company introduction
-4. Industries served
-5. Services
-6. Featured projects
-7. Why Choose Attribute
-8. Contact / Request a Quote
-9. Footer
+Follow this same event-driven, guarded-lookup pattern for any new showcase panel rather than inventing a different wiring.
 
-## Coding Standards
-- Use TypeScript where applicable.
-- Prefer Astro components.
-- Use reusable, typed component props.
-- Separate content from presentation.
-- Use semantic HTML.
-- Use Tailwind for styling.
-- Avoid unnecessary dependencies.
-- Keep components focused and maintainable.
-- Avoid duplicating code.
-- Use accessible navigation and controls.
+### Global animation/scroll plumbing
 
-## Animation Standards
-- Use GSAP for complex animations.
-- Use CSS for simple hover effects.
-- Respect prefers-reduced-motion.
-- Avoid unnecessary animation on mobile.
-- Do not compromise usability for visual effects.
+- `src/scripts/lenis.ts` — one global `Lenis` instance per page load, driven by `gsap.ticker` and synced to `ScrollTrigger.update`. `initLenis()` is idempotent (guards on a module-level `initialized` flag) and is a no-op under `prefers-reduced-motion`. Called once from `BaseLayout.astro`'s inline script — don't call it again from individual pages/components.
+- `src/scripts/scroll-reveal.ts` — declarative scroll reveals via `data-reveal` attributes instead of per-component GSAP code: `data-reveal="text"` (SplitText line-mask reveal), `"up"` (fade+slide), `"stagger"` (direct children or `data-reveal-target` selector), `"image"` (scale+fade). `initScrollReveals()` runs once from `BaseLayout.astro` and is skipped entirely under reduced motion. Prefer adding the right `data-reveal` attribute over writing a new one-off `gsap.from(...)` scroll animation.
+- `src/scripts/hero-scene.ts` / `apple-computer-scene.ts` / `hero-grid-ripple.ts` — Three.js/canvas scenes for hero visuals, kept separate from GSAP sequencing and UI components per the "separate 3D rendering, animation logic, and UI" convention already used across the showcase components.
+- GSAP skills are installed under `.agents/skills/` (`gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, `gsap-frameworks`) — consult them for non-trivial GSAP/ScrollTrigger work.
 
-## Video Standards
-- Use muted, looping, inline background videos.
-- Provide a poster image.
-- Optimize video files for performance.
-- Provide a pause control.
-- Use a static fallback when appropriate.
+### Layout, SEO, and site config
 
-## SEO and Performance
-- Generate static HTML pages.
-- Use unique page titles and descriptions.
-- Include canonical URLs.
-- Generate a sitemap.
-- Optimize images using Astro.
-- Lazy-load below-the-fold images.
-- Minimize client-side JavaScript.
-- Target strong Core Web Vitals.
-- Use descriptive alt text.
+`src/layouts/BaseLayout.astro` is the single layout for every page: injects `Header`/`Footer`, wires `initLenis`/`initScrollReveals`, forces scroll-to-top on fresh navigation (but not back/forward) by setting `history.scrollRestoration = 'manual'`, and derives all SEO/OG/Twitter meta from `siteConfig` (`src/config/site.ts`) plus per-page `title`/`description`/`image`/`noindex` props. `astro.config.mjs`'s `site` URL must stay in sync with `siteConfig.url`.
 
-## Deployment
-Hosting: GoDaddy cPanel
+`src/config/site.ts` also holds contact details, including structured business hours (`days`/`startHour`/`startTimeZone`/`endHour`/`endTimeZone`) consumed by `src/components/contact/HoursIndicator.astro` for a live open/closed computation — update the structured fields, not just `hours.display`, if hours change.
 
-- Use Astro static output.
-- Production build command: npm run build
-- Build output directory: dist/
-- Upload build contents to the correct domain root.
-- Do not require a persistent Node.js server.
-- Do not introduce SSR without approval.
-- Contact form processing must use a compatible
- server-side solution or hosted form service.
+### Contact form
 
-## Claude Code Working Rules
-1. Inspect existing code before modifying files.
-2. Follow the established project architecture.
-3. Explain significant architectural changes.
-4. Do not add dependencies without justification.
-5. Do not overwrite existing work unnecessarily.
-6. Prefer small, maintainable components.
-7. Keep accessibility and SEO in mind.
-8. Run available validation and build commands.
-9. Report errors instead of hiding them.
-10. Do not deploy or modify production without approval.
+`src/components/contact/ContactForm.astro` posts to `siteConfig.contact.endpoint` (`public/api/contact.php` in production). Anti-spam measures baked into the form: an `is:inline` script that flips `data-js="true"` (to distinguish JS-enabled submissions), a honeypot field (`contact_hp`), and a hidden `started_at` timestamp — the PHP endpoint presumably checks these, so keep them intact when touching the form.
 
-## 3D Rendering and Animation Standards
-- Use Three.js for 3D rendering, realistic materials, lighting and camera management.
-- Use GSAP for animation sequencing and transformations.
-- Use GSAP ScrollTrigger for scroll-driven animations, viewport pinning and release.
-- Use Lenis for smooth scrolling.
-- Refer to installed GSAP and Lenis skills when implementing animations.
-- Maintain a single global Lenis instance.
-- Use one coordinated animation rendering loop.
-- Separate 3D rendering, animation logic and UI components.
-- Prefer reusable, modular TypeScript implementations.
-- Ensure animations are reversible and synchronized with scroll progress.
-- Never manually intercept scrolling to pin a section.
-- Maintain premium, minimalist, Apple-inspired design quality.
-- Optimize GPU usage, asset sizes and rendering performance.
-- Support responsive layouts and reduced-motion preferences.
-- Provide fallbacks for devices without WebGL support.
-- Do not introduce React or additional animation libraries without approval.
-- Preserve existing components and functionality unless explicitly requested to change them.
+### Assets
+
+`src/assets/` holds source images Astro's image pipeline optimizes at build time; `public/` (videos, pre-sized merchandise/project images, logos, the PHP endpoint) is served as-is, unprocessed. Prefer `src/assets/` + Astro's `<Image />`/`astro:assets` for new raster images unless there's a reason (e.g. a pre-generated multi-size set, or a file a bare script like `capture-ascend.mjs` needs to write to) to put it in `public/` instead.

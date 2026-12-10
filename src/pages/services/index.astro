@@ -4,34 +4,37 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import { serviceCategories, allServices } from '../../data/services';
 import ContactCta from '../../components/home/ContactCta.astro';
 
-const rows = allServices.map((service) => ({
-  service,
-  categoryLabel: serviceCategories.find((category) => category.services.includes(service))?.label ?? '',
-}));
-const count = String(rows.length).padStart(2, '0');
+const count = String(allServices.length).padStart(2, '0');
+const categoryCount = String(serviceCategories.length).padStart(2, '0');
 ---
 
 <BaseLayout
   title="Services"
   description="Six connected disciplines — website, AI integration, SEO & AEO, digital marketing, graphic design & printing, and corporate merchandising — delivered by one accountable partner."
 >
-  <section class="relative isolate overflow-hidden bg-brand-bg text-brand-foreground">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-[0.055] [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] [background-size:48px_48px]"></div>
-    <div class="mx-auto max-w-7xl px-6 pb-16 pt-20 sm:pb-24 sm:pt-28 lg:px-8 lg:pt-32">
-      <div class="flex items-center justify-between gap-4 border-b border-brand-border/70 pb-5" data-reveal="up">
-        <p class="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-brand-muted">What we do</p>
-        <span class="font-mono text-xs tracking-widest text-brand-muted">01 — {count}</span>
-      </div>
-      <div class="grid items-end gap-8 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16">
-        <h1 class="font-heading text-[clamp(3rem,7.8vw,7rem)] font-semibold leading-[0.98] tracking-[-0.065em]" data-reveal="text">
-          Connected expertise.<br/><span class="text-brand-muted">One partner.</span>
-        </h1>
-        <div class="max-w-md lg:pb-2" data-reveal="up">
-          <p class="text-base leading-relaxed text-brand-muted sm:text-lg">From digital experiences and intelligent automation to marketing, design and branded merchandise. Choose the expertise you need, with one accountable partner to bring it together.</p>
-          <a href="#service-index" class="group mt-7 inline-flex min-h-11 items-center gap-3 font-heading text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-8 transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent">
-            Explore our services <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none">↓</span>
-          </a>
-        </div>
+  <section aria-labelledby="services-hero-heading" class="bg-brand-bg py-16 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-5xl px-6 lg:px-8">
+      <p class="text-center text-xs font-semibold uppercase tracking-[0.22em] text-brand-muted" data-reveal="up">
+        Our services · 01 — {count}
+      </p>
+      <h1
+        id="services-hero-heading"
+        data-reveal="text"
+        class="mt-5 text-center text-[clamp(2.6rem,4vw,4rem)] font-light leading-[0.99] tracking-[-0.06em] text-brand-foreground"
+      >
+        Six disciplines. <span class="text-brand-muted">One accountable partner.</span>
+      </h1>
+      <p class="mt-6 text-center text-sm leading-relaxed text-brand-muted sm:text-lg" data-reveal="up">
+        From digital experiences and intelligent automation to marketing, design and branded merchandise — choose the expertise you need, coordinated by one team.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-brand-border pt-6 text-sm text-brand-muted" data-reveal="stagger">
+        <a
+          href="#service-index"
+          class="group mt-1 inline-flex min-h-11 items-center gap-3 font-heading text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-8 transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+        >
+          Browse the capabilities <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none">↓</span>
+        </a>
       </div>
     </div>
   </section>
@@ -42,31 +45,103 @@ const count = String(rows.length).padStart(2, '0');
         <h2 id="services-heading" class="font-heading text-xl font-semibold tracking-tight text-brand-foreground sm:text-2xl">Our capabilities</h2>
         <span class="font-mono text-xs uppercase tracking-[0.12em] text-brand-muted">{count} disciplines / one shared standard</span>
       </div>
-      <ol class="m-0 grid list-none grid-cols-1 gap-px overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-border/70 p-0 md:grid-cols-2" data-reveal="stagger">
-        {rows.map(({ service, categoryLabel }, i) => (
-          <li class="min-w-0 bg-brand-surface">
-            <a href={`/services/${service.slug}`} class="group relative isolate flex h-full min-h-[300px] flex-col overflow-hidden bg-brand-surface p-7 text-brand-foreground transition-colors duration-500 hover:bg-[#151515] hover:text-white focus-visible:z-10 focus-visible:bg-[#151515] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-brand-accent sm:min-h-[340px] sm:p-10 motion-reduce:transition-none">
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 [background-image:linear-gradient(to_right,#ffffff0c_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0c_1px,transparent_1px)] [background-size:32px_32px] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"></div>
-              <div class="flex items-start justify-between gap-4">
-                <span aria-hidden="true" class="font-mono text-xs tracking-widest text-brand-muted transition-colors group-hover:text-white/65 group-focus-visible:text-white/65">{String(i + 1).padStart(2, '0')}</span>
-                <span class="flex size-11 shrink-0 items-center justify-center rounded-full border border-brand-border/70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-white group-hover:bg-white group-hover:text-black group-focus-visible:border-white group-focus-visible:bg-white group-focus-visible:text-black motion-reduce:transform-none motion-reduce:transition-none">
-                  <ArrowUpRight class="size-5" aria-hidden="true" stroke-width={1.6}/>
-                </span>
-              </div>
-              <div class="relative my-5 flex min-h-16 items-center">
-                <service.icon class="size-12 text-brand-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:text-white group-focus-visible:text-white sm:size-16 motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true" stroke-width={1}/>
-                <span aria-hidden="true" class="ml-5 h-px w-16 origin-left bg-brand-border transition-all duration-500 group-hover:w-28 group-hover:bg-white/30 motion-reduce:transition-none"></span>
-              </div>
-              <div class="mt-auto">
-                {categoryLabel && <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.17em] text-brand-muted transition-colors group-hover:text-white/60 group-focus-visible:text-white/60 sm:text-xs">{categoryLabel}</p>}
-                <h3 class="font-heading text-[clamp(1.65rem,3vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.04em]">{service.title}</h3>
-                <p class="mt-4 max-w-lg text-sm leading-relaxed text-brand-muted transition-colors group-hover:text-white/75 group-focus-visible:text-white/75 sm:text-base">{service.blurb}</p>
-                <span class="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wide underline decoration-brand-border underline-offset-4 group-hover:decoration-white/50 group-focus-visible:decoration-white/50">Explore service <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </li>
+      <div class="space-y-14 sm:space-y-20">
+        {serviceCategories.map((category, catIndex) => (
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-brand-border/70 pb-4" data-reveal="up">
+              <span aria-hidden="true" class="font-mono text-xs tracking-widest text-brand-muted">{String(catIndex + 1).padStart(2, '0')} / {categoryCount}</span>
+              <h2 class="font-heading text-lg font-semibold tracking-tight text-brand-foreground sm:text-xl">{category.title}</h2>
+              <span class="text-xs text-brand-muted">— {category.description}</span>
+            </div>
+            <div class="mt-7 grid gap-x-6 gap-y-10 sm:grid-cols-2" data-reveal="stagger">
+              {category.services.map((service) => (
+                <a href={`/services/${service.slug}`} class="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent">
+                  <div class="overflow-hidden rounded-xl border border-black/5 bg-[#f5f4f1] shadow-[0_14px_32px_-22px_rgba(0,0,0,0.25)] transition-shadow duration-300 group-hover:shadow-[0_18px_36px_-18px_rgba(0,0,0,0.3)]">
+                    <div class="flex items-center gap-1.5 border-b border-black/5 px-3 py-2" aria-hidden="true">
+                      <span class="h-1.5 w-1.5 rounded-full bg-black/10"></span>
+                      <span class="h-1.5 w-1.5 rounded-full bg-black/10"></span>
+                      <span class="h-1.5 w-1.5 rounded-full bg-black/10"></span>
+                    </div>
+                    <div class="relative aspect-[16/9] overflow-hidden p-5 transition-transform duration-500 group-hover:scale-[1.015] motion-reduce:transform-none sm:p-6">
+                      {service.slug === 'website' && (
+                        <div class="flex h-full flex-col justify-center gap-2.5">
+                          <div class="h-2.5 w-3/5 rounded-full bg-brand-foreground/20"></div>
+                          <div class="h-2 w-4/5 rounded-full bg-black/10"></div>
+                          <div class="h-2 w-2/3 rounded-full bg-black/10"></div>
+                          <div class="mt-2 flex gap-2.5">
+                            <div class="h-9 w-9 shrink-0 rounded-md bg-black/10"></div>
+                            <div class="flex flex-1 flex-col justify-center gap-1.5">
+                              <div class="h-1.5 w-full rounded-full bg-black/10"></div>
+                              <div class="h-1.5 w-4/5 rounded-full bg-black/10"></div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                      {service.slug === 'ai-integration' && (
+                        <div class="flex h-full flex-col justify-center gap-2">
+                          <div class="max-w-[78%] rounded-xl rounded-tl-sm bg-black/10 px-3 py-2 text-[11px] leading-snug text-brand-foreground/70">What can I automate first?</div>
+                          <div class="ml-auto max-w-[78%] rounded-xl rounded-tr-sm bg-[#151515] px-3 py-2 text-[11px] leading-snug text-white/85">Let's connect your workflow.</div>
+                          <div class="mt-1 flex items-center gap-1.5 text-[10px] text-brand-muted"><span aria-hidden="true" class="size-1.5 rounded-full bg-emerald-500"></span>Assistant is online</div>
+                        </div>
+                      )}
+                      {service.slug === 'seo-aeo' && (
+                        <div class="flex h-full flex-col justify-center gap-3">
+                          <div class="flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-2">
+                            <span aria-hidden="true" class="size-3 shrink-0 rounded-full border-[1.5px] border-brand-muted"></span>
+                            <span class="h-1.5 w-2/3 rounded-full bg-black/10"></span>
+                          </div>
+                          <div class="space-y-1.5 pl-1">
+                            <div class="flex items-center gap-2">
+                              <span aria-hidden="true" class="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#151515] text-[9px] font-semibold text-white">1</span>
+                              <div class="h-1.5 w-1/2 rounded-full bg-black/10"></div>
+                            </div>
+                            <div class="ml-6 h-1.5 w-1/3 rounded-full bg-black/10"></div>
+                          </div>
+                        </div>
+                      )}
+                      {service.slug === 'digital-marketing' && (
+                        <div class="flex h-full items-end gap-2 px-1" aria-hidden="true">
+                          <div class="w-full rounded-t-sm bg-black/10" style="height:35%"></div>
+                          <div class="w-full rounded-t-sm bg-black/10" style="height:55%"></div>
+                          <div class="w-full rounded-t-sm bg-black/10" style="height:40%"></div>
+                          <div class="w-full rounded-t-sm bg-[#151515]" style="height:80%"></div>
+                          <div class="w-full rounded-t-sm bg-black/10" style="height:60%"></div>
+                        </div>
+                      )}
+                      {service.slug === 'graphic-design-printing' && (
+                        <div class="flex h-full flex-col justify-center gap-4">
+                          <div class="flex gap-2" aria-hidden="true">
+                            <span class="size-6 rounded-full bg-[#151515]"></span>
+                            <span class="size-6 rounded-full bg-black/20"></span>
+                            <span class="size-6 rounded-full bg-black/10"></span>
+                            <span class="size-6 rounded-full border border-black/20"></span>
+                          </div>
+                          <p aria-hidden="true" class="font-heading text-3xl font-semibold tracking-tight text-brand-foreground/70">Aa</p>
+                        </div>
+                      )}
+                      {service.slug === 'corporate-merchandising' && (
+                        <div class="grid h-full grid-cols-2 content-center gap-2">
+                          {['Apparel', 'Drinkware', 'Bags', 'Gifts'].map((label) => (
+                            <div class="flex items-center justify-center rounded-lg border border-black/10 bg-white px-2 py-2.5 text-center text-[10px] font-medium text-brand-muted">{label}</div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div class="pt-5">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-muted">{service.tag}</span>
+                    <h3 class="mt-2 text-xl font-semibold tracking-tight text-brand-foreground">{service.title}</h3>
+                    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-brand-muted">{service.blurb}</p>
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-4 transition-colors group-hover:decoration-brand-foreground">
+                      Explore service <ArrowUpRight class="size-3.5" aria-hidden="true" stroke-width={2}/>
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
         ))}
-      </ol>
+      </div>
       <div class="mt-8 grid gap-6 rounded-2xl bg-[#151515] p-7 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12" data-reveal="up">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.16em] text-white/60">The Attribute approach</p>

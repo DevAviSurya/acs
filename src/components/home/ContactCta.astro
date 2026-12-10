@@ -437,12 +437,10 @@ import { siteConfig } from '../../config/site';
 <script>
 	import { gsap } from 'gsap';
 
-	// Local testing only: set back to false (or remove this branch) once the
-	// PHP endpoint is reconnected. While true, the form never calls
-	// public/api/contact.php — it just logs the collected values and plays
-	// out the success conversation, so the UI/UX can be tested without a
-	// working mail backend.
-	const DISABLE_PHP_SUBMIT = true;
+	// Local testing only: set to true to exercise the success UI without a
+	// working PHP backend (PHP doesn't run under `astro dev`). Leave false so
+	// the deployed page always posts to the real endpoint.
+	const DISABLE_PHP_SUBMIT = false;
 
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 	const thread = document.querySelector<HTMLElement>('[data-contact-thread]');

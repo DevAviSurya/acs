@@ -1,56 +1,93 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContactCta from '../../components/home/ContactCta.astro';
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import { portfolioProjects, portfolioFilters, serviceBySlug } from '../../data/portfolio';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactCta from "../../components/home/ContactCta.astro";
+import {
+  portfolioProjects,
+  portfolioFilters,
+  serviceBySlug,
+} from "../../data/portfolio";
 
-const count = String(portfolioProjects.length).padStart(2, '0');
+const count = String(portfolioProjects.length).padStart(2, "0");
 ---
 
 <BaseLayout
-	title="Portfolio"
-	description="A look at the kind of websites, AI integrations, SEO & AEO programs, marketing campaigns, design and merchandise work Attribute Corporate Solutions delivers."
+  title="Portfolio"
+  description="A look at the kind of websites, AI integrations, SEO & AEO programs, marketing campaigns, design and merchandise work Attribute Corporate Solutions delivers."
 >
+  <section
+    aria-labelledby="contact-hero-heading"
+    class="bg-brand-bg py-16 sm:py-24 lg:py-28"
+  >
+    <div class="mx-auto max-w-5xl px-6 lg:px-8">
+      <p
+        class="text-xs text-center font-semibold uppercase tracking-[0.22em] text-brand-muted"
+        data-reveal="up"
+      >
+        Our work · 01 — {count}
+      </p>
+      <h1
+        id="contact-hero-heading"
+        data-reveal="text"
+        class="mt-5 text-center text-[clamp(2.6rem,4vw,4rem)] font-light leading-[0.99] tracking-[-0.06em] text-brand-foreground"
+      >
+        Work that shows <span class="text-brand-muted">what we can do.</span>
+      </h1>
+      <p
+        class="mt-6 mx-w-5xl text-center text-sm leading-relaxed text-brand-muted sm:text-lg"
+        data-reveal="up"
+      >
+        Illustrative examples of the work we deliver across websites, AI
+        integration, search visibility, marketing, design and merchandise — real
+        case studies are added here as projects complete.
+      </p>
 
-<section aria-labelledby="contact-hero-heading" class="bg-brand-bg py-16 sm:py-24 lg:py-28">
-		<div class="mx-auto max-w-5xl px-6 lg:px-8">
-			<p class="text-xs text-center font-semibold uppercase tracking-[0.22em] text-brand-muted" data-reveal="up">
-				Our work · 01 — {count}
-			</p>
-			<h1
-				id="contact-hero-heading"
-				data-reveal="text"
-				class="mt-5 text-center text-[clamp(2.6rem,4vw,4rem)] font-light leading-[0.99] tracking-[-0.06em] text-brand-foreground"
-			>
-				Work that shows <span class="text-brand-muted">what we can do.</span>
-			</h1>
-			<p class="mt-6 mx-w-5xl text-center text-sm leading-relaxed text-brand-muted sm:text-lg" data-reveal="up">
-				Illustrative examples of the work we deliver across websites, AI integration, search visibility, marketing,
-						design and merchandise — real case studies are added here as projects complete.
-			</p>
+      <div
+        class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-6 text-sm text-brand-muted text-center"
+        data-reveal="stagger"
+      >
+        <a
+          href="#work"
+          class="group mt-7 inline-flex min-h-11 items-center gap-3 font-heading text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-8 transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+        >
+          Browse the work{" "}
+          <span
+            aria-hidden="true"
+            class="inline-block transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none"
+          >
+            ↓
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-			<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3  pt-6 text-sm text-brand-muted text-center"
-				data-reveal="stagger"
-			>
-				<a
-						href="#work"
-						class="group mt-7 inline-flex min-h-11 items-center gap-3 font-heading text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-8 transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-					>
-						Browse the work <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none">↓</span>
-					</a>
-			</div>
-		</div>
-	</section>
+  <portfolio-grid class="block">
+    <section
+      id="work"
+      aria-labelledby="work-heading"
+      class="scroll-mt-28 bg-brand-bg pb-20 sm:pb-28"
+    >
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div
+          class="mb-6 flex flex-wrap items-end justify-between gap-3"
+          data-reveal="up"
+        >
+          <h2
+            id="work-heading"
+            class="font-heading text-xl font-semibold tracking-tight text-brand-foreground sm:text-2xl"
+          >
+            Selected work
+          </h2>
+          <span
+            class="font-mono text-xs uppercase tracking-[0.12em] text-brand-muted"
+            aria-live="polite"
+            data-portfolio-status
+          >
+            Showing {count} projects
+          </span>
+        </div>
 
-	<portfolio-grid class="block">
-		<section id="work" aria-labelledby="work-heading" class="scroll-mt-28 bg-brand-bg pb-20 sm:pb-28">
-			<div class="mx-auto max-w-7xl px-6 lg:px-8">
-				<div class="mb-6 flex flex-wrap items-end justify-between gap-3" data-reveal="up">
-					<h2 id="work-heading" class="font-heading text-xl font-semibold tracking-tight text-brand-foreground sm:text-2xl">Selected work</h2>
-					<span class="font-mono text-xs uppercase tracking-[0.12em] text-brand-muted" aria-live="polite" data-portfolio-status>Showing {count} projects</span>
-				</div>
-
-				<div class="flex flex-wrap gap-2" role="group" aria-label="Filter by service" data-reveal="up">
+        <!-- <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by service" data-reveal="up">
 					{portfolioFilters.map((filter, i) => (
 						<button
 							type="button"
@@ -61,91 +98,140 @@ const count = String(portfolioProjects.length).padStart(2, '0');
 							{filter.label}
 						</button>
 					))}
-				</div>
+				</div> -->
 
-				<ol class="mt-10 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger" data-portfolio-list>
-					{portfolioProjects.map((project) => {
-						const primary = serviceBySlug.get(project.categories[0]);
-						const tags = project.categories.map((slug) => serviceBySlug.get(slug)).filter((service): service is NonNullable<typeof service> => Boolean(service));
-						return (
-							<li class="min-w-0" data-categories={project.categories.join(' ')} data-portfolio-card>
-								<a
-									href={primary ? `/services/${primary.slug}` : '/services'}
-									class="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-surface transition-colors duration-500 hover:bg-[#151515] hover:text-white focus-visible:bg-[#151515] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
-								>
-									<div class="relative flex h-40 items-center justify-center overflow-hidden bg-brand-accent/[0.04]" data-reveal="image">
-										<span class="absolute left-5 top-5 rounded-full bg-brand-bg/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-foreground">
-											{project.type}
-										</span>
-										{primary && <primary.icon class="h-12 w-12 text-brand-accent/60 transition-transform duration-500 group-hover:scale-110" aria-hidden="true" stroke-width={1.5} />}
-									</div>
-									<div class="flex flex-1 flex-col p-7">
-										<h3 class="text-lg font-semibold tracking-tight">{project.title}</h3>
-										<p class="mt-3 text-sm leading-relaxed text-brand-muted transition-colors group-hover:text-white/75 group-focus-visible:text-white/75">
-											{project.description}
-										</p>
-										<ul class="mt-5 flex flex-wrap gap-2">
+        <ol
+          class="mt-10 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3"
+          data-reveal="stagger"
+          data-portfolio-list
+        >
+          {portfolioProjects.map((project) => {
+            const primary = serviceBySlug.get(project.categories[0]);
+            const tags = project.categories
+              .map((slug) => serviceBySlug.get(slug))
+              .filter((service): service is NonNullable<typeof service> =>
+                Boolean(service),
+              );
+            return (
+              <li
+                class="min-w-0"
+                data-categories={project.categories.join(" ")}
+                data-portfolio-card
+              >
+                <div
+                  class="overflow-hidden rounded-xl border border-black/5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.65)]"
+                  data-reveal="image"
+                >
+                  {project.image ? (
+                    <>
+                      <div
+                        class="flex items-center gap-1.5 border-b border-black/5 px-3 py-2"
+                        aria-hidden="true"
+                      >
+                        <span class="h-1.5 w-1.5 rounded-full"></span>
+                        <span class="h-1.5 w-1.5 rounded-full"></span>
+                        <span class="h-1.5 w-1.5 rounded-full"></span>
+                      </div>
+                      <div class="relative aspect-[16/10] overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt ?? ""}
+                          loading="lazy"
+                          decoding="async"
+                          class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <div class="flex aspect-[16/10] items-center justify-center">
+                      {primary && (
+                        <primary.icon
+                          class="h-12 w-12 text-black/15 transition-transform duration-500 group-hover:scale-110"
+                          aria-hidden="true"
+                          stroke-width={1.5}
+                        />
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div class="flex flex-1 flex-col pt-6">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-muted">
+                    {project.type}
+                  </span>
+                  <h3 class="mt-3 text-xl font-semibold tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-brand-muted">
+                    {project.description}
+                  </p>
+                  {/* <ul class="mt-6 flex flex-wrap gap-2">
 											{tags.map((service) => (
-												<li class="rounded-full border border-brand-border/70 px-2.5 py-1 text-[11px] font-medium text-brand-muted transition-colors group-hover:border-white/20 group-hover:text-white/70 group-focus-visible:border-white/20 group-focus-visible:text-white/70">
+												<li class="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wide">
 													{service.title}
 												</li>
 											))}
-										</ul>
-										<span class="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide underline decoration-brand-border underline-offset-4 group-hover:decoration-white/50 group-focus-visible:decoration-white/50">
-											Explore the service <ArrowUpRight class="size-3.5" aria-hidden="true" stroke-width={2} />
-										</span>
-									</div>
-								</a>
-							</li>
-						);
-					})}
-				</ol>
+										</ul> */}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
 
-				<p class="mt-8 hidden text-sm text-brand-muted" data-portfolio-empty>No projects match that filter yet.</p>
-			</div>
-		</section>
-	</portfolio-grid>
+        <p class="mt-8 hidden text-sm text-brand-muted" data-portfolio-empty>
+          No projects match that filter yet.
+        </p>
+      </div>
+    </section>
+  </portfolio-grid>
 
-	<ContactCta />
+  <ContactCta />
 </BaseLayout>
 
 <script>
-	class PortfolioGrid extends HTMLElement {
-		connectedCallback() {
-			if (this.dataset.ready) return;
-			this.dataset.ready = 'true';
+  class PortfolioGrid extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = "true";
 
-			const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-			const cards = [...this.querySelectorAll<HTMLLIElement>('[data-portfolio-card]')];
-			const status = this.querySelector<HTMLElement>('[data-portfolio-status]');
-			const empty = this.querySelector<HTMLElement>('[data-portfolio-empty]');
+      const buttons = [
+        ...this.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+      ];
+      const cards = [
+        ...this.querySelectorAll<HTMLLIElement>("[data-portfolio-card]"),
+      ];
+      const status = this.querySelector<HTMLElement>("[data-portfolio-status]");
+      const empty = this.querySelector<HTMLElement>("[data-portfolio-empty]");
 
-			const applyFilter = (filter: string) => {
-				let visible = 0;
-				for (const card of cards) {
-					const categories = card.dataset.categories?.split(' ') ?? [];
-					const matches = filter === 'all' || categories.includes(filter);
-					card.hidden = !matches;
-					if (matches) visible += 1;
-				}
-				if (status) status.textContent = `Showing ${visible} project${visible === 1 ? '' : 's'}`;
-				if (empty) empty.hidden = visible !== 0;
-			};
+      const applyFilter = (filter: string) => {
+        let visible = 0;
+        for (const card of cards) {
+          const categories = card.dataset.categories?.split(" ") ?? [];
+          const matches = filter === "all" || categories.includes(filter);
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        }
+        if (status)
+          status.textContent = `Showing ${visible} project${visible === 1 ? "" : "s"}`;
+        if (empty) empty.hidden = visible !== 0;
+      };
 
-			buttons.forEach((button) => {
-				button.addEventListener('click', () => {
-					buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-					applyFilter(button.dataset.filter ?? 'all');
-				});
-			});
-		}
-	}
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === button)),
+          );
+          applyFilter(button.dataset.filter ?? "all");
+        });
+      });
+    }
+  }
 
-	if (!customElements.get('portfolio-grid')) customElements.define('portfolio-grid', PortfolioGrid);
+  if (!customElements.get("portfolio-grid"))
+    customElements.define("portfolio-grid", PortfolioGrid);
 </script>
 
 <style>
-	[data-portfolio-card][hidden] {
-		display: none !important;
-	}
+  [data-portfolio-card][hidden] {
+    display: none !important;
+  }
 </style>
