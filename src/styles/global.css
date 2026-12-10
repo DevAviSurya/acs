@@ -37,7 +37,7 @@ h6 {
 	--color-brand-surface: #f7f7f7;
 	--color-brand-border: #d6d6d6;
 	--color-brand-foreground: #0d0d0d;
-	--color-brand-muted: #7b7a7a;
+	--color-brand-muted: #707070;
 	--color-brand-accent: #000;
 	--color-brand-accent-foreground: #eae8e4;
 	--color-brand-blue: #0975ff;
@@ -54,12 +54,23 @@ h6 {
 
 /* SplitText's line-mask reveal (src/scripts/scroll-reveal.ts, data-reveal="text")
    wraps each visual line in an overflow-clip box sized to the line's own
-   line-height. Tailwind's larger type sizes ship a tighter line-height than
-   the glyphs' actual bounding box (text-5xl is line-height: 1), which is
-   harmless unmasked but hard-clips descenders once wrapped. Loosen it only
-   for masked headings, before SplitText measures lines. */
-[data-reveal="text"] {
+   line-height, so whatever line-height is set here is final — not just a
+   mid-animation value. Real h1/h2 display headings want the tight, punchy
+   leading-1 hero look (and don't show descender clipping in practice), so
+   they're kept at 1 unless they already set their own leading-* utility
+   (e.g. AboutHero's leading-[0.98], ProcessSteps' leading-[1.02]), which
+   wins as-is. Non-heading tags using data-reveal="text" (the <p> tagline
+   under a section eyebrow, e.g. "The right technology for the right
+   solution.") sit at the font's natural body leading, which hard-clips
+   descenders (e.g. the "g" in "technology") once masked — those get extra
+   headroom instead. */
+h1[data-reveal="text"]:not([class*="leading-"]),
+h2[data-reveal="text"]:not([class*="leading-"]) {
 	line-height: 1.2;
+}
+
+:not(h1, h2)[data-reveal="text"] {
+	line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {

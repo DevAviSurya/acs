@@ -1,307 +1,438 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Code from '@lucide/astro/icons/code';
-import MessagesSquare from '@lucide/astro/icons/messages-square';
-import Workflow from '@lucide/astro/icons/workflow';
-import Brain from '@lucide/astro/icons/brain';
-import FileSearch from '@lucide/astro/icons/file-search';
-import Database from '@lucide/astro/icons/database';
-import Plug from '@lucide/astro/icons/plug';
-import ScanText from '@lucide/astro/icons/scan-text';
-import Headset from '@lucide/astro/icons/headset';
-import Webhook from '@lucide/astro/icons/webhook';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
-import ChartLine from '@lucide/astro/icons/chart-line';
-import KeyRound from '@lucide/astro/icons/key-round';
-import ChevronDown from '@lucide/astro/icons/chevron-down';
-import Check from '@lucide/astro/icons/check';
-import ContactCta from '../../components/home/ContactCta.astro';
-import AIIntegrationHeroVisual from '../../components/services/AIIntegrationHeroVisual.astro';
-import AiIntegrationProcessAstroComponent from '../../components/services/AIIntegrationProcess.astro';
-import { ZodiacGemini } from '@lucide/astro';
-import { ZodTemplateLiteral } from 'astro:schema';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Code from "@lucide/astro/icons/code";
+import MessagesSquare from "@lucide/astro/icons/messages-square";
+import Workflow from "@lucide/astro/icons/workflow";
+import Brain from "@lucide/astro/icons/brain";
+import FileSearch from "@lucide/astro/icons/file-search";
+import Database from "@lucide/astro/icons/database";
+import Plug from "@lucide/astro/icons/plug";
+import ScanText from "@lucide/astro/icons/scan-text";
+import Headset from "@lucide/astro/icons/headset";
+import Webhook from "@lucide/astro/icons/webhook";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import ChartLine from "@lucide/astro/icons/chart-line";
+import KeyRound from "@lucide/astro/icons/key-round";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import Check from "@lucide/astro/icons/check";
+import ContactCta from "../../components/home/ContactCta.astro";
+import AIIntegrationHeroVisual from "../../components/services/AIIntegrationHeroVisual.astro";
+import AiIntegrationProcessAstroComponent from "../../components/services/AIIntegrationProcess.astro";
+import { ZodiacGemini } from "@lucide/astro";
+import { ZodTemplateLiteral } from "astro:schema";
 
+const heroPoints = [
+  "AI assistants grounded in approved business knowledge",
+  "Workflow automation and custom AI agents",
+  "CRM, document and API integrations",
+];
 
-const heroPoints = ['AI assistants grounded in approved business knowledge', 'Workflow automation and custom AI agents', 'CRM, document and API integrations'];
-
-const proofPoints = ['Purpose-built assistants', 'Grounded in your business knowledge', 'Human escalation pathways', 'Support after launch'];
+const proofPoints = [
+  "Purpose-built assistants",
+  "Grounded in your business knowledge",
+  "Human escalation pathways",
+  "Support after launch",
+];
 
 const capabilities = [
-	{
-		icon: MessagesSquare,
-		title: 'Customer-support chatbots & virtual assistants',
-		description: 'Answers questions using approved business content and routes requests to a person when additional support is needed.',
-	},
-	{
-		icon: Workflow,
-		title: 'Sales & operations automation',
-		description: 'Lead routing, quote requests and order status handled automatically, without someone copy-pasting between tools.',
-	},
-	{
-		icon: Brain,
-		title: 'Internal copilots & knowledge assistants',
-		description: 'An internal assistant your team can ask, instead of searching shared drives or pinging a colleague.',
-	},
-	{
-		icon: FileSearch,
-		title: 'Document & data automation',
-		description: 'Extract, classify and route information from invoices, forms and reports, with validation or human review where needed.',
-	},
-	{
-		icon: Database,
-		title: 'CRM & ERP integrations',
-		description: 'AI tools wired directly into the systems you already run the business on, not a parallel spreadsheet.',
-	},
-	{
-		icon: Plug,
-		title: 'Custom agent & API integrations',
-		description: 'When nothing off-the-shelf fits, a purpose-built integration against your own APIs and data.',
-	},
+  {
+    icon: MessagesSquare,
+    title: "Customer-support chatbots & virtual assistants",
+    description:
+      "Answers questions using approved business content and routes requests to a person when additional support is needed.",
+  },
+  {
+    icon: Workflow,
+    title: "Sales & operations automation",
+    description:
+      "Lead routing, quote requests and order status handled automatically, without someone copy-pasting between tools.",
+  },
+  {
+    icon: Brain,
+    title: "Internal copilots & knowledge assistants",
+    description:
+      "An internal assistant your team can ask, instead of searching shared drives or pinging a colleague.",
+  },
+  {
+    icon: FileSearch,
+    title: "Document & data automation",
+    description:
+      "Extract, classify and route information from invoices, forms and reports, with validation or human review where needed.",
+  },
+  {
+    icon: Database,
+    title: "CRM & ERP integrations",
+    description:
+      "AI tools wired directly into the systems you already run the business on, not a parallel spreadsheet.",
+  },
+  {
+    icon: Plug,
+    title: "Custom agent & API integrations",
+    description:
+      "When nothing off-the-shelf fits, a purpose-built integration against your own APIs and data.",
+  },
 ];
 
 const included = [
-	{ icon: ScanText, title: 'Grounded in your business knowledge', description: 'Retrieves relevant information from approved documents, FAQs and policies to support context-aware answers.' },
-	{ icon: Headset, title: 'Human handoff where required', description: 'Escalation routes to your team based on agreed workflows and availability.' },
-	{ icon: Webhook, title: 'Connected to your tools', description: 'Wired into the CRM, helpdesk or inbox you already run, not a disconnected add-on.' },
-	{ icon: ShieldCheck, title: 'Data handled securely', description: 'Access is limited to agreed permissions. Provider data-use settings, hosting and retention are reviewed before deployment.' },
-	{ icon: ChartLine, title: 'Monitored after launch', description: 'Usage, quality and errors monitored against agreed evaluation criteria and support scope.' },
-	{ icon: KeyRound, title: 'Clear ownership & portability', description: 'Client-controlled accounts where practical, with documented integrations and clear ownership terms, subject to platform licensing.' },
+  {
+    icon: ScanText,
+    title: "Grounded in your business knowledge",
+    description:
+      "Retrieves relevant information from approved documents, FAQs and policies to support context-aware answers.",
+  },
+  {
+    icon: Headset,
+    title: "Human handoff where required",
+    description:
+      "Escalation routes to your team based on agreed workflows and availability.",
+  },
+  {
+    icon: Webhook,
+    title: "Connected to your tools",
+    description:
+      "Wired into the CRM, helpdesk or inbox you already run, not a disconnected add-on.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Data handled securely",
+    description:
+      "Access is limited to agreed permissions. Provider data-use settings, hosting and retention are reviewed before deployment.",
+  },
+  {
+    icon: ChartLine,
+    title: "Monitored after launch",
+    description:
+      "Usage, quality and errors monitored against agreed evaluation criteria and support scope.",
+  },
+  {
+    icon: KeyRound,
+    title: "Clear ownership & portability",
+    description:
+      "Client-controlled accounts where practical, with documented integrations and clear ownership terms, subject to platform licensing.",
+  },
 ];
 
 // Representative options, selected according to project requirements and verified capability.
 // Icons are category illustrations, not official vendor logos.
 const platformGroups = [
-    {
-        title: 'AI models & platforms',
-        description: 'Language, reasoning and multimodal capabilities.',
-        tools: [
-            { name: 'OpenAI API', logo: 'openai.svg' },
-			{ name: 'ChatGPT', logo: 'chatgpt.svg' },
-            { name: 'Anthropic Claude', logo: 'claude.svg'},
-            { name: 'Google Gemini', logo:'gemini.svg'},
-            { name: 'Meta Llama', logo:  'meta.svg'},
-			{ name: 'Perplexity', logo: 'perplexity.svg' },
-        ],
-    },
-    {
-        title: 'Automation & orchestration',
-        description: 'Connected workflows, task automation and business agents.',
-        tools: [
-            { name: 'n8n', logo: 'n8n.svg' },
-            { name: 'Zapier', logo: 'zapier.svg'},
-            { name: 'Make', logo:  'make.svg'},
-            { name: 'Power Automate', logo: 'powerAutomate.svg' },
-            { name: 'Copilot Studio', logo: 'copilotStudio.svg' },
-        ],
-    },
-    {
-        title: 'AI engineering & data',
-        description: 'Custom agents, API development and knowledge retrieval.',
-        tools: [
-            { name: 'LangChain', logo: 'langchain.svg'},
-            { name: 'LangGraph', logo: 'langgraph.svg'},
-            { name: 'Python', logo: 'python.svg'},
-            { name: 'Node.js', logo: 'nodejs.svg'},
-            { name: 'PostgreSQL / pgvector', logo: 'postgresql.svg' },
-        ],
-    },
-    {
-        title: 'Business integrations',
-        description: 'Connecting assistants and workflows to existing business systems.',
-        tools: [
-            { name: 'HubSpot', logo: 'hubspot.svg'},
-            { name: 'Salesforce', logo:  'salesforce.svg'},
-            { name: 'Zendesk', logo:  'zendesk.svg'},
-            { name: 'Notion', logo: 'notion.svg'},
-            { name: 'Microsoft 365', logo: 'agent365.svg'},
-        ],
-    },
+  {
+    title: "AI models & platforms",
+    description: "Language, reasoning and multimodal capabilities.",
+    tools: [
+      { name: "OpenAI API", logo: "openai.svg" },
+      { name: "ChatGPT", logo: "chatgpt.svg" },
+      { name: "Anthropic Claude", logo: "claude.svg" },
+      { name: "Google Gemini", logo: "gemini.svg" },
+      { name: "Meta Llama", logo: "meta.svg" },
+      { name: "Perplexity", logo: "perplexity.svg" },
+    ],
+  },
+  {
+    title: "Automation & orchestration",
+    description: "Connected workflows, task automation and business agents.",
+    tools: [
+      { name: "n8n", logo: "n8n.svg" },
+      { name: "Zapier", logo: "zapier.svg" },
+      { name: "Make", logo: "make.svg" },
+      { name: "Power Automate", logo: "powerAutomate.svg" },
+      { name: "Copilot Studio", logo: "copilotStudio.svg" },
+    ],
+  },
+  {
+    title: "AI engineering & data",
+    description: "Custom agents, API development and knowledge retrieval.",
+    tools: [
+      { name: "LangChain", logo: "langchain.svg" },
+      { name: "LangGraph", logo: "langgraph.svg" },
+      { name: "Python", logo: "python.svg" },
+      { name: "Node.js", logo: "nodejs.svg" },
+      { name: "PostgreSQL / pgvector", logo: "postgresql.svg" },
+    ],
+  },
+  {
+    title: "Business integrations",
+    description:
+      "Connecting assistants and workflows to existing business systems.",
+    tools: [
+      { name: "HubSpot", logo: "hubspot.svg" },
+      { name: "Salesforce", logo: "salesforce.svg" },
+      { name: "Zendesk", logo: "zendesk.svg" },
+      { name: "Notion", logo: "notion.svg" },
+      { name: "Microsoft 365", logo: "agent365.svg" },
+    ],
+  },
 ];
 
 const faqs = [
-	{
-		question: 'How much does this cost?',
-		answer:
-			'It depends on the workflow or use case — a single chatbot is a smaller scope than an integration across several systems. After a short discovery conversation, you get a clear, scoped quote rather than a flat package price.',
-	},
-	{
-		question: 'How long does it take to build?',
-		answer:
-			'A focused assistant for one task moves faster than a multi-system integration. Timelines are set after discovery, once the scope and the tools involved are clear.',
-	},
-	{
-		question: 'What happens to our data?',
-		answer:
-			'Access is scoped to the integration’s needs. Before deployment, we agree on hosting, retention, access controls and model-training settings based on the selected provider and its terms. Any use of customer data for model training requires your explicit approval.',
-	},
-	{
-		question: 'Will it work with the tools we already use?',
-		answer:
-			"We assess your existing CRM, helpdesk and inbox for compatible APIs, connectors and access permissions. Where integration is feasible, we connect to your tools rather than replacing them, with monitoring and refinement according to the agreed support scope.",
-	},
+  {
+    question: "How much does this cost?",
+    answer:
+      "It depends on the workflow or use case — a single chatbot is a smaller scope than an integration across several systems. After a short discovery conversation, you get a clear, scoped quote rather than a flat package price.",
+  },
+  {
+    question: "How long does it take to build?",
+    answer:
+      "A focused assistant for one task moves faster than a multi-system integration. Timelines are set after discovery, once the scope and the tools involved are clear.",
+  },
+  {
+    question: "What happens to our data?",
+    answer:
+      "Access is scoped to the integration’s needs. Before deployment, we agree on hosting, retention, access controls and model-training settings based on the selected provider and its terms. Any use of customer data for model training requires your explicit approval.",
+  },
+  {
+    question: "Will it work with the tools we already use?",
+    answer:
+      "We assess your existing CRM, helpdesk and inbox for compatible APIs, connectors and access permissions. Where integration is feasible, we connect to your tools rather than replacing them, with monitoring and refinement according to the agreed support scope.",
+  },
 ];
 ---
 
-<BaseLayout title="AI Integration & Automation | Attribute Corporate Solutions" description="Business AI assistants, custom agents, workflow automation, document processing and system integrations tailored to your organization.">
-	<section class="bg-brand-bg py-12 sm:py-16">
-		<div class="mx-auto max-w-7xl px-6 lg:px-8">
-			<div class="grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
-				<div class="max-w-xl">
-					<p class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading" data-reveal="up">
-						<a href="/services" class="text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground">
-							← All services
-						</a> / AI Integration
-					</p>
+<BaseLayout
+  title="AI Integration & Automation | Attribute Corporate Solutions"
+  description="Business AI assistants, custom agents, workflow automation, document processing and system integrations tailored to your organization."
+>
+  <section class="bg-brand-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
+        <div class="max-w-xl">
+          <p
+            class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading"
+            data-reveal="up"
+          >
+            <a
+              href="/services"
+              class="text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground"
+            >
+              ← All services
+            </a>{" "}
+            / AI Integration
+          </p>
 
-					<h1 class="mt-3 text-3xl font-extralight tracking-[-0.02em] text-brand-foreground sm:text-4xl lg:text-5xl" data-reveal="text">
-						AI that works inside your business, not a demo that sits outside it.
-					</h1>
+          <h1
+            class="mt-3 text-3xl font-extralight tracking-[-0.02em] text-brand-foreground sm:text-4xl lg:text-5xl"
+            data-reveal="text"
+          >
+            AI that works inside your business, not a demo that sits outside it.
+          </h1>
 
-					<p class="mt-6 max-w-xl text-sm leading-relaxed text-brand-muted" data-reveal="up">
-						No chat widget that just repeats your FAQ page. We build chatbots, automations and integrations that
-						answer real questions, remove manual steps, and plug into the tools you already use.
-					</p>
+          <p
+            class="mt-6 max-w-xl text-sm leading-relaxed text-brand-muted"
+            data-reveal="up"
+          >
+            No chat widget that just repeats your FAQ page. We build chatbots,
+            automations and integrations that answer real questions, remove
+            manual steps, and plug into the tools you already use.
+          </p>
 
-					<ul class="mt-7 flex flex-col gap-2.5" data-reveal="stagger">
-						{heroPoints.map((point) => (
-							<li class="flex items-center gap-2.5 text-sm text-brand-foreground">
-								<Check class="h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={2} />
-								{point}
-							</li>
-						))}
-					</ul>
+          <ul class="mt-7 flex flex-col gap-2.5" data-reveal="stagger">
+            {heroPoints.map((point) => (
+              <li class="flex items-center gap-2.5 text-sm text-brand-foreground">
+                <Check
+                  class="h-4 w-4 shrink-0 text-brand-accent"
+                  aria-hidden="true"
+                  stroke-width={2}
+                />
+                {point}
+              </li>
+            ))}
+          </ul>
 
-					<div class="mt-8 flex flex-wrap gap-3" data-reveal="up">
-						<a
-							href="/connect"
-							class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
-						>
-							Request a quote
-							<span aria-hidden="true">↗</span>
-						</a>
-						<a
-							href="/portfolio"
-							class="inline-flex items-center gap-1.5 rounded-full border border-brand-border px-6 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-surface"
-						>
-							See our work
-						</a>
-					</div>
+          <div class="mt-8 flex flex-wrap gap-3" data-reveal="up">
+            <a
+              href="/connect"
+              class="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-accent-foreground transition-opacity hover:opacity-90"
+            >
+              Request a quote
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="/portfolio"
+              class="inline-flex items-center gap-1.5 rounded-full border border-brand-border px-6 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-surface"
+            >
+              See our work
+            </a>
+          </div>
 
-					<ul class="mt-8 flex flex-wrap gap-2" data-reveal="stagger">
-						{proofPoints.map((point) => (
-							<li class="rounded-full border border-brand-border/70 px-3.5 py-1.5 text-xs font-medium text-brand-muted">
-								{point}
-							</li>
-						))}
-					</ul>
-				</div>
-
-				<AIIntegrationHeroVisual />
-			</div>
-		</div>
-	</section>
-
-	<section class="bg-brand-surface py-16 sm:py-20">
-		<div class="mx-auto max-w-6xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What we build</h2>
-			<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
-				{capabilities.map((capability) => (
-					<div class="rounded-2xl border border-brand-border/70 bg-brand-bg p-6">
-						<capability.icon class="h-7 w-7 text-brand-accent" aria-hidden="true" stroke-width={1.5} />
-						<h3 class="mt-4 text-lg font-semibold text-brand-foreground">{capability.title}</h3>
-						<p class="mt-2 text-sm leading-relaxed text-brand-muted">{capability.description}</p>
-					</div>
-				))}
-			</div>
-		</div>
-	</section>
-
-
-	<section class="bg-brand-bg py-16 sm:py-20">
-		<div class="mx-auto max-w-6xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center" data-reveal="up">What's included</h2>
-			<p
-				class="mx-auto mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.01em] text-brand-foreground sm:text-4xl text-center"
-				data-reveal="text"
-			>
-				Built around how your team already works. Not a chatbot bolted on top.
-			</p>
-			<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
-				{included.map((item) => (
-					<div class="flex items-start gap-3 rounded-xl border border-brand-border/70 bg-brand-bg p-4">
-						<item.icon class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" aria-hidden="true" stroke-width={1.75} />
-						<div>
-							<p class="text-sm font-semibold text-brand-foreground">{item.title}</p>
-							<p class="mt-1 text-sm leading-relaxed text-brand-muted">{item.description}</p>
-						</div>
-					</div>
-				))}
-			</div>
-		</div>
-	</section>
-
-	<AiIntegrationProcessAstroComponent />
-
-	<section class="bg-brand-bg py-16 sm:py-20" aria-labelledby="ai-platforms-heading">
-        <div class="mx-auto max-w-6xl px-6 lg:px-8">
-            <header class="mx-auto max-w-2xl text-center" data-reveal="up">
-                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted">Technology stack</p>
-                <h2 id="ai-platforms-heading" class="mt-4 text-3xl font-medium tracking-tight text-brand-foreground sm:text-4xl">The right intelligence. The right tools.</h2>
-                <p class="mt-4 text-sm leading-relaxed text-brand-muted">We select AI models, automation platforms and engineering tools to fit your workflow, existing systems and data requirements.</p>
-            </header>
-            <div class="mt-12 divide-y divide-brand-border/70 border-y border-brand-border/70">
-                {platformGroups.map((group) => (
-                    <div class="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:items-center md:gap-10" data-reveal="up">
-                        <div>
-                            <h3 class="text-base font-semibold text-brand-foreground">{group.title}</h3>
-                            <p class="mt-2 max-w-xs text-sm leading-relaxed text-brand-muted">{group.description}</p>
-                        </div>
-                        <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5" role="list">
-                            {group.tools.map((tool) => (
-                                <li class="group flex min-w-0 flex-col items-center gap-3 text-center">
-                                     <img
-										src={`/logos/${tool.logo}`}
-										alt=""
-										width={36}
-										height={36}
-										loading="lazy"
-										decoding="async"
-										class="h-9 w-9 shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
-									/>
-									<span class="max-w-full text-xs font-medium leading-snug text-brand-muted">
-										{tool.name}
-									</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
-            </div>
-            <p class="mt-5 text-center text-xs leading-relaxed text-brand-muted">Representative technology options. Final selection depends on project scope, compatibility, licensing and data requirements.</p>
+          <ul class="mt-8 flex flex-wrap gap-2" data-reveal="stagger">
+            {proofPoints.map((point) => (
+              <li class="rounded-full border border-brand-border/70 px-3.5 py-1.5 text-xs font-medium text-brand-muted">
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
-    </section>
 
-	<section class="bg-brand-bg py-16 sm:py-20">
-		<div class="mx-auto max-w-4xl px-6 lg:px-8">
-			<h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted" data-reveal="up">
-				Frequently asked questions
-			</h2>
-			<div class="mt-8 flex flex-col divide-y divide-brand-border/70 border-b border-brand-border/70" data-reveal="stagger">
-				{faqs.map((faq) => (
-					<details class="group py-5">
-						<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-brand-foreground">
-							{faq.question}
-							<ChevronDown
-								class="h-5 w-5 shrink-0 text-brand-muted transition-transform duration-200 group-open:rotate-180"
-								aria-hidden="true"
-								stroke-width={1.75}
-							/>
-						</summary>
-						<p class="mt-3 max-w-3xl text-sm leading-relaxed text-brand-muted">{faq.answer}</p>
-					</details>
-				))}
-			</div>
-		</div>
-	</section>
-	<ContactCta />
+        <AIIntegrationHeroVisual />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <h2
+        class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center"
+        data-reveal="up"
+      >
+        What we build
+      </h2>
+      <div
+        class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal="stagger"
+      >
+        {capabilities.map((capability) => (
+          <div class="rounded-2xl border border-brand-border/70 bg-brand-bg p-6">
+            <capability.icon
+              class="h-7 w-7 text-brand-accent"
+              aria-hidden="true"
+              stroke-width={1.5}
+            />
+            <h3 class="mt-4 text-lg font-semibold text-brand-foreground">
+              {capability.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              {capability.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-bg py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <h2
+        class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted text-center"
+        data-reveal="up"
+      >
+        What's included
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-3xl text-3xl font-normal tracking-[-0.01em] text-brand-foreground sm:text-4xl text-center"
+        data-reveal="text"
+      >
+        Built around how your team already works. Not a chatbot bolted on top.
+      </p>
+      <div
+        class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal="stagger"
+      >
+        {included.map((item) => (
+          <div class="flex items-start gap-3 rounded-xl border border-brand-border/70 bg-brand-bg p-4">
+            <item.icon
+              class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent"
+              aria-hidden="true"
+              stroke-width={1.75}
+            />
+            <div>
+              <p class="text-sm font-semibold text-brand-foreground">
+                {item.title}
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-brand-muted">
+                {item.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AiIntegrationProcessAstroComponent />
+
+  <section
+    class="bg-brand-bg py-16 sm:py-20"
+    aria-labelledby="ai-platforms-heading"
+  >
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <header class="mx-auto max-w-2xl text-center" data-reveal="up">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted">
+          Technology stack
+        </p>
+        <h2
+          id="ai-platforms-heading"
+          class="mt-4 text-3xl font-normal tracking-tight text-brand-foreground sm:text-4xl"
+        >
+          The right intelligence. The right tools.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-brand-muted">
+          We select AI models, automation platforms and engineering tools to fit
+          your workflow, existing systems and data requirements.
+        </p>
+      </header>
+      <div class="mt-12 divide-y divide-brand-border/70 border-y border-brand-border/70">
+        {platformGroups.map((group) => (
+          <div
+            class="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:items-center md:gap-10"
+            data-reveal="up"
+          >
+            <div>
+              <h3 class="text-base font-semibold text-brand-foreground">
+                {group.title}
+              </h3>
+              <p class="mt-2 max-w-xs text-sm leading-relaxed text-brand-muted">
+                {group.description}
+              </p>
+            </div>
+            <ul
+              class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5"
+              role="list"
+            >
+              {group.tools.map((tool) => (
+                <li class="group flex min-w-0 flex-col items-center gap-3 text-center">
+                  <img
+                    src={`/logos/${tool.logo}`}
+                    alt=""
+                    width={36}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-9 w-9 shrink-0 object-contain transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+                  />
+                  <span class="max-w-full text-xs font-medium leading-snug text-brand-muted">
+                    {tool.name}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 text-center text-xs leading-relaxed text-brand-muted">
+        Representative technology options. Final selection depends on project
+        scope, compatibility, licensing and data requirements.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-brand-bg py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-6 lg:px-8">
+      <h2
+        class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted"
+        data-reveal="up"
+      >
+        Frequently asked questions
+      </h2>
+      <div
+        class="mt-8 flex flex-col divide-y divide-brand-border/70 border-b border-brand-border/70"
+        data-reveal="stagger"
+      >
+        {faqs.map((faq) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-brand-foreground">
+              {faq.question}
+              <ChevronDown
+                class="h-5 w-5 shrink-0 text-brand-muted transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+                stroke-width={1.75}
+              />
+            </summary>
+            <p class="mt-3 max-w-3xl text-sm leading-relaxed text-brand-muted">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <ContactCta />
 </BaseLayout>
