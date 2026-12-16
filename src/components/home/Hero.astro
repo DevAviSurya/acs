@@ -484,6 +484,57 @@ const examplePrompts = [
 			padding: 0.5rem 0.9rem;
 		}
 	}
+
+	/* Homepage-only dark treatment. Set --home-header-height on the page
+	   to the actual height of an in-flow header, or 0px for an overlay header. */
+	.hero {
+		--color-brand-bg: #080808;
+		--color-brand-surface: #151515;
+		--color-brand-foreground: #f7f7f7;
+		--color-brand-muted: #b8b8b8;
+		--color-brand-border: rgba(255, 255, 255, 0.24);
+		--color-brand-accent: #f7f7f7;
+		--color-brand-accent-foreground: #080808;
+		background: var(--color-brand-bg);
+		min-height: calc(100vh - var(--home-header-height, 72px));
+		min-height: calc(100svh - var(--home-header-height, 72px));
+		display: grid;
+		place-items: center;
+		isolation: isolate;
+		color-scheme: dark;
+	}
+
+
+	.hero-inner {
+		padding: clamp(5rem, 10vh, 8rem) 1.5rem;
+	}
+
+	.hero-subheading::before {
+		background: radial-gradient(ellipse at center, #080808 0%, transparent 75%);
+	}
+
+	.hero-chip,
+	:global(.hero .hero-service-choices-list a) {
+		background: rgba(8, 8, 8, 0.6);
+	}
+
+	.hero-chip:hover,
+	:global(.hero .hero-service-choices-list a:hover) {
+		background: #202020;
+	}
+
+	.hero-chip[aria-pressed='true'],
+	.hero-chip[aria-pressed='true']:hover {
+		background: var(--color-brand-accent);
+		color: var(--color-brand-accent-foreground);
+	}
+
+	@media (max-width: 480px) {
+		.hero-inner {
+			padding: 5rem 1.25rem;
+		}
+	}
+
 </style>
 
 <script>
@@ -820,7 +871,7 @@ const examplePrompts = [
 	const heroGridCanvas = document.querySelector<HTMLCanvasElement>('.hero-grid');
 
 	if (heroSection && heroGridCanvas) {
-		gridRipple = initGridRipple(heroSection, heroGridCanvas);
+		gridRipple = initGridRipple(heroSection, heroGridCanvas, { theme: 'dark' });
 
 		// Clicking anywhere on the background grid itself (the canvas is
 		// pointer-events: none, so these clicks land on .hero section)

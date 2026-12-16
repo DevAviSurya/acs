@@ -28,7 +28,8 @@ export interface GridRippleHandle {
 	destroy(): void;
 }
 
-export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement): GridRippleHandle {
+export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement, appearance: { theme?: 'light' | 'dark' } = {}): GridRippleHandle {
+	const dark = appearance.theme === 'dark';
 	const context = canvas.getContext('2d');
 	if (!context) return { triggerWave: () => {}, destroy: () => {} };
 
@@ -106,10 +107,10 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		centerY = height * (stacked ? 0.52 : 0.51);
 
 		const floor = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, width * 0.63);
-		floor.addColorStop(0, 'rgba(72, 72, 72, .18)');
-		floor.addColorStop(0.49, 'rgba(72, 72, 72, .12)');
-		floor.addColorStop(0.78, 'rgba(72, 72, 72, .07)');
-		floor.addColorStop(1, 'rgba(72, 72, 72, 0)');
+		floor.addColorStop(0, dark ? 'rgba(235, 235, 235, .28)' : 'rgba(72, 72, 72, .18)');
+		floor.addColorStop(0.49, dark ? 'rgba(235, 235, 235, .19)' : 'rgba(72, 72, 72, .12)');
+		floor.addColorStop(0.78, dark ? 'rgba(235, 235, 235, .10)' : 'rgba(72, 72, 72, .07)');
+		floor.addColorStop(1, dark ? 'rgba(235, 235, 235, 0)' : 'rgba(72, 72, 72, 0)');
 		floorGradient = floor;
 
 		const edgeFade = context.createLinearGradient(0, 0, width, 0);
