@@ -16,8 +16,10 @@ const isHome = Astro.url.pathname.replace(/\/+$/, '') === '';
 >
 	<div class="header-bar relative mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
 		<a href="/" class="flex flex-col leading-tight" aria-label={`${siteConfig.name} — home`}>
-			<span class="text-lg font-semibold tracking-tight text-brand-foreground">{siteConfig.shortName}</span>
-			<span class="text-[10px] uppercase tracking-[0.2em] text-brand-muted">Corporate Solutions</span>
+			<!-- <span class="text-lg font-semibold tracking-tight text-brand-foreground">{siteConfig.shortName}</span>
+			<span class="text-[10px] uppercase tracking-[0.2em] text-brand-muted">Corporate Solutions</span> -->
+			<img src="brand/logo-light.png" alt="Attribute Corporate Solutions" class="brand-logo logo-on-dark" width="180" height="54" />
+			<img src="brand/logo-dark.png" alt="Attribute Corporate Solutions" class="brand-logo logo-on-light" width="180" height="54" />
 		</a>
 
 		<nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
@@ -262,6 +264,34 @@ const isHome = Astro.url.pathname.replace(/\/+$/, '') === '';
 </script>
 
 <style>
+
+	/* Logo sizing and visibility for light/dark variants. */
+	.brand {
+		display: flex; align-items: center; flex-shrink: 0
+	}
+	.brand-logo {
+		width: 180px; height: auto; object-fit: contain;
+	}
+
+	/* default light header */
+	.logo-on-light { display: block; }
+	.logo-on-dark { display: none; }
+	
+	.site-header[data-dark] .logo-on-light { display: none; }
+	.site-header[data-dark] .logo-on-dark { display: block; }
+	@media (max-width: 767px) {
+		.brand-logo {
+			width: 136px; 
+		}
+	}
+	.brand img{
+		width: 180px; height: auto
+	}
+	.logo-on-dark { display: block; }
+	.logo-on-light { display: none; }
+
+	header.is-scrolled .logo-on-dark { display: none; }
+	header.is-scrolled .logo-on-light { display: block; }
 	.site-header {
 		background-color: rgba(255, 255, 255, .88);
 		-webkit-backdrop-filter: saturate(180%) blur(20px);
