@@ -26,9 +26,10 @@ export interface GridRippleHandle {
 	 * render loop running indefinitely once the pointer stops/leaves. */
 	triggerWave(clientX: number, clientY: number): void;
 	destroy(): void;
+	setPaused?(paused: boolean): void;
 }
 
-export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement, appearance: { theme?: 'light' | 'dark' } = {}): GridRippleHandle {
+export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement, appearance: { theme?: 'light' | 'dark'; immersive?: boolean } = {}): GridRippleHandle {
 	const dark = appearance.theme === 'dark';
 	const context = canvas.getContext('2d');
 	if (!context) return { triggerWave: () => {}, destroy: () => {} };
@@ -82,6 +83,8 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	let lastTime = 0;
 	let currentTime = 0;
 	let visible = true;
+	let paused = false;
+	let ambientTime = 0;
 
 	// Hoisted out of render(): these three gradients depend only on
 	// width/height (via centerX/centerY/unit below), never on the mouse or
@@ -101,15 +104,15 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	let verticalFadeGradient: CanvasGradient | null = null;
 
 	const buildGradients = () => {
-		unit = Math.min(height * 0.126, width * 0.087);
+		unit = Math.min(height * (appearance.immersive ? 0.112 : 0.126), width * (appearance.immersive ? 0.052 : 0.087));
 		const stacked = width < 760;
 		centerX = width * (stacked ? 0.48 : 0.5);
-		centerY = height * (stacked ? 0.52 : 0.51);
+		centerY = height * (appearance.immersive ? (stacked ? 0.70 : 0.61) : (stacked ? 0.52 : 0.51));
 
-		const floor = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, width * 0.63);
-		floor.addColorStop(0, dark ? 'rgba(235, 235, 235, .28)' : 'rgba(72, 72, 72, .18)');
-		floor.addColorStop(0.49, dark ? 'rgba(235, 235, 235, .19)' : 'rgba(72, 72, 72, .12)');
-		floor.addColorStop(0.78, dark ? 'rgba(235, 235, 235, .10)' : 'rgba(72, 72, 72, .07)');
+		const floor = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, width * (appearance.immersive ? 0.48 : 0.63));
+		floor.addColorStop(0, dark ? 'rgba(235, 235, 235, .26)' : 'rgba(72, 72, 72, .18)');
+		floor.addColorStop(0.49, dark ? 'rgba(235, 235, 235, .15)' : 'rgba(72, 72, 72, .12)');
+		floor.addColorStop(0.78, dark ? 'rgba(235, 235, 235, .06)' : 'rgba(72, 72, 72, .07)');
 		floor.addColorStop(1, dark ? 'rgba(235, 235, 235, 0)' : 'rgba(72, 72, 72, 0)');
 		floorGradient = floor;
 
@@ -163,7 +166,13 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 			const rearCorner = softBend(-x - 2.1, 3.6) * softBend(-z - 1.35, 2.75);
 			const nearCorner = softBend(-x - 2.84, 3.7) * softBend(z - 1.63, 3.2);
 			let y = 0.96 * back - 0.66 * shoulder - 0.46 * front + 0.86 * rearCorner - 0.78 * nearCorner;
-			for (const wave of waves) {
+			if (appearance.immersive) {
+                const t = ambientTime * 0.00028;
+                y += 0.68 * Math.sin(x * 0.48 + z * 0.29 + t)
+                   + 0.39 * Math.cos(z * 0.75 - x * 0.22 - t * 0.83)
+                   + 0.23 * Math.sin(x * 0.9 - z * 0.55 + t * 1.2);
+            }
+            for (const wave of waves) {
 				const elapsed = currentTime - wave.start;
 				if (elapsed < 0 || elapsed > wave.duration) continue;
 				const amplitude = wave.peakAmplitude * Math.sin(Math.PI * (elapsed / wave.duration));
@@ -193,9 +202,9 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 
 		context.lineCap = 'butt';
 		context.strokeStyle = floorGradient;
-		context.lineWidth = 0.7;
+		context.lineWidth = appearance.immersive ? 0.48 : 0.7;
 		context.beginPath();
-		const halfCells = 60;
+		const halfCells = appearance.immersive ? (width < 760 ? 52 : 78) : 60;
 		for (let line = -halfCells; line <= halfCells; line++) {
 			const coordinate = (line * 10) / halfCells;
 			traceGrid(coordinate, true);
@@ -214,7 +223,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	};
 
 	const queue = () => {
-		if (!frame && visible && !motion.matches) frame = requestAnimationFrame(animate);
+		if (!frame && visible && !document.hidden && !paused && !motion.matches) frame = requestAnimationFrame(animate);
 	};
 
 	// Caps the actual canvas redraw (the expensive part) at ~30fps while the
@@ -231,6 +240,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		const elapsed = Math.min(frameElapsed, 48);
 		lastTime = time;
 		currentTime = time;
+		if (appearance.immersive) ambientTime += elapsed;
 
 		waves = waves.filter((wave) => time - wave.start < wave.duration);
 
@@ -243,7 +253,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 			Math.abs(target.x - view.x) + Math.abs(target.y - view.y) + Math.abs(target.ripple - view.ripple);
 		if (remaining <= 0.001) Object.assign(view, target);
 
-		const stillActive = moving || waves.length > 0;
+		const stillActive = moving || waves.length > 0 || !!appearance.immersive;
 		// Always draw the final settle frame (stillActive just went false) so
 		// the view doesn't visibly stop short of its target.
 		if (!stillActive || time - lastRenderTime >= RENDER_INTERVAL_MS) {
@@ -277,8 +287,8 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		const pitch = 0.55 + view.y * 0.038;
 		const stacked = width < 760;
 		const centerX = width * (stacked ? 0.48 : 0.5);
-		const centerY = height * (stacked ? 0.52 : 0.51);
-		const unit = Math.min(height * 0.126, width * 0.087);
+		const centerY = height * (appearance.immersive ? (stacked ? 0.70 : 0.61) : (stacked ? 0.52 : 0.51));
+		const unit = Math.min(height * (appearance.immersive ? 0.112 : 0.126), width * (appearance.immersive ? 0.052 : 0.087));
 		const across = (((normalizedX + 1) * width) / 2 - centerX) / unit;
 		const depth = (((normalizedY + 1) * height) / 2 - centerY) / (unit * Math.sin(pitch));
 		const x = across * Math.cos(yaw) - depth * Math.sin(yaw);
@@ -287,7 +297,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	};
 
 	const triggerWave = (clientX: number, clientY: number) => {
-		if (motion.matches || !width || !height) return;
+		if (paused || motion.matches || !width || !height) return;
 		const rect = container.getBoundingClientRect();
 		if (!rect.width || !rect.height) return;
 		const normalizedX = (2 * (clientX - rect.left)) / rect.width - 1;
@@ -311,7 +321,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	container.addEventListener(
 		'pointermove',
 		(event) => {
-			if (motion.matches || !width || !height) return;
+			if (paused || motion.matches || !width || !height) return;
 			const now = performance.now();
 			if (now - lastTrailTime < MOUSE_TRAIL_THROTTLE_MS) return;
 			lastTrailTime = now;
@@ -336,6 +346,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 			cancelAnimationFrame(frame);
 			frame = 0;
 			lastTime = 0;
+			waves = [];
 			Object.assign(target, { x: 0, y: 0, ripple: 0 });
 			Object.assign(view, target);
 			render();
@@ -358,9 +369,19 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	});
 	intersectionObserver.observe(container);
 
-	resize();
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
+        else queue();
+    }, options);
+    resize();
+    if (appearance.immersive) queue();
 
-	return {
+    return {
+        setPaused: (value: boolean) => {
+            paused = value;
+            if (paused) { cancelAnimationFrame(frame); frame = 0; lastTime = 0; waves = []; render(); }
+            else queue();
+        },
 		triggerWave,
 		destroy: () => {
 			resizeObserver.disconnect();

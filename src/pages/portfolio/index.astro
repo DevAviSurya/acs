@@ -3,7 +3,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ContactCta from "../../components/home/ContactCta.astro";
 import {
   portfolioProjects,
-  portfolioFilters,
   serviceBySlug,
 } from "../../data/portfolio";
 
@@ -12,10 +11,10 @@ const count = String(portfolioProjects.length).padStart(2, "0");
 
 <BaseLayout
   title="Portfolio"
-  description="A look at the kind of websites, AI integrations, SEO & AEO programs, marketing campaigns, design and merchandise work Attribute Corporate Solutions delivers."
+  description="Explore completed website, branding, custom WordPress and SEO projects by Attribute Corporate Solutions."
 >
   <section
-    aria-labelledby="contact-hero-heading"
+    aria-labelledby="portfolio-hero-heading"
     class="bg-brand-bg py-16 sm:py-24 lg:py-28"
   >
     <div class="mx-auto max-w-5xl px-6 lg:px-8">
@@ -26,19 +25,17 @@ const count = String(portfolioProjects.length).padStart(2, "0");
         Our work · 01 — {count}
       </p>
       <h1
-        id="contact-hero-heading"
+        id="portfolio-hero-heading"
         data-reveal="text"
         class="mt-5 text-center text-[clamp(2.6rem,4vw,4rem)] font-light leading-[0.99] tracking-[-0.06em] text-brand-foreground"
       >
         Work that shows <span class="text-brand-muted">what we can do.</span>
       </h1>
       <p
-        class="mt-6 mx-w-5xl text-center text-sm leading-relaxed text-brand-muted sm:text-lg"
+        class="mt-6 max-w-5xl text-center text-sm leading-relaxed text-brand-muted sm:text-lg"
         data-reveal="up"
       >
-        Illustrative examples of the work we deliver across websites, AI
-        integration, search visibility, marketing, design and merchandise — real
-        case studies are added here as projects complete.
+        From brand identity to digital experiences, explore the real projects we have designed, developed and delivered.
       </p>
 
       <div
@@ -87,34 +84,16 @@ const count = String(portfolioProjects.length).padStart(2, "0");
           </span>
         </div>
 
-        <!-- <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by service" data-reveal="up">
-					{portfolioFilters.map((filter, i) => (
-						<button
-							type="button"
-							data-filter={filter.slug}
-							aria-pressed={i === 0 ? 'true' : 'false'}
-							class="rounded-full border border-brand-border px-5 py-2.5 text-sm font-medium text-brand-muted transition-colors hover:text-brand-foreground aria-pressed:border-brand-accent aria-pressed:bg-brand-accent aria-pressed:text-brand-accent-foreground"
-						>
-							{filter.label}
-						</button>
-					))}
-				</div> -->
-
         <ol
-          class="mt-10 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3"
+          class:list={["mt-10 grid list-none grid-cols-1 gap-x-8 gap-y-12 p-0 sm:grid-cols-2", portfolioProjects.length > 2 && "lg:grid-cols-3"]}
           data-reveal="stagger"
           data-portfolio-list
         >
           {portfolioProjects.map((project) => {
             const primary = serviceBySlug.get(project.categories[0]);
-            const tags = project.categories
-              .map((slug) => serviceBySlug.get(slug))
-              .filter((service): service is NonNullable<typeof service> =>
-                Boolean(service),
-              );
             return (
               <li
-                class="min-w-0"
+                class="group flex min-w-0 flex-col"
                 data-categories={project.categories.join(" ")}
                 data-portfolio-card
               >
@@ -128,9 +107,9 @@ const count = String(portfolioProjects.length).padStart(2, "0");
                         class="flex items-center gap-1.5 border-b border-black/5 px-3 py-2"
                         aria-hidden="true"
                       >
-                        <span class="h-1.5 w-1.5 rounded-full"></span>
-                        <span class="h-1.5 w-1.5 rounded-full"></span>
-                        <span class="h-1.5 w-1.5 rounded-full"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-muted/40"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-muted/40"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-muted/40"></span>
                       </div>
                       <div class="relative aspect-[16/10] overflow-hidden">
                         <img
@@ -161,16 +140,30 @@ const count = String(portfolioProjects.length).padStart(2, "0");
                   <h3 class="mt-3 text-xl font-semibold tracking-tight">
                     {project.title}
                   </h3>
-                  <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-brand-muted">
+                  <p class="mt-3 text-sm leading-relaxed text-brand-muted">
                     {project.description}
                   </p>
-                  {/* <ul class="mt-6 flex flex-wrap gap-2">
-											{tags.map((service) => (
-												<li class="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wide">
-													{service.title}
-												</li>
-											))}
-										</ul> */}
+                  {project.deliverables?.length ? (
+                    <ul class="mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Services delivered">
+                      {project.deliverables.map((item) => (
+                        <li class="rounded-full border border-brand-border px-3 py-1 text-xs text-brand-muted">{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {project.technologies?.length ? (
+                    <p class="mt-4 text-xs text-brand-muted">
+                      <span class="font-semibold">Technology:</span> {project.technologies.join(" · ")}
+                    </p>
+                  ) : null}
+                  {project.website && (
+                    <div class="mt-auto pt-6">
+                      <a href={project.website} target="_blank" rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title} live website (opens in a new tab)`}
+                        class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-foreground underline decoration-brand-border underline-offset-8 transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent">
+                        Visit live website <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               </li>
             );

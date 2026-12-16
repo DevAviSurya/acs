@@ -11,7 +11,7 @@ html {
 	font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 	/* Baseline weight for regular content; headings and any element with an
 	   explicit font-* utility (font-semibold, font-bold, ...) override this. */
-	font-weight: 500;
+	font-weight: 400;
 	/* Reserve the scrollbar gutter up front so pinning a tall section (see
 	   AppleComputerHero) never shifts the viewport width mid-refresh — GSAP's
 	   ScrollTrigger reacts to that width change with a reentrant refresh that
@@ -37,7 +37,7 @@ h6 {
 	--color-brand-surface: #f7f7f7;
 	--color-brand-border: #d6d6d6;
 	--color-brand-foreground: #0d0d0d;
-	--color-brand-muted: #707070;
+	--color-brand-muted: #56544c;
 	--color-brand-accent: #000;
 	--color-brand-accent-foreground: #eae8e4;
 	--color-brand-blue: #0975ff;
@@ -50,6 +50,9 @@ h6 {
 	   selectors above. */
 	--font-heading: var(--font-rethink-sans), "Rethink Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	/* overwrite tailwind css class for font-size from 1rem to 0.875rem */
+	--text-base: 0.875rem; 
 }
 
 /* SplitText's line-mask reveal (src/scripts/scroll-reveal.ts, data-reveal="text")
