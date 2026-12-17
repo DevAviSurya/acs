@@ -84,7 +84,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 	let currentTime = 0;
 	let visible = true;
 	let paused = false;
-	let ambientTime = 0;
+	const ambientTime = 0;
 
 	// Hoisted out of render(): these three gradients depend only on
 	// width/height (via centerX/centerY/unit below), never on the mouse or
@@ -240,7 +240,6 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 		const elapsed = Math.min(frameElapsed, 48);
 		lastTime = time;
 		currentTime = time;
-		if (appearance.immersive) ambientTime += elapsed;
 
 		waves = waves.filter((wave) => time - wave.start < wave.duration);
 
@@ -253,7 +252,7 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
 			Math.abs(target.x - view.x) + Math.abs(target.y - view.y) + Math.abs(target.ripple - view.ripple);
 		if (remaining <= 0.001) Object.assign(view, target);
 
-		const stillActive = moving || waves.length > 0 || !!appearance.immersive;
+		const stillActive = moving || waves.length > 0;
 		// Always draw the final settle frame (stillActive just went false) so
 		// the view doesn't visibly stop short of its target.
 		if (!stillActive || time - lastRenderTime >= RENDER_INTERVAL_MS) {
@@ -374,7 +373,6 @@ export function initGridRipple(container: HTMLElement, canvas: HTMLCanvasElement
         else queue();
     }, options);
     resize();
-    if (appearance.immersive) queue();
 
     return {
         setPaused: (value: boolean) => {

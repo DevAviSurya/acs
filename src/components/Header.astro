@@ -18,8 +18,8 @@ const isHome = Astro.url.pathname.replace(/\/+$/, '') === '';
 		<a href="/" class="flex flex-col leading-tight" aria-label={`${siteConfig.name} — home`}>
 			<!-- <span class="text-lg font-semibold tracking-tight text-brand-foreground">{siteConfig.shortName}</span>
 			<span class="text-[10px] uppercase tracking-[0.2em] text-brand-muted">Corporate Solutions</span> -->
-			<img src="brand/logo-light.png" alt="Attribute Corporate Solutions" class="brand-logo logo-on-dark" width="180" height="54" />
-			<img src="brand/logo-dark.png" alt="Attribute Corporate Solutions" class="brand-logo logo-on-light" width="180" height="54" />
+			<img src="/brand/logo-light.svg" alt="Attribute Corporate Solutions" class="brand-logo logo-on-dark" width="180" height="54" />
+			<img src="/brand/logo-dark.svg" alt="Attribute Corporate Solutions" class="brand-logo logo-on-light" width="180" height="54" />
 		</a>
 
 		<nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
@@ -284,14 +284,14 @@ const isHome = Astro.url.pathname.replace(/\/+$/, '') === '';
 			width: 136px; 
 		}
 	}
-	.brand img{
-		width: 180px; height: auto
-	}
-	.logo-on-dark { display: block; }
-	.logo-on-light { display: none; }
 
-	header.is-scrolled .logo-on-dark { display: none; }
-	header.is-scrolled .logo-on-light { display: block; }
+
+	.site-header[data-services-open] .logo-on-dark,
+	.site-header[data-open] .logo-on-dark {
+		display: none;
+	}
+
+
 	.site-header {
 		background-color: rgba(255, 255, 255, .88);
 		-webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -307,6 +307,11 @@ const isHome = Astro.url.pathname.replace(/\/+$/, '') === '';
 		--color-brand-accent: #f5f5f7;
 		--color-brand-accent-foreground: #080808;
 	}
+	/* Override when Services mega menu or mobile menu opens */
+	.site-header[data-services-open] .logo-on-light,
+	.site-header[data-open] .logo-on-light {
+		display: block;
+	}
 	/* Menus use the existing light brand palette for readability. */
 	.site-header[data-open], .site-header[data-services-open] {
 		background-color: #fff;
@@ -320,5 +325,11 @@ const isHome = Astro.url.pathname.replace(/\/+$/, '') === '';
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.site-header { transition: none; }
+	}
+	/* Mobile logo size */
+	@media (max-width: 767px) {
+		.brand-logo {
+			width: 136px;
+		}
 	}
 </style>

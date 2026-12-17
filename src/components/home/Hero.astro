@@ -18,16 +18,33 @@ const services = [
   <canvas class="hero-grid" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="hero-eyebrow"><span aria-hidden="true"></span> Technology. Creativity. Connected.</p>
-      <h1 id="attribute-hero-heading" class="hero-heading">You imagine.<br />We create.</h1>
+      <p class="hero-eyebrow"> Digital solutions  . Creative experiences . One partner</p>
+      <h1 id="attribute-hero-heading" class="hero-heading">You imagine. We create.</h1>
       </div>
     <div class="hero-detail">
-      <p class="hero-subheading">From intelligent digital products to meaningful brand experiences. One partner to bring your ideas to life.</p>
+      <!-- <p class="hero-subheading">From intelligent digital products to meaningful brand experiences. One partner to bring your ideas to life.</p> -->
+         <p class="hero-subheading">
+            Every great idea starts with a ripple.
+        </p>
+
+         <span class="hero-interaction-hint">
+           Click to make a ripple.
+        </span>
       <div class="hero-actions">
         <a class="hero-primary" href={startProjectHref}>Start your project <ArrowUpRight aria-hidden="true" size={17} /></a>
         <a class="hero-secondary" href={portfolioHref}>Explore our work <ArrowUpRight aria-hidden="true" size={17} /></a>
       </div>
+     
     </div>
+    <!-- <div class="hero-interaction">
+        <p class="hero-interaction-tagline">
+            Every great idea starts with a ripple.
+        </p>
+
+        <span class="hero-interaction-hint">
+            Move your cursor to explore
+        </span>
+    </div> -->
     <div class="hero-footer">
       <!-- <button class="hero-motion" type="button" aria-pressed="false" hidden>Pause animation</button> -->
       <nav class="hero-capabilities" aria-label="Our services">
@@ -85,10 +102,11 @@ const services = [
     text-wrap: balance;
 }
   .hero-eyebrow {
+    color: #8e8e8e;
     justify-content: center;
     margin-bottom: 1.15rem;
 }
-  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: #e5e5e5; box-shadow: 0 0 12px #ffffff65; }
+
   
 .hero-detail {
     align-self: start;
@@ -102,7 +120,7 @@ const services = [
     line-height: 1.65;
     max-width: 36rem;
     margin: 0 auto;
-    color: #c0c0c0;
+    color: #8e8e8e;
 }
 
 .hero-actions {
@@ -118,6 +136,36 @@ const services = [
   .hero-secondary { background: #080808b0; color: #f7f7f5; border: 1px solid #ffffff40; }
   .hero-primary:hover { background: #dcdcdc; transform: translateY(-2px); }
   .hero-secondary:hover { background: #222; border-color: #ffffff90; transform: translateY(-2px); }
+
+  .hero-interaction {
+    align-self: end;
+    text-align: center;
+    padding-bottom: 2.5rem;
+    pointer-events: none;
+  }
+
+  .hero-interaction-tagline {
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      color: rgba(255, 255, 255, 0.8);
+  }
+
+  .hero-interaction-hint {
+      display: block;
+      margin-top: 1.25rem;
+      margin-bottom:  1.25rem;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: #8e8e8e
+  }
+
+  @media (hover: none), (pointer: coarse) {
+      .hero-interaction-hint {
+          display: none;
+      }
+  }
   .hero-footer {
     grid-column: 1 / -1;
     grid-row: 4;
@@ -125,7 +173,7 @@ const services = [
     border-width: 0;
 }
   .hero-capabilities { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
-  .hero-capabilities a { font-size: .8rem; color: #bdbdbd; text-decoration: none; transition: color .2s; }
+  .hero-capabilities a { font-size: .8rem; color: var(--color-brand-bg); text-decoration: none; transition: color .2s; }
   .hero-capabilities a:hover { color: white; }
   .hero a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
   .hero-motion { position: absolute; right: 0; bottom: calc(100% + 12px); background: transparent; border: 0; color: #aaa; font: inherit; font-size: .75rem; cursor: pointer; }
