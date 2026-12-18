@@ -1,805 +1,1056 @@
 ---
-import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowRight from "@lucide/astro/icons/arrow-right";
 // Content-based recreation of the completed Ascend project, not a screenshot.
 const featureCards = [
-	{ title: 'Business Analysis', blurb: 'From fundamentals to strategic analysis.' },
-	{ title: 'Project Management', blurb: 'Practical project delivery capabilities.' },
-	{ title: 'Leadership & Strategic Management', blurb: 'Lead change with confidence.' },
+  {
+    title: "Business Analysis",
+    blurb: "From fundamentals to strategic analysis.",
+  },
+  {
+    title: "Project Management",
+    blurb: "Practical project delivery capabilities.",
+  },
+  {
+    title: "Leadership & Strategic Management",
+    blurb: "Lead change with confidence.",
+  },
 ];
 
 const stages = [
-	{
-		number: '01',
-		name: 'Plan',
-		description: 'Define the audience, content and user journey before designing the interface.',
-	},
-	{
-		number: '02',
-		name: 'Design',
-		description: 'Translate your identity into a clear, considered digital experience.',
-	},
-	{
-		number: '03',
-		name: 'Develop',
-		description: 'Build maintainable, responsive interfaces with performance in mind.',
-	},
-	{
-		number: '04',
-		name: 'Launch',
-		description: 'Validate the experience across devices and prepare for a confident launch.',
-	},
+  {
+    number: "01",
+    name: "Plan",
+    description:
+      "Define the audience, content and user journey before designing the interface.",
+  },
+  {
+    number: "02",
+    name: "Design",
+    description:
+      "Translate your identity into a clear, considered digital experience.",
+  },
+  {
+    number: "03",
+    name: "Develop",
+    description:
+      "Build maintainable, responsive interfaces with performance in mind.",
+  },
+  {
+    number: "04",
+    name: "Launch",
+    description:
+      "Validate the experience across devices and prepare for a confident launch.",
+  },
 ];
 
 // Astro frontmatter syntax, not JSX — this is what the site is actually
 // built with, so the "code" stage stays honest about the stack.
 const codeLines = [
-	'---',
-	"import Hero from './Hero.astro';",
-	"import Programs from './Programs.astro';",
-	'---',
-	'<Layout title="Ascend">',
-	'  <Hero />',
-	'  <Programs />',
-	'  <Contact />',
-	'</Layout>',
+  "---",
+  "import Hero from './Hero.astro';",
+  "import Programs from './Programs.astro';",
+  "---",
+  '<Layout title="Ascend">',
+  "  <Hero />",
+  "  <Programs />",
+  "  <Contact />",
+  "</Layout>",
 ];
 ---
 
 <div class="ws-section" data-ws-section>
-	<div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
-			<div class="lg:self-start" data-ws-text>
-				<!-- <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Website &amp; App Development</p> -->
-				<!-- <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-2xl">Digital experiences, built with purpose.</h2> -->
-				<!-- <p class="mt-3 text-base leading-relaxed text-white/60">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
+    <div class="hidden md:block lg:self-start" data-ws-text>
+      <!-- <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 font-heading">Website &amp; App Development</p> -->
+      <!-- <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-2xl">Digital experiences, built with purpose.</h2> -->
+      <!-- <p class="mt-3 text-base leading-relaxed text-white/60">
 					We design and develop websites and applications around real business needs — from the first blueprint to a responsive, launch-ready experience.
 				</p> -->
 
-				<ol class="mt-5 flex flex-col gap-3" data-ws-stage-list>
-					{stages.map((stage, index) => (
-						<li class="ws-stage-item mb-5" data-ws-stage={index}>
-							<div class="ws-stage-row">
-								<span class="ws-stage-number">{stage.number}</span>
-								<span class="ws-stage-name">{stage.name}</span>
-							</div>
-							{/* <p class="ws-stage-desc">{stage.description}</p> */}
-						</li>
-					))}
-				</ol>
+      <ol class="mt-5 flex flex-col gap-3" data-ws-stage-list>
+        {stages.map((stage, index) => (
+          <li class="ws-stage-item mb-5" data-ws-stage={index}>
+            <div class="ws-stage-row">
+              <span class="ws-stage-number">{stage.number}</span>
+              <span class="ws-stage-name">{stage.name}</span>
+            </div>
+            {/* <p class="ws-stage-desc">{stage.description}</p> */}
+          </li>
+        ))}
+      </ol>
 
-				<a href="/services/website" class="ws-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground">
-					Explore Development
-					<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" stroke-width={2} />
-				</a>
-				<a href="https://ascendlearning.courses/" target="_blank" rel="noopener noreferrer" class="ml-4 inline-block text-sm text-brand-muted hover:text-brand-foreground underline underline-offset-4">View live project ↗</a>
-			</div>
+      <a
+        href="/services/website"
+        class="ws-cta group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground"
+      >
+        Explore Development
+        <ArrowRight
+          class="h-4 w-4 transition-transform group-hover:translate-x-1"
+          aria-hidden="true"
+          stroke-width={2}
+        />
+      </a>
+      <a
+        href="https://ascendlearning.courses/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ml-4 inline-block text-sm text-brand-muted hover:text-brand-foreground underline underline-offset-4"
+      >
+        View live project ↗
+      </a>
+    </div>
 
-			<div class="relative min-w-0" data-ws-stage-wrap>
-			<p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-brand-muted">Client project · Recreated preview</p>
-				<div class="ws-stage" data-ws-stage-area>
-					<div class="ws-browser" data-ws-browser>
-						<div class="ws-chrome">
-							<span class="ws-dot"></span>
-							<span class="ws-dot"></span>
-							<span class="ws-dot"></span>
-							<span class="ws-url">ascendlearning.courses</span>
-						</div>
+    <div class="relative min-w-0" data-ws-stage-wrap>
+      <p class="mb-2 text-left text-[10px] font-medium tracking-[0.12em] uppercase text-brand-muted">
+        Client project · Recreated preview
+      </p>
+      <div class="ws-stage" data-ws-stage-area>
+        <div class="ws-browser" data-ws-browser>
+          <div class="ws-chrome">
+            <span class="ws-dot"></span>
+            <span class="ws-dot"></span>
+            <span class="ws-dot"></span>
+            <span class="ws-url">ascendlearning.courses</span>
+          </div>
 
-						<div class="ws-viewport">
-							<div class="ws-page ws-page--wire" data-ws-wireframe aria-hidden="true">
-								<div class="ws-nav">
-									<span class="ws-wire-block ws-wire-block--logo"></span>
-									<span class="ws-wire-line"></span>
-									<span class="ws-wire-line"></span>
-									<span class="ws-wire-line"></span>
-									<span class="ws-wire-pill"></span>
-								</div>
-								<div class="ws-hero">
-									<span class="ws-wire-line ws-wire-line--wide"></span>
-									<span class="ws-wire-line ws-wire-line--wide"></span>
-									<span class="ws-wire-line ws-wire-line--short"></span>
-									<span class="ws-wire-pill ws-wire-pill--cta"></span>
-								</div>
-								<div class="ws-grid-row">
-									<span class="ws-wire-card"></span>
-									<span class="ws-wire-card"></span>
-									<span class="ws-wire-card"></span>
-								</div>
-								<span class="ws-wire-line ws-wire-line--footer"></span>
-							</div>
+          <div class="ws-viewport">
+            <div
+              class="ws-page ws-page--wire"
+              data-ws-wireframe
+              aria-hidden="true"
+            >
+              <div class="ws-nav">
+                <span class="ws-wire-block ws-wire-block--logo"></span>
+                <span class="ws-wire-line"></span>
+                <span class="ws-wire-line"></span>
+                <span class="ws-wire-line"></span>
+                <span class="ws-wire-pill"></span>
+              </div>
+              <div class="ws-hero">
+                <span class="ws-wire-line ws-wire-line--wide"></span>
+                <span class="ws-wire-line ws-wire-line--wide"></span>
+                <span class="ws-wire-line ws-wire-line--short"></span>
+                <span class="ws-wire-pill ws-wire-pill--cta"></span>
+              </div>
+              <div class="ws-grid-row">
+                <span class="ws-wire-card"></span>
+                <span class="ws-wire-card"></span>
+                <span class="ws-wire-card"></span>
+              </div>
+              <span class="ws-wire-line ws-wire-line--footer"></span>
+            </div>
 
-							<div class="ws-page ws-page--design" data-ws-design aria-hidden="true">
-								<div class="ws-nav">
-									<span class="ws-design-logo">Ascend</span>
-									<span class="ws-design-link">Programs</span>
-									<span class="ws-design-link">Leadership</span>
-									<span class="ws-design-link">Contact</span>
-									<span class="ws-design-pill">Get in touch</span>
-								</div>
-								<div class="ws-hero">
-									<h3 class="ws-design-headline">Build capabilities for sustainable success.</h3>
-									<p class="ws-design-sub">Professional training and leadership development. Three certificate programs, delivered online.</p>
-									<span class="ws-design-pill ws-design-pill--cta">Explore programs ↗</span>
-								</div>
-								<div class="ws-grid-row">
-									{featureCards.map((card) => (
-										<div class="ws-design-card">
-											<span class="ws-design-card-title">{card.title}</span>
-											<span class="ws-design-card-blurb">{card.blurb}</span>
-										</div>
-									))}
-								</div>
-								<span class="ws-design-footer">ascendlearning.courses <span>CLIENT PROJECT / PREVIEW</span></span>
-							</div>
+            <div
+              class="ws-page ws-page--design"
+              data-ws-design
+              aria-hidden="true"
+            >
+              <div class="ws-nav">
+                <span class="ws-design-logo">Ascend</span>
+                <span class="ws-design-link">Programs</span>
+                <span class="ws-design-link">Leadership</span>
+                <span class="ws-design-link">Contact</span>
+                <span class="ws-design-pill">Get in touch</span>
+              </div>
+              <div class="ws-hero">
+                <h3 class="ws-design-headline">
+                  Build capabilities for sustainable success.
+                </h3>
+                <p class="ws-design-sub">
+                  Professional training and leadership development. Three
+                  certificate programs, delivered online.
+                </p>
+                <span class="ws-design-pill ws-design-pill--cta">
+                  Explore programs ↗
+                </span>
+              </div>
+              <div class="ws-grid-row">
+                {featureCards.map((card) => (
+                  <div class="ws-design-card">
+                    <span class="ws-design-card-title">{card.title}</span>
+                    <span class="ws-design-card-blurb">{card.blurb}</span>
+                  </div>
+                ))}
+              </div>
+              <span class="ws-design-footer">
+                ascendlearning.courses <span>CLIENT PROJECT / PREVIEW</span>
+              </span>
+            </div>
 
-							<div class="ws-code" data-ws-code aria-hidden="true">
-								<div class="ws-code-bar">
-									<span class="ws-code-dot"></span>
-									<span class="ws-code-dot"></span>
-									<span class="ws-code-dot"></span>
-									<span class="ws-code-filename">index.astro</span>
-								</div>
-								<div class="ws-editor-tabs"><span>◈ index.astro</span><span>Hero.astro</span></div>
-								<div class="ws-code-body">
-									{codeLines.map((line, index) => (
-										<div class="ws-code-line">
-											<span class="ws-code-ln">{index + 1}</span>
-											<span class="ws-code-text" data-full={line}></span><span class="ws-caret" aria-hidden="true"></span>
-										</div>
-									))}
-								</div>
-							</div>
-						</div>
-					</div>
+            <div class="ws-code" data-ws-code aria-hidden="true">
+              <div class="ws-code-bar">
+                <span class="ws-code-dot"></span>
+                <span class="ws-code-dot"></span>
+                <span class="ws-code-dot"></span>
+                <span class="ws-code-filename">index.astro</span>
+              </div>
+              <div class="ws-editor-tabs">
+                <span>◈ index.astro</span>
+                <span>Hero.astro</span>
+              </div>
+              <div class="ws-code-body">
+                {codeLines.map((line, index) => (
+                  <div class="ws-code-line">
+                    <span class="ws-code-ln">{index + 1}</span>
+                    <span class="ws-code-text" data-full={line}></span>
+                    <span class="ws-caret" aria-hidden="true"></span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
 
-					<div class="ws-phone" data-ws-phone>
-						<div class="ws-phone-notch"></div>
-						<div class="ws-phone-screen">
-							<div class="ws-page ws-page--mobile" aria-hidden="true">
-								<div class="ws-mobile-nav">
-									<span class="ws-design-logo">Ascend</span>
-									<span class="ws-mobile-menu"><span></span><span></span><span></span></span>
-								</div>
-								<h3 class="ws-mobile-headline">Build capabilities for sustainable success.</h3>
-								<span class="ws-design-pill ws-design-pill--cta">Explore programs</span>
-								{featureCards.map((card) => (
-									<div class="ws-design-card ws-design-card--mobile">
-										<span class="ws-design-card-title">{card.title}</span>
-									</div>
-								))}
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+        <div class="ws-phone" data-ws-phone>
+          <div class="ws-phone-notch"></div>
+          <div class="ws-phone-screen">
+            <div class="ws-page ws-page--mobile" aria-hidden="true">
+              <div class="ws-mobile-nav">
+                <span class="ws-design-logo">Ascend</span>
+                <span class="ws-mobile-menu">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+              </div>
+              <h3 class="ws-mobile-headline">
+                Build capabilities for sustainable success.
+              </h3>
+              <span class="ws-design-pill ws-design-pill--cta">
+                Explore programs
+              </span>
+              {featureCards.map((card) => (
+                <div class="ws-design-card ws-design-card--mobile">
+                  <span class="ws-design-card-title">{card.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <style>
-	.ws-section {
-		overflow: hidden;
-	}
-
-	.ws-cta {
-		transition: opacity 0.2s ease;
-	}
-
-	.ws-cta:hover {
-		opacity: 0.75;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.ws-cta :global(svg) {
-			transition: none;
-		}
-	}
-
-	/* A left accent bar (rather than dimming the whole item with opacity)
-	   keeps inactive beats legible while still making the active one
-	   unmistakable. */
-	.ws-stage-item {
-		padding-left: 0.85rem;
-		border-left: 2px solid var(--color-brand-border);
-		transition: border-color 0.3s ease;
-	}
-
-	.ws-stage-item.is-active {
-		border-left-color: var(--color-brand-foreground);
-	}
-
-	.ws-stage-row {
-		display: flex;
-		align-items: baseline;
-		gap: 0.75rem;
-	}
-
-	.ws-stage-number {
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.75rem;
-		color: var(--color-brand-muted);
-		transition: color 0.3s ease;
-	}
-
-	.ws-stage-name {
-		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-size: 0.875rem;
-		font-weight: 400;
-		color: color-mix(in srgb, var(--color-brand-foreground) 75%, transparent);
-		transition: color 0.3s ease;
-	}
-
-	.ws-stage-item.is-active .ws-stage-number,
-	.ws-stage-item.is-active .ws-stage-name {
-		color: var(--color-brand-foreground);
-	}
-
-	.ws-stage-desc {
-		margin-top: 0.2rem;
-		max-width: 32ch;
-		font-size: 0.8125rem;
-		line-height: 1.45;
-		color: var(--color-brand-muted);
-		transition: color 0.3s ease;
-	}
-
-	.ws-stage-item.is-active .ws-stage-desc {
-		color: color-mix(in srgb, var(--color-brand-foreground) 72%, transparent);
-	}
-
-	/* The device area: a bright "product" floating on the section's dark
-	   background, with a smaller phone mockup anchored to its corner for the
-	   final "Responsive" beat. */
-	.ws-stage {
-		position: relative;
-		aspect-ratio: 4 / 3.1;
-	}
-
-	@media (min-width: 1024px) {
-		.ws-stage {
-			aspect-ratio: 16 / 11;
-		}
-	}
-
-	.ws-browser {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
-		border-radius: 0.875rem;
-		background: #fff;
-		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
-		transform-origin: 50% 50%;
-	}
-
-	.ws-chrome {
-		display: flex;
-		flex: none;
-		align-items: center;
-		gap: 0.4rem;
-		padding: 0.7rem 1rem;
-		background: #f0f0f0;
-		border-bottom: 1px solid #e4e4e4;
-	}
-
-	.ws-dot {
-		width: 0.55rem;
-		height: 0.55rem;
-		border-radius: 50%;
-		background: #d2d2d2;
-	}
-
-	.ws-url {
-		margin-left: 0.6rem;
-		padding: 0.2rem 0.75rem;
-		border-radius: 999px;
-		background: #fff;
-		border: 1px solid #e4e4e4;
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.6875rem;
-		color: #8a8a8a;
-	}
-
-	.ws-viewport {
-		position: relative;
-		flex: 1;
-		overflow: hidden;
-	}
-
-	.ws-page {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		flex-direction: column;
-		gap: clamp(0.65rem, 2.2vw, 1.5rem);
-		padding: clamp(1rem, 3vw, 2.25rem);
-	}
-
-	.ws-page--wire {
-		background: #fafafa;
-		background-image: repeating-linear-gradient(to right, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 8.33%);
-	}
-
-	.ws-page--design {
-		background: #ffffff;
-		opacity: 0;
-	}
-
-	.ws-nav {
-		display: flex;
-		flex: none;
-		align-items: center;
-		gap: clamp(0.6rem, 2vw, 1.5rem);
-	}
-
-	.ws-wire-block {
-		display: block;
-		border-radius: 0.2rem;
-		background: #d8d8d8;
-	}
-
-	.ws-wire-block--logo {
-		width: 2.2rem;
-		height: 0.6rem;
-	}
-
-	.ws-wire-line {
-		display: block;
-		height: 0.45rem;
-		width: 1.6rem;
-		border-radius: 999px;
-		background: #ddd;
-	}
-
-	.ws-wire-line--wide {
-		width: 70%;
-		height: clamp(0.5rem, 1.6vw, 0.85rem);
-	}
-
-	.ws-wire-line--short {
-		width: 40%;
-		height: 0.5rem;
-		margin-top: 0.1rem;
-	}
-
-	.ws-wire-line--footer {
-		width: 30%;
-		margin-top: auto;
-	}
-
-	.ws-wire-pill {
-		margin-left: auto;
-		width: 3.4rem;
-		height: 1.1rem;
-		border-radius: 999px;
-		border: 1.5px dashed #c6c6c6;
-		flex: none;
-	}
-
-	.ws-wire-pill--cta {
-		margin-left: 0;
-		margin-top: 0.4rem;
-		width: 6rem;
-	}
-
-	.ws-hero {
-		display: flex;
-		flex: none;
-		flex-direction: column;
-		gap: 0.5rem;
-		padding-top: clamp(0.5rem, 2vw, 1.25rem);
-	}
-
-	.ws-grid-row {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(0.5rem, 1.6vw, 1rem);
-	}
-
-	.ws-wire-card {
-		aspect-ratio: 4 / 3;
-		border-radius: 0.3rem;
-		border: 1.5px dashed #d2d2d2;
-		background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 10px);
-	}
-
-	/* Design stage: real brand type/colour, same geometry as the wireframe
-	   above so the swap reads as one layout filling in, not a new page. */
-	.ws-design-logo {
-		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-weight: 700;
-		font-size: clamp(0.75rem, 1.6vw, 0.95rem);
-		color: #0b0b0b;
-	}
-
-	.ws-design-link {
-		display: none;
-		font-size: 0.8rem;
-		color: #6b6b6b;
-	}
-
-	@media (min-width: 640px) {
-		.ws-design-link {
-			display: inline;
-		}
-	}
-
-	.ws-design-pill {
-		margin-left: auto;
-		flex: none;
-		padding: 0.4rem 0.9rem;
-		border-radius: 999px;
-		background: #0b0b0b;
-		color: #fff;
-		font-size: 0.7rem;
-		font-weight: 600;
-	}
-
-	.ws-design-pill--cta {
-		margin-left: 0;
-		margin-top: 0.6rem;
-		width: fit-content;
-		padding: 0.5rem 1.1rem;
-		font-size: 0.75rem;
-	}
-
-	.ws-design-headline {
-		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		line-height: 1.1;
-		font-size: clamp(1.1rem, 3.4vw, 2rem);
-		color: #0b0b0b;
-	}
-
-	.ws-design-sub {
-		max-width: 26ch;
-		font-size: clamp(0.7rem, 1.4vw, 0.875rem);
-		line-height: 1.5;
-		color: #6b6b6b;
-	}
-
-	.ws-design-card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.3rem;
-		padding: clamp(0.6rem, 1.6vw, 1rem);
-		border-radius: 0.6rem;
-		background: #f7f7f7;
-	}
-
-	.ws-design-card-title {
-		font-size: clamp(0.7rem, 1.4vw, 0.85rem);
-		font-weight: 600;
-		color: #0b0b0b;
-	}
-
-	.ws-design-card-blurb {
-		font-size: clamp(0.6rem, 1.1vw, 0.7rem);
-		line-height: 1.4;
-		color: #8a8a8a;
-	}
-
-	.ws-design-footer {
-		margin-top: auto;
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.65rem;
-		color: #b0b0b0;
-	}
-
-	/* Code stage: the dark editor panel, matching the Services section's
-	   own code-preview styling so the two feel like one product. */
-	.ws-code {
-		position: absolute;
-		inset: 0 0 0 auto;
-		width: 62%;
-		display: flex;
-		flex-direction: column;
-		background: #0b0b0c;
-		transform: translateX(100%);
-		box-shadow: -24px 0 50px -20px rgba(0, 0, 0, 0.4);
-	}
-
-	.ws-code-bar {
-		display: flex;
-		flex: none;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 0.65rem 0.9rem;
-		background: #161617;
-	}
-
-	.ws-code-dot {
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 50%;
-		background: #4a4a4b;
-	}
-
-	.ws-code-filename {
-		margin-left: 0.5rem;
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.6875rem;
-		color: #9a9a9a;
-	}
-
-	.ws-code-body {
-		flex: 1;
-		overflow: hidden;
-		padding: clamp(0.6rem, 2vw, 1rem);
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: clamp(0.6rem, 1.3vw, 0.75rem);
-		line-height: 1.7;
-	}
-
-	.ws-code-line {
-		position: relative;
-		padding-left: 2.1em;
-		white-space: pre;
-	}
-
-	.ws-code-ln {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 1.6em;
-		color: #58585a;
-		text-align: right;
-	}
-
-	.ws-code-text {
-		color: #e2e2e3;
-	}
-
-	/* The phone mockup for the final "Responsive" beat — tucked at the
-	   browser's corner, scaled/faded in rather than resizing the browser
-	   itself, so two real devices sit side by side at the end. */
-	.ws-phone {
-		position: absolute;
-		right: clamp(-0.5rem, -2vw, 0.5rem);
-		bottom: clamp(-1.5rem, -4vw, -1rem);
-		width: clamp(5.5rem, 17vw, 8.5rem);
-		aspect-ratio: 9 / 19.5;
-		padding: 0.45rem 0.4rem;
-		border-radius: 1.6rem;
-		background: #111;
-		box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
-		opacity: 0;
-		transform: translateY(1.5rem) scale(0.85);
-		transform-origin: 90% 100%;
-	}
-
-	.ws-phone-notch {
-		position: absolute;
-		top: 0.45rem;
-		left: 50%;
-		width: 36%;
-		height: 0.4rem;
-		border-radius: 999px;
-		background: #000;
-		transform: translateX(-50%);
-	}
-
-	.ws-phone-screen {
-		position: relative;
-		height: 100%;
-		overflow: hidden;
-		border-radius: 1.25rem;
-		background: #fff;
-	}
-
-	.ws-page--mobile {
-		position: relative;
-		gap: 0.5rem;
-		padding: 0.85rem 0.6rem 0.6rem;
-	}
-
-	.ws-mobile-nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.ws-mobile-menu {
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-	}
-
-	.ws-mobile-menu span {
-		width: 0.85rem;
-		height: 0.12rem;
-		background: #0b0b0b;
-	}
-
-	.ws-mobile-headline {
-		font-family: var(--font-rethink-sans), 'Rethink Sans', system-ui, sans-serif;
-		font-weight: 600;
-		font-size: 0.7rem;
-		line-height: 1.25;
-		color: #0b0b0b;
-	}
-
-	.ws-design-card--mobile {
-		padding: 0.4rem 0.5rem;
-	}
-
-	.ws-design-card--mobile .ws-design-card-title {
-		font-size: 0.6rem;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.ws-stage-item,
-		.ws-stage-number,
-		.ws-stage-name,
-		.ws-stage-desc {
-			transition: none;
-		}
-	}
-
-	/* Premium product presentation; no external image or font dependencies. */
-	.ws-stage { isolation: isolate; margin-bottom: 1.5rem; }
-	.ws-browser { border: 1px solid var(--color-brand-border); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 48px -24px rgba(0,0,0,.14); }
-	.ws-page--wire { background-image: linear-gradient(#1823310a 1px, transparent 1px), linear-gradient(90deg,#1823310a 1px,transparent 1px); background-size: 18px 18px; }
-	.ws-wire-card { border-radius: 2px; border-color: #aab4bf; }
-	.ws-page--design { background: #f8f8f5; }
-	.ws-page--design .ws-hero { position: relative; isolation: isolate; padding: clamp(.7rem,2vw,1.5rem); background: #e9eae5; border-radius: .45rem; overflow: hidden; }
-	.ws-page--design .ws-hero::after { content: ''; position: absolute; z-index: -1; inset: 0 0 0 65%; background: repeating-linear-gradient(135deg,transparent 0 12px,#161d2410 12px 13px); mask-image: linear-gradient(90deg,transparent,#000); }
-	.ws-design-headline { max-width: 18ch; letter-spacing: -.045em; }
-	.ws-design-card { background: #fff; border: 1px solid #dedfd9; border-radius: .4rem; }
-	.ws-design-card-blurb { color: #626762; }
-	.ws-design-footer { display: flex; justify-content: space-between; color: #747874; font-size: clamp(.45rem,1vw,.65rem); }
-	.ws-editor-tabs { display: flex; gap: 1px; background: #101114; color: #858a93; font: .65rem ui-monospace,monospace; overflow: hidden; }
-	.ws-editor-tabs span { padding: .6rem .7rem; white-space: nowrap; }
-	.ws-editor-tabs span:first-child { background: #202228; color: #eee; border-top: 1px solid #8fc7ef; }
-	.ws-code { background: #17191e; border-left: 1px solid #353942; }
-	.ws-code-line { white-space: pre-wrap; overflow-wrap: anywhere; }
-	.ws-caret { display: none; width: 1px; height: 1em; background: #ddd; vertical-align: middle; }
-	.is-typing .ws-caret { display: inline-block; animation: ws-blink .8s step-end infinite; }
-	@keyframes ws-blink { 50% { opacity: 0; } }
-	.ws-phone { background: linear-gradient(135deg,#777,#151515 25%,#333 80%,#777); border: 1px solid #777; right: 0; }
-	.ws-phone-notch { z-index: 2; }
-	@media (max-width: 640px) { .ws-stage { aspect-ratio: 4 / 3.6; } .ws-design-card-blurb { display: none; } .ws-page { gap: .6rem; padding: .75rem; } .ws-code-body { font-size: .55rem; } }
-	@media (prefers-reduced-motion: reduce) { .ws-caret { animation: none; } }
-
-	.ws-section { text-align: left; min-width: 0; }
-	.ws-stage { isolation: isolate; }
-	.ws-stage-item { transition: border-color .3s ease; }
-	@media (max-width: 639px) { .ws-section { padding-bottom: 1rem; } }
-
-	/* Project-inspired editorial palette, not a reproduction of client branding. */
-	.ws-page--design { background: #f9f7f2; }
-	.ws-page--design .ws-hero { background: #18334b; }
-	.ws-page--design .ws-design-headline { color: #fff; max-width: 20ch; font-size: clamp(1rem, 2.8vw, 1.85rem); }
-	.ws-page--design .ws-design-sub { color: #e1e7ec; max-width: 44ch; }
-	.ws-page--design .ws-hero .ws-design-pill { background: #e9d6a8; color: #18334b; }
-	.ws-design-logo { color: #18334b; }
-	.ws-design-card { border-top: 2px solid #b69a62; }
-	.ws-mobile-headline { color: #18334b; }
-	.ws-page--mobile .ws-design-pill { background: #18334b; }
-	.ws-phone { z-index: 2; }
+  .ws-section {
+    overflow: hidden;
+  }
+
+  .ws-cta {
+    transition: opacity 0.2s ease;
+  }
+
+  .ws-cta:hover {
+    opacity: 0.75;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-cta :global(svg) {
+      transition: none;
+    }
+  }
+
+  /* A left accent bar (rather than dimming the whole item with opacity)
+     keeps inactive beats legible while still making the active one
+     unmistakable. */
+  .ws-stage-item {
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--color-brand-border);
+    transition: border-color 0.3s ease;
+  }
+
+  .ws-stage-item.is-active {
+    border-left-color: var(--color-brand-foreground);
+  }
+
+  .ws-stage-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .ws-stage-number {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.75rem;
+    color: var(--color-brand-muted);
+    transition: color 0.3s ease;
+  }
+
+  .ws-stage-name {
+    font-family:
+      var(--font-rethink-sans), "Rethink Sans", system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: color-mix(in srgb, var(--color-brand-foreground) 75%, transparent);
+    transition: color 0.3s ease;
+  }
+
+  .ws-stage-item.is-active .ws-stage-number,
+  .ws-stage-item.is-active .ws-stage-name {
+    color: var(--color-brand-foreground);
+  }
+
+  .ws-stage-desc {
+    margin-top: 0.2rem;
+    max-width: 32ch;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-brand-muted);
+    transition: color 0.3s ease;
+  }
+
+  .ws-stage-item.is-active .ws-stage-desc {
+    color: color-mix(in srgb, var(--color-brand-foreground) 72%, transparent);
+  }
+
+  /* The device area: a bright "product" floating on the section's dark
+     background, with a smaller phone mockup anchored to its corner for the
+     final "Responsive" beat. */
+  .ws-stage {
+    position: relative;
+    aspect-ratio: 4 / 3.1;
+  }
+
+  @media (min-width: 1024px) {
+    .ws-stage {
+      aspect-ratio: 16 / 11;
+    }
+  }
+
+  .ws-browser {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+    transform-origin: 50% 50%;
+  }
+
+  .ws-chrome {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    background: #f0f0f0;
+    border-bottom: 1px solid #e4e4e4;
+  }
+
+  .ws-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #d2d2d2;
+  }
+
+  .ws-url {
+    margin-left: 0.6rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.6875rem;
+    color: #8a8a8a;
+  }
+
+  .ws-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .ws-page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.65rem, 2.2vw, 1.5rem);
+    padding: clamp(1rem, 3vw, 2.25rem);
+  }
+
+  .ws-page--wire {
+    background: #fafafa;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.035) 0 1px,
+      transparent 1px 8.33%
+    );
+  }
+
+  .ws-page--design {
+    background: #ffffff;
+    opacity: 0;
+  }
+
+  .ws-nav {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: clamp(0.6rem, 2vw, 1.5rem);
+  }
+
+  .ws-wire-block {
+    display: block;
+    border-radius: 0.2rem;
+    background: #d8d8d8;
+  }
+
+  .ws-wire-block--logo {
+    width: 2.2rem;
+    height: 0.6rem;
+  }
+
+  .ws-wire-line {
+    display: block;
+    height: 0.45rem;
+    width: 1.6rem;
+    border-radius: 999px;
+    background: #ddd;
+  }
+
+  .ws-wire-line--wide {
+    width: 70%;
+    height: clamp(0.5rem, 1.6vw, 0.85rem);
+  }
+
+  .ws-wire-line--short {
+    width: 40%;
+    height: 0.5rem;
+    margin-top: 0.1rem;
+  }
+
+  .ws-wire-line--footer {
+    width: 30%;
+    margin-top: auto;
+  }
+
+  .ws-wire-pill {
+    margin-left: auto;
+    width: 3.4rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    border: 1.5px dashed #c6c6c6;
+    flex: none;
+  }
+
+  .ws-wire-pill--cta {
+    margin-left: 0;
+    margin-top: 0.4rem;
+    width: 6rem;
+  }
+
+  .ws-hero {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: clamp(0.5rem, 2vw, 1.25rem);
+  }
+
+  .ws-grid-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.5rem, 1.6vw, 1rem);
+  }
+
+  .ws-wire-card {
+    aspect-ratio: 4 / 3;
+    border-radius: 0.3rem;
+    border: 1.5px dashed #d2d2d2;
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.025) 0 2px,
+      transparent 2px 10px
+    );
+  }
+
+  /* Design stage: real brand type/colour, same geometry as the wireframe
+     above so the swap reads as one layout filling in, not a new page. */
+  .ws-design-logo {
+    font-family:
+      var(--font-rethink-sans), "Rethink Sans", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+    color: #0b0b0b;
+  }
+
+  .ws-design-link {
+    display: none;
+    font-size: 0.8rem;
+    color: #6b6b6b;
+  }
+
+  @media (min-width: 640px) {
+    .ws-design-link {
+      display: inline;
+    }
+  }
+
+  .ws-design-pill {
+    margin-left: auto;
+    flex: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: #0b0b0b;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .ws-design-pill--cta {
+    margin-left: 0;
+    margin-top: 0.6rem;
+    width: fit-content;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.75rem;
+  }
+
+  .ws-design-headline {
+    font-family:
+      var(--font-rethink-sans), "Rethink Sans", system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    font-size: clamp(1.1rem, 3.4vw, 2rem);
+    color: #0b0b0b;
+  }
+
+  .ws-design-sub {
+    max-width: 26ch;
+    font-size: clamp(0.7rem, 1.4vw, 0.875rem);
+    line-height: 1.5;
+    color: #6b6b6b;
+  }
+
+  .ws-design-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: clamp(0.6rem, 1.6vw, 1rem);
+    border-radius: 0.6rem;
+    background: #f7f7f7;
+  }
+
+  .ws-design-card-title {
+    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+    font-weight: 600;
+    color: #0b0b0b;
+  }
+
+  .ws-design-card-blurb {
+    font-size: clamp(0.6rem, 1.1vw, 0.7rem);
+    line-height: 1.4;
+    color: #8a8a8a;
+  }
+
+  .ws-design-footer {
+    margin-top: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.65rem;
+    color: #b0b0b0;
+  }
+
+  /* Code stage: the dark editor panel, matching the Services section's
+     own code-preview styling so the two feel like one product. */
+  .ws-code {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 62%;
+    display: flex;
+    flex-direction: column;
+    background: #0b0b0c;
+    transform: translateX(100%);
+    box-shadow: -24px 0 50px -20px rgba(0, 0, 0, 0.4);
+  }
+
+  .ws-code-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.65rem 0.9rem;
+    background: #161617;
+  }
+
+  .ws-code-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #4a4a4b;
+  }
+
+  .ws-code-filename {
+    margin-left: 0.5rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.6875rem;
+    color: #9a9a9a;
+  }
+
+  .ws-code-body {
+    flex: 1;
+    overflow: hidden;
+    padding: clamp(0.6rem, 2vw, 1rem);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(0.6rem, 1.3vw, 0.75rem);
+    line-height: 1.7;
+  }
+
+  .ws-code-line {
+    position: relative;
+    padding-left: 2.1em;
+    white-space: pre;
+  }
+
+  .ws-code-ln {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.6em;
+    color: #58585a;
+    text-align: right;
+  }
+
+  .ws-code-text {
+    color: #e2e2e3;
+  }
+
+  /* The phone mockup for the final "Responsive" beat — tucked at the
+     browser's corner, scaled/faded in rather than resizing the browser
+     itself, so two real devices sit side by side at the end. */
+  .ws-phone {
+    position: absolute;
+    right: clamp(-0.5rem, -2vw, 0.5rem);
+    bottom: clamp(-1.5rem, -4vw, -1rem);
+    width: clamp(5.5rem, 17vw, 8.5rem);
+    aspect-ratio: 9 / 19.5;
+    padding: 0.45rem 0.4rem;
+    border-radius: 1.6rem;
+    background: #111;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.85);
+    transform-origin: 90% 100%;
+  }
+
+  .ws-phone-notch {
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 36%;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: #000;
+    transform: translateX(-50%);
+  }
+
+  .ws-phone-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #fff;
+  }
+
+  .ws-page--mobile {
+    position: relative;
+    gap: 0.5rem;
+    padding: 0.85rem 0.6rem 0.6rem;
+  }
+
+  .ws-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ws-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .ws-mobile-menu span {
+    width: 0.85rem;
+    height: 0.12rem;
+    background: #0b0b0b;
+  }
+
+  .ws-mobile-headline {
+    font-family:
+      var(--font-rethink-sans), "Rethink Sans", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    color: #0b0b0b;
+  }
+
+  .ws-design-card--mobile {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .ws-design-card--mobile .ws-design-card-title {
+    font-size: 0.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-stage-item,
+    .ws-stage-number,
+    .ws-stage-name,
+    .ws-stage-desc {
+      transition: none;
+    }
+  }
+
+  /* Premium product presentation; no external image or font dependencies. */
+  .ws-stage {
+    isolation: isolate;
+    margin-bottom: 1.5rem;
+  }
+  .ws-browser {
+    border: 1px solid var(--color-brand-border);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 24px 48px -24px rgba(0, 0, 0, 0.14);
+  }
+  .ws-page--wire {
+    background-image:
+      linear-gradient(#1823310a 1px, transparent 1px),
+      linear-gradient(90deg, #1823310a 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .ws-wire-card {
+    border-radius: 2px;
+    border-color: #aab4bf;
+  }
+  .ws-page--design {
+    background: #f8f8f5;
+  }
+  .ws-page--design .ws-hero {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(0.7rem, 2vw, 1.5rem);
+    background: #e9eae5;
+    border-radius: 0.45rem;
+    overflow: hidden;
+  }
+  .ws-page--design .ws-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 65%;
+    background: repeating-linear-gradient(
+      135deg,
+      transparent 0 12px,
+      #161d2410 12px 13px
+    );
+    mask-image: linear-gradient(90deg, transparent, #000);
+  }
+  .ws-design-headline {
+    max-width: 18ch;
+    letter-spacing: -0.045em;
+  }
+  .ws-design-card {
+    background: #fff;
+    border: 1px solid #dedfd9;
+    border-radius: 0.4rem;
+  }
+  .ws-design-card-blurb {
+    color: #626762;
+  }
+  .ws-design-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #747874;
+    font-size: clamp(0.45rem, 1vw, 0.65rem);
+  }
+  .ws-editor-tabs {
+    display: flex;
+    gap: 1px;
+    background: #101114;
+    color: #858a93;
+    font:
+      0.65rem ui-monospace,
+      monospace;
+    overflow: hidden;
+  }
+  .ws-editor-tabs span {
+    padding: 0.6rem 0.7rem;
+    white-space: nowrap;
+  }
+  .ws-editor-tabs span:first-child {
+    background: #202228;
+    color: #eee;
+    border-top: 1px solid #8fc7ef;
+  }
+  .ws-code {
+    background: #17191e;
+    border-left: 1px solid #353942;
+  }
+  .ws-code-line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ws-caret {
+    display: none;
+    width: 1px;
+    height: 1em;
+    background: #ddd;
+    vertical-align: middle;
+  }
+  .is-typing .ws-caret {
+    display: inline-block;
+    animation: ws-blink 0.8s step-end infinite;
+  }
+  @keyframes ws-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .ws-phone {
+    background: linear-gradient(135deg, #777, #151515 25%, #333 80%, #777);
+    border: 1px solid #777;
+    right: 0;
+  }
+  .ws-phone-notch {
+    z-index: 2;
+  }
+  @media (max-width: 640px) {
+    .ws-stage {
+      aspect-ratio: 4 / 3.6;
+    }
+    .ws-design-card-blurb {
+      display: none;
+    }
+    .ws-page {
+      gap: 0.6rem;
+      padding: 0.75rem;
+    }
+    .ws-code-body {
+      font-size: 0.55rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ws-caret {
+      animation: none;
+    }
+  }
+
+  .ws-section {
+    text-align: left;
+    min-width: 0;
+  }
+  .ws-stage {
+    isolation: isolate;
+  }
+  .ws-stage-item {
+    transition: border-color 0.3s ease;
+  }
+  @media (max-width: 639px) {
+    .ws-section {
+      padding-bottom: 1rem;
+    }
+  }
+
+  /* Project-inspired editorial palette, not a reproduction of client branding. */
+  .ws-page--design {
+    background: #f9f7f2;
+  }
+  .ws-page--design .ws-hero {
+    background: #18334b;
+  }
+  .ws-page--design .ws-design-headline {
+    color: #fff;
+    max-width: 20ch;
+    font-size: clamp(1rem, 2.8vw, 1.85rem);
+  }
+  .ws-page--design .ws-design-sub {
+    color: #e1e7ec;
+    max-width: 44ch;
+  }
+  .ws-page--design .ws-hero .ws-design-pill {
+    background: #e9d6a8;
+    color: #18334b;
+  }
+  .ws-design-logo {
+    color: #18334b;
+  }
+  .ws-design-card {
+    border-top: 2px solid #b69a62;
+  }
+  .ws-mobile-headline {
+    color: #18334b;
+  }
+  .ws-page--mobile .ws-design-pill {
+    background: #18334b;
+  }
+  .ws-phone {
+    z-index: 2;
+  }
 </style>
 
 <script>
-	import { gsap } from 'gsap';
+  import { gsap } from "gsap";
 
-	const MY_SLUG = 'website';
+  const MY_SLUG = "website";
 
-	const section = document.querySelector<HTMLElement>('[data-ws-section]');
-	if (section) {
-		const stageItems = Array.from(section.querySelectorAll<HTMLElement>('[data-ws-stage]'));
-		const browser = section.querySelector<HTMLElement>('[data-ws-browser]');
-		const wireframeLayer = section.querySelector<HTMLElement>('[data-ws-wireframe]');
-		const designLayer = section.querySelector<HTMLElement>('[data-ws-design]');
-		const codePanel = section.querySelector<HTMLElement>('[data-ws-code]');
-		const phone = section.querySelector<HTMLElement>('[data-ws-phone]');
-		const stageArea = section.querySelector<HTMLElement>('[data-ws-stage-area]');
-		const codeLineEls = Array.from(section.querySelectorAll<HTMLElement>('.ws-code-text'));
-		const codeLines = codeLineEls.map((el) => el.dataset.full ?? '');
-		const codeFull = codeLines.join('\n');
+  const section = document.querySelector<HTMLElement>("[data-ws-section]");
+  if (section) {
+    const stageItems = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-ws-stage]"),
+    );
+    const browser = section.querySelector<HTMLElement>("[data-ws-browser]");
+    const wireframeLayer = section.querySelector<HTMLElement>(
+      "[data-ws-wireframe]",
+    );
+    const designLayer = section.querySelector<HTMLElement>("[data-ws-design]");
+    const codePanel = section.querySelector<HTMLElement>("[data-ws-code]");
+    const phone = section.querySelector<HTMLElement>("[data-ws-phone]");
+    const stageArea = section.querySelector<HTMLElement>(
+      "[data-ws-stage-area]",
+    );
+    const codeLineEls = Array.from(
+      section.querySelectorAll<HTMLElement>(".ws-code-text"),
+    );
+    const codeLines = codeLineEls.map((el) => el.dataset.full ?? "");
+    const codeFull = codeLines.join("\n");
 
-		const paintCode = (revealed: number) => {
-			const visible = codeFull.slice(0, Math.round(revealed)).split('\n');
-			codeLineEls.forEach((el, index) => {
-				const line = visible[index] ?? '';
-				el.replaceChildren();
-				const tokens = line.match(/('[^']*'?|"[^"]*"?|\b(?:import|from)\b|<\/?[A-Za-z]+|\b[A-Z][A-Za-z]+\b|[^])/g) ?? [];
-				for (const token of tokens) {
-					const span = document.createElement('span');
-					span.textContent = token;
-					if (/^['"]/.test(token)) span.style.color = '#a8cc91';
-					else if (/^(import|from)$/.test(token)) span.style.color = '#c6a0e8';
-					else if (/^<|^[A-Z]/.test(token)) span.style.color = '#8fc7ef';
-					el.append(span);
-				}
-				el.parentElement?.classList.toggle('is-typing', index === visible.length - 1 && revealed < codeFull.length);
-			});
-		};
+    const paintCode = (revealed: number) => {
+      const visible = codeFull.slice(0, Math.round(revealed)).split("\n");
+      codeLineEls.forEach((el, index) => {
+        const line = visible[index] ?? "";
+        el.replaceChildren();
+        const tokens =
+          line.match(
+            /('[^']*'?|"[^"]*"?|\b(?:import|from)\b|<\/?[A-Za-z]+|\b[A-Z][A-Za-z]+\b|[^])/g,
+          ) ?? [];
+        for (const token of tokens) {
+          const span = document.createElement("span");
+          span.textContent = token;
+          if (/^['"]/.test(token)) span.style.color = "#a8cc91";
+          else if (/^(import|from)$/.test(token)) span.style.color = "#c6a0e8";
+          else if (/^<|^[A-Z]/.test(token)) span.style.color = "#8fc7ef";
+          el.append(span);
+        }
+        el.parentElement?.classList.toggle(
+          "is-typing",
+          index === visible.length - 1 && revealed < codeFull.length,
+        );
+      });
+    };
 
-		const setActiveStage = (index: number) => {
-			stageItems.forEach((item, itemIndex) => {
-				item.classList.toggle('is-active', itemIndex === index);
-			});
-		};
+    const setActiveStage = (index: number) => {
+      stageItems.forEach((item, itemIndex) => {
+        item.classList.toggle("is-active", itemIndex === index);
+      });
+    };
 
-		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-		if (!browser || !wireframeLayer || !designLayer || !codePanel || !phone || !stageArea) {
-			// Markup missing an expected part — leave static defaults as rendered.
-		} else if (prefersReducedMotion) {
-			gsap.set(designLayer, { opacity: 1 });
-			gsap.set(wireframeLayer, { opacity: 0 });
-			gsap.set(browser, { scale: 0.88, x: "-4%" });
-			gsap.set(phone, { opacity: 1, y: 0, scale: 1 });
-			paintCode(codeFull.length);
-			setActiveStage(3);
-		} else {
-			// Driven by the showcase's tab-activation events instead of scroll
-			// position — this demo plays once, start to finish, whenever its
-			// tab becomes active, rather than scrubbing with page scroll.
-			const buildTimeline = () => {
-				const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut', duration: 0.6 } });
+    if (
+      !browser ||
+      !wireframeLayer ||
+      !designLayer ||
+      !codePanel ||
+      !phone ||
+      !stageArea
+    ) {
+      // Markup missing an expected part — leave static defaults as rendered.
+    } else if (prefersReducedMotion) {
+      gsap.set(designLayer, { opacity: 1 });
+      gsap.set(wireframeLayer, { opacity: 0 });
+      gsap.set(browser, { scale: 0.88, x: "-4%" });
+      gsap.set(phone, { opacity: 1, y: 0, scale: 1 });
+      paintCode(codeFull.length);
+      setActiveStage(3);
+    } else {
+      // Driven by the showcase's tab-activation events instead of scroll
+      // position — this demo plays once, start to finish, whenever its
+      // tab becomes active, rather than scrubbing with page scroll.
+      const buildTimeline = () => {
+        const tl = gsap.timeline({
+          paused: true,
+          defaults: { ease: "power2.inOut", duration: 0.6 },
+        });
 
-				tl.addLabel('wireframe', 0)
-					.addLabel('design', 1.5)
-					.to(wireframeLayer, { opacity: 0 }, 'design')
-					.to(designLayer, { opacity: 1 }, 'design')
-					.addLabel('code', 3.5)
-					.to(browser, { x: '-6%', scale: 0.92 }, 'code')
-					.to(codePanel, { x: '0%' }, 'code')
-					.to({ n: 0 }, { n: codeFull.length, duration: 2.0, ease: 'none', onUpdate() {
-						paintCode(this.targets()[0].n);
-					} }, 'code+=0.1')
-					.addLabel('responsive', 6.3)
-					.to(codePanel, { x: '100%' }, 'responsive')
-					.to(browser, { scale: 0.88, x: '-4%' }, 'responsive')
-					.to(phone, { opacity: 1, y: 0, scale: 1 }, 'responsive+=0.2')
-					.to({}, { duration: 1.5 });
+        tl.addLabel("wireframe", 0)
+          .addLabel("design", 1.5)
+          .to(wireframeLayer, { opacity: 0 }, "design")
+          .to(designLayer, { opacity: 1 }, "design")
+          .addLabel("code", 3.5)
+          .to(browser, { x: "-6%", scale: 0.92 }, "code")
+          .to(codePanel, { x: "0%" }, "code")
+          .to(
+            { n: 0 },
+            {
+              n: codeFull.length,
+              duration: 2.0,
+              ease: "none",
+              onUpdate() {
+                paintCode(this.targets()[0].n);
+              },
+            },
+            "code+=0.1",
+          )
+          .addLabel("responsive", 6.3)
+          .to(codePanel, { x: "100%" }, "responsive")
+          .to(browser, { scale: 0.88, x: "-4%" }, "responsive")
+          .to(phone, { opacity: 1, y: 0, scale: 1 }, "responsive+=0.2")
+          .to({}, { duration: 1.5 });
 
-				return tl;
-			};
+        return tl;
+      };
 
-			const tl = buildTimeline();
-			const timelineRegistry = window as unknown as { __servicesTimelines?: Record<string, typeof tl> };
-			timelineRegistry.__servicesTimelines ??= {};
-			timelineRegistry.__servicesTimelines[MY_SLUG] = tl;
-			const stageTimes = [0, 1.5, 3.5, 6.3];
+      const tl = buildTimeline();
+      const timelineRegistry = window as unknown as {
+        __servicesTimelines?: Record<string, typeof tl>;
+      };
+      timelineRegistry.__servicesTimelines ??= {};
+      timelineRegistry.__servicesTimelines[MY_SLUG] = tl;
+      const stageTimes = [0, 1.5, 3.5, 6.3];
 
-			const onUpdate = () => {
-				const time = tl.time();
-				let active = 0;
-				for (let i = 0; i < stageTimes.length; i++) {
-					if (time >= stageTimes[i] - 0.001) active = i;
-				}
-				setActiveStage(active);
-			};
+      const onUpdate = () => {
+        const time = tl.time();
+        let active = 0;
+        for (let i = 0; i < stageTimes.length; i++) {
+          if (time >= stageTimes[i] - 0.001) active = i;
+        }
+        setActiveStage(active);
+      };
 
-			tl.eventCallback('onUpdate', onUpdate);
+      tl.eventCallback("onUpdate", onUpdate);
 
-			let isActive = false;
+      let isActive = false;
 
-			document.addEventListener('services:activate', (event) => {
-				const detail = (event as CustomEvent<{ slug: string }>).detail;
-				if (detail?.slug === MY_SLUG) {
-					isActive = true;
-					tl.pause(0);
-					paintCode(0);
-					setActiveStage(0);
-					tl.play(0);
-				} else if (isActive) {
-					isActive = false;
-					tl.pause(0);
-					paintCode(0);
-					setActiveStage(0);
-				}
-			});
+      document.addEventListener("services:activate", (event) => {
+        const detail = (event as CustomEvent<{ slug: string }>).detail;
+        if (detail?.slug === MY_SLUG) {
+          isActive = true;
+          tl.pause(0);
+          paintCode(0);
+          setActiveStage(0);
+          tl.play(0);
+        } else if (isActive) {
+          isActive = false;
+          tl.pause(0);
+          paintCode(0);
+          setActiveStage(0);
+        }
+      });
 
-			document.addEventListener('services:pause', () => {
-				if (isActive) tl.pause();
-			});
+      document.addEventListener("services:pause", () => {
+        if (isActive) tl.pause();
+      });
 
-			document.addEventListener('services:resume', () => {
-				if (isActive) tl.resume();
-			});
-		}
-	}
+      document.addEventListener("services:resume", () => {
+        if (isActive) tl.resume();
+      });
+    }
+  }
 </script>

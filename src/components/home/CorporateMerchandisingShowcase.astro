@@ -1,95 +1,344 @@
 ---
-import { Image } from 'astro:assets';
-import ArrowRight from '@lucide/astro/icons/arrow-right';
-import welcomeKit from '../../assets/merchandise/welcome-kit.webp';
+import { Image } from "astro:assets";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import welcomeKit from "../../assets/merchandise/welcome-kit.webp";
 
 const stages = [
- { number: '01', name: 'Curate', description: 'Select useful, considered products for your audience, occasion and budget.' },
- { number: '02', name: 'Brand', description: 'Unify every piece with thoughtful logo placement, colours and finishes.' },
- { number: '03', name: 'Compose', description: 'Bring apparel, stationery, drinkware and packaging together in one distinctive collection.' },
- { number: '04', name: 'Deliver', description: 'Coordinate artwork approval, production and delivery around your timeline.' },
+  {
+    number: "01",
+    name: "Curate",
+    description:
+      "Select useful, considered products for your audience, occasion and budget.",
+  },
+  {
+    number: "02",
+    name: "Brand",
+    description:
+      "Unify every piece with thoughtful logo placement, colours and finishes.",
+  },
+  {
+    number: "03",
+    name: "Compose",
+    description:
+      "Bring apparel, stationery, drinkware and packaging together in one distinctive collection.",
+  },
+  {
+    number: "04",
+    name: "Deliver",
+    description:
+      "Coordinate artwork approval, production and delivery around your timeline.",
+  },
 ];
-const captions = ['Six essentials. One identity.', 'Considered branding, down to the detail.', 'The welcome collection.', 'From concept to delivery.'];
+const captions = [
+  "Six essentials. One identity.",
+  "Considered branding, down to the detail.",
+  "The welcome collection.",
+  "From concept to delivery.",
+];
 ---
+
 <div class="cm-section" data-cm-section>
- <div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
-  <div class="lg:self-start">
-   <!-- <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted font-heading">Corporate Merchandising</p>
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-12">
+    <div class="hidden md:block lg:self-start">
+      <!-- <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted font-heading">Corporate Merchandising</p>
    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl">Premium branded kits, made to be remembered.</h2>
    <p class="mt-3 text-base leading-relaxed text-brand-muted">Thoughtful merchandise for employee onboarding, client gifting and corporate events — curated products, consistent branding and polished presentation.</p> -->
-   <ol class="mt-5 flex flex-col gap-3">
-    {stages.map((stage, i) => <li class:list={['cm-step mb-5', {'is-active': i === 0}]} data-cm-step={i}><div class="cm-step-title"><span>{stage.number}</span>{stage.name}</div></li>)}
-   </ol>
-   <a href="/services/corporate-merchandising" class="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground">Explore Corporate Merchandise <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+      <ol class="mt-5 flex flex-col gap-3">
+        {stages.map((stage, i) => (
+          <li
+            class:list={["cm-step mb-5", { "is-active": i === 0 }]}
+            data-cm-step={i}
+          >
+            <div class="cm-step-title">
+              <span>{stage.number}</span>
+              {stage.name}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a
+        href="/services/corporate-merchandising"
+        class="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-foreground"
+      >
+        Explore Corporate Merchandise{" "}
+        <ArrowRight
+          class="h-4 w-4 transition-transform group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      </a>
+    </div>
+    <figure
+      class="cm-visual min-w-0"
+      aria-label="Illustrative branded corporate welcome kit"
+    >
+      <div class="cm-photo-stage" data-cm-photo-stage>
+        <Image
+          src={welcomeKit}
+          alt="Coordinated navy gift box, folded T-shirt, notebook, pen, metallic bottle and backpack with gold Vantage branding"
+          width={1089}
+          format="webp"
+          quality={92}
+          class="cm-photo"
+          data-cm-photo
+          loading="eager"
+        />
+        <span class="cm-kicker">Vantage Supply Co. / Design concept</span>
+      </div>
+      <figcaption class="cm-caption">
+        <div class="cm-caption-copy">
+          <span class="cm-index" data-cm-index>
+            01 / 04
+          </span>
+          <div class="cm-caption-text">
+            {captions.map((caption, i) => (
+              <span data-cm-caption={i} class:list={[{ "is-active": i === 0 }]}>
+                {caption}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="cm-uses">
+          <span>Employee onboarding</span>
+          <span>Client gifting</span>
+          <span>Corporate events</span>
+        </div>
+      </figcaption>
+    </figure>
   </div>
-  <figure class="cm-visual min-w-0" aria-label="Illustrative branded corporate welcome kit">
-   <div class="cm-photo-stage" data-cm-photo-stage>
-    <Image src={welcomeKit} alt="Coordinated navy gift box, folded T-shirt, notebook, pen, metallic bottle and backpack with gold Vantage branding" width={1089} format="webp" quality={92} class="cm-photo" data-cm-photo loading="eager" />
-    <span class="cm-kicker">Vantage Supply Co. / Design concept</span>
-   </div>
-   <figcaption class="cm-caption">
-    <div class="cm-caption-copy"><span class="cm-index" data-cm-index>01 / 04</span><div class="cm-caption-text">{captions.map((caption,i)=><span data-cm-caption={i} class:list={[{'is-active':i===0}]}>{caption}</span>)}</div></div>
-    <div class="cm-uses"><span>Employee onboarding</span><span>Client gifting</span><span>Corporate events</span></div>
-   </figcaption>
-  </figure>
- </div>
 </div>
 <style>
- .cm-section{min-width:0;text-align:left}
- .cm-step{border-left:2px solid var(--color-brand-border);padding-left:.85rem;transition:border-color .3s}
- .cm-step.is-active{border-color:#d9b77e}
- .cm-step-title{display:flex;align-items:baseline;gap:.75rem;color:color-mix(in srgb, var(--color-brand-foreground) 76%, transparent)}
- .cm-step-title span{font: .75rem ui-monospace,monospace;color:var(--color-brand-muted)}
- .cm-step-title {font-size:0.875rem;font-weight:400}
- .cm-step.is-active .cm-step-title strong{color:var(--color-brand-foreground)}
- .cm-step.is-active .cm-step-title span{color:#d9b77e}
- .cm-step p{margin-top:.2rem;font-size:.8125rem;line-height:1.45;color:var(--color-brand-muted);max-width:36ch}
- .cm-visual{margin:0;align-self:start;border-radius:1rem;overflow:hidden;background:#1b1714;border:1px solid var(--color-brand-border);box-shadow:0 1px 2px rgba(0,0,0,.04), 0 24px 48px -24px rgba(0,0,0,.14);isolation:isolate}
- .cm-photo-stage{position:relative;aspect-ratio:1089 / 575;overflow:hidden;background:#aa907b}
- .cm-photo{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 50%}
- .cm-kicker{position:absolute;top:0;left:0;right:0;padding:clamp(.6rem,1.4vw,1rem);font:500 clamp(.53rem,1vw,.68rem) ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(#0007,transparent);pointer-events:none}
- .cm-caption{padding:clamp(.85rem,2vw,1.4rem);color:#f3e9d9;display:flex;flex-direction:column;gap:.9rem;background:linear-gradient(120deg,#29221d,#1b1714)}
- .cm-caption-copy{display:flex;align-items:baseline;gap:.8rem}
- .cm-index{font:.68rem ui-monospace,monospace;color:#d9b77e;white-space:nowrap}
- .cm-caption-text{display:grid;min-width:0;font-size:clamp(.85rem,1.6vw,1.15rem);font-weight:500;line-height:1.3}
- .cm-caption-text span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s}
- .cm-caption-text span.is-active{opacity:1;visibility:visible}
- .cm-uses{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.72rem;color:#e9ddc9b3}
- @media(prefers-reduced-motion:reduce){.cm-step,.cm-caption-text span{transition:none}}
+  .cm-section {
+    min-width: 0;
+    text-align: left;
+  }
+  .cm-step {
+    border-left: 2px solid var(--color-brand-border);
+    padding-left: 0.85rem;
+    transition: border-color 0.3s;
+  }
+  .cm-step.is-active {
+    border-color: #d9b77e;
+  }
+  .cm-step-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    color: color-mix(in srgb, var(--color-brand-foreground) 76%, transparent);
+  }
+  .cm-step-title span {
+    font:
+      0.75rem ui-monospace,
+      monospace;
+    color: var(--color-brand-muted);
+  }
+  .cm-step-title {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .cm-step.is-active .cm-step-title strong {
+    color: var(--color-brand-foreground);
+  }
+  .cm-step.is-active .cm-step-title span {
+    color: #d9b77e;
+  }
+  .cm-step p {
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-brand-muted);
+    max-width: 36ch;
+  }
+  .cm-visual {
+    margin: 0;
+    align-self: start;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #1b1714;
+    border: 1px solid var(--color-brand-border);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 24px 48px -24px rgba(0, 0, 0, 0.14);
+    isolation: isolate;
+  }
+  .cm-photo-stage {
+    position: relative;
+    aspect-ratio: 1089 / 575;
+    overflow: hidden;
+    background: #aa907b;
+  }
+  .cm-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transform-origin: 50% 50%;
+  }
+  .cm-kicker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: clamp(0.6rem, 1.4vw, 1rem);
+    font:
+      500 clamp(0.53rem, 1vw, 0.68rem) ui-monospace,
+      monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(#0007, transparent);
+    pointer-events: none;
+  }
+  .cm-caption {
+    padding: clamp(0.85rem, 2vw, 1.4rem);
+    color: #f3e9d9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    background: linear-gradient(120deg, #29221d, #1b1714);
+  }
+  .cm-caption-copy {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+  .cm-index {
+    font:
+      0.68rem ui-monospace,
+      monospace;
+    color: #d9b77e;
+    white-space: nowrap;
+  }
+  .cm-caption-text {
+    display: grid;
+    min-width: 0;
+    font-size: clamp(0.85rem, 1.6vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .cm-caption-text span {
+    grid-area: 1/1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s;
+  }
+  .cm-caption-text span.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .cm-uses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    font-size: 0.72rem;
+    color: #e9ddc9b3;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cm-step,
+    .cm-caption-text span {
+      transition: none;
+    }
+  }
 </style>
 <script>
- import { gsap } from 'gsap';
- const section = document.querySelector<HTMLElement>('[data-cm-section]');
- if(section){
-  const photo=section.querySelector<HTMLElement>('[data-cm-photo]');
-  const index=section.querySelector<HTMLElement>('[data-cm-index]');
-  const steps=Array.from(section.querySelectorAll<HTMLElement>('[data-cm-step]'));
-  const captions=Array.from(section.querySelectorAll<HTMLElement>('[data-cm-caption]'));
-  const setStage=(n:number)=>{
-   steps.forEach((el,i)=>el.classList.toggle('is-active',i===n));
-   captions.forEach((el,i)=>{el.classList.toggle('is-active',i===n);el.setAttribute('aria-hidden',String(i!==n));});
-   if(index)index.textContent=`0${n+1} / 04`;
-  };
-  if(photo){
-   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setStage(2);}
-   else{
-    const tl=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'}});
-    // One continuous editorial camera move; no artificial individual product motion.
-    tl.fromTo(photo,{scale:1.035,transformOrigin:'50% 50%'},{scale:1,duration:1.8},0)
-      .to(photo,{scale:1.14,transformOrigin:'54% 63%',duration:1.3},2.1)
-      .to(photo,{scale:1,transformOrigin:'50% 50%',duration:1.5},4.5)
-      .to({}, {duration:3.5},6);
-    const registry=window as unknown as {__servicesTimelines?:Record<string,typeof tl>};
-    registry.__servicesTimelines??={};
-    const slug='corporate-merchandising';registry.__servicesTimelines[slug]=tl;
-    let active=false;
-    tl.eventCallback('onUpdate',()=>{const t=tl.time();setStage(t>=7.2?3:t>=4.5?2:t>=2.1?1:0);});
-    const listeners=new AbortController();
-    document.addEventListener('services:activate',e=>{const selected=(e as CustomEvent<{slug:string}>).detail?.slug===slug; if(selected){active=true;setStage(0);tl.restart();}else if(active){active=false;tl.pause(0);setStage(0);}},{signal:listeners.signal});
-    document.addEventListener('services:pause',()=>{if(active)tl.pause();},{signal:listeners.signal});
-    document.addEventListener('services:resume',()=>{if(active)tl.resume();},{signal:listeners.signal});
-    document.addEventListener('astro:before-swap',()=>{listeners.abort();tl.kill();if(registry.__servicesTimelines?.[slug]===tl)delete registry.__servicesTimelines[slug];},{once:true});
-   }
+  import { gsap } from "gsap";
+  const section = document.querySelector<HTMLElement>("[data-cm-section]");
+  if (section) {
+    const photo = section.querySelector<HTMLElement>("[data-cm-photo]");
+    const index = section.querySelector<HTMLElement>("[data-cm-index]");
+    const steps = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-cm-step]"),
+    );
+    const captions = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-cm-caption]"),
+    );
+    const setStage = (n: number) => {
+      steps.forEach((el, i) => el.classList.toggle("is-active", i === n));
+      captions.forEach((el, i) => {
+        el.classList.toggle("is-active", i === n);
+        el.setAttribute("aria-hidden", String(i !== n));
+      });
+      if (index) index.textContent = `0${n + 1} / 04`;
+    };
+    if (photo) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setStage(2);
+      } else {
+        const tl = gsap.timeline({
+          paused: true,
+          defaults: { ease: "power2.inOut" },
+        });
+        // One continuous editorial camera move; no artificial individual product motion.
+        tl.fromTo(
+          photo,
+          { scale: 1.035, transformOrigin: "50% 50%" },
+          { scale: 1, duration: 1.8 },
+          0,
+        )
+          .to(
+            photo,
+            { scale: 1.14, transformOrigin: "54% 63%", duration: 1.3 },
+            2.1,
+          )
+          .to(
+            photo,
+            { scale: 1, transformOrigin: "50% 50%", duration: 1.5 },
+            4.5,
+          )
+          .to({}, { duration: 3.5 }, 6);
+        const registry = window as unknown as {
+          __servicesTimelines?: Record<string, typeof tl>;
+        };
+        registry.__servicesTimelines ??= {};
+        const slug = "corporate-merchandising";
+        registry.__servicesTimelines[slug] = tl;
+        let active = false;
+        tl.eventCallback("onUpdate", () => {
+          const t = tl.time();
+          setStage(t >= 7.2 ? 3 : t >= 4.5 ? 2 : t >= 2.1 ? 1 : 0);
+        });
+        const listeners = new AbortController();
+        document.addEventListener(
+          "services:activate",
+          (e) => {
+            const selected =
+              (e as CustomEvent<{ slug: string }>).detail?.slug === slug;
+            if (selected) {
+              active = true;
+              setStage(0);
+              tl.restart();
+            } else if (active) {
+              active = false;
+              tl.pause(0);
+              setStage(0);
+            }
+          },
+          { signal: listeners.signal },
+        );
+        document.addEventListener(
+          "services:pause",
+          () => {
+            if (active) tl.pause();
+          },
+          { signal: listeners.signal },
+        );
+        document.addEventListener(
+          "services:resume",
+          () => {
+            if (active) tl.resume();
+          },
+          { signal: listeners.signal },
+        );
+        document.addEventListener(
+          "astro:before-swap",
+          () => {
+            listeners.abort();
+            tl.kill();
+            if (registry.__servicesTimelines?.[slug] === tl)
+              delete registry.__servicesTimelines[slug];
+          },
+          { once: true },
+        );
+      }
+    }
   }
- }
 </script>
