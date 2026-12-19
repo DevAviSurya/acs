@@ -1,18 +1,100 @@
 ---
-// Small decorative "browser + live status" mockup standing in for the launch phase.
+// Browser mockup for the launch phase: the live site at its domain, a visitor
+// cursor clicks the call-to-action and an enquiry confirmation appears.
 ---
 
-<div class="flex h-full w-full flex-col" aria-hidden="true">
-	<div class="flex items-center gap-1.5 border-b border-brand-border/70 px-3 py-2">
-		<span class="h-2 w-2 rounded-full bg-brand-border"></span>
-		<span class="h-2 w-2 rounded-full bg-brand-border"></span>
-		<span class="h-2 w-2 rounded-full bg-brand-border"></span>
-		<span class="ml-2 h-2.5 max-w-[70%] flex-1 rounded-full border border-brand-border/70 bg-brand-bg"></span>
-	</div>
-	<div class="flex flex-1 items-center justify-center">
-		<span class="inline-flex items-center gap-1.5 rounded-full bg-brand-green/15 px-3 py-1 text-[10px] font-semibold text-brand-green">
-			<span class="h-1.5 w-1.5 rounded-full bg-brand-green"></span>
-			Live
-		</span>
-	</div>
+<div class="flex h-full w-full flex-col bg-brand-bg text-[7px] leading-tight" aria-hidden="true">
+  <div class="flex items-center gap-1 border-b border-brand-border/70 bg-brand-surface px-2 py-1.5">
+    <span class="h-1.5 w-1.5 rounded-full bg-[#ff5f57]"></span>
+    <span class="h-1.5 w-1.5 rounded-full bg-[#febc2e]"></span>
+    <span class="h-1.5 w-1.5 rounded-full bg-[#28c840]"></span>
+    <span class="ml-1.5 flex flex-1 items-center gap-1 rounded-full border border-brand-border/70 bg-brand-bg px-1.5 py-[2px] text-brand-muted">
+      <svg viewBox="0 0 10 10" class="h-1.5 w-1.5" fill="currentColor"><path d="M3 4.5V3a2 2 0 1 1 4 0v1.5h.5v4h-5v-4zm1 0h2V3a1 1 0 1 0-2 0z" /></svg>
+      yourbrand.com
+    </span>
+    <span class="flex items-center gap-0.5 rounded-full bg-brand-green/15 px-1 py-px text-[6px] font-semibold text-[#059212]">
+      <span class="launch-pulse h-1 w-1 rounded-full bg-brand-green"></span>Live
+    </span>
+  </div>
+
+  <div class="relative flex-1 overflow-hidden px-2.5 py-1.5">
+    <div class="flex items-center justify-between">
+      <span class="text-[7.5px] font-bold text-brand-foreground">YourBrand</span>
+      <span class="flex gap-1.5 text-[6px] text-brand-muted">
+        <span>Services</span><span>Work</span><span>Contact</span>
+      </span>
+    </div>
+
+    <p class="mt-2 text-[10px] font-semibold leading-[1.1] tracking-tight text-brand-foreground">
+      Grow your business<br />online.
+    </p>
+    <p class="mt-1 text-[6.5px] text-brand-muted">Fast, modern websites that convert.</p>
+    <span class="launch-cta mt-1.5 inline-block rounded-full bg-brand-foreground px-2 py-[3px] text-[6.5px] font-semibold text-brand-bg">
+      Book a call →
+    </span>
+
+    <div class="absolute inset-x-2.5 bottom-1.5 grid grid-cols-3 gap-1">
+      <span class="h-4 rounded-[3px] bg-brand-surface"></span>
+      <span class="h-4 rounded-[3px] bg-brand-surface"></span>
+      <span class="h-4 rounded-[3px] bg-brand-surface"></span>
+    </div>
+
+    <!-- Visitor cursor -->
+    <svg viewBox="0 0 12 12" class="launch-cursor absolute left-[80%] top-[85%] h-3 w-3 text-brand-foreground" fill="currentColor">
+      <path d="M1 1l9 4-4 1.2L4.6 10.5z" stroke="white" stroke-width="0.8" />
+    </svg>
+
+    <!-- Confirmation toast -->
+    <div class="launch-toast absolute right-2 top-1.5 flex items-center gap-1 rounded-md border border-brand-border/70 bg-brand-bg px-1.5 py-1 shadow-md">
+      <span class="flex h-2.5 w-2.5 items-center justify-center rounded-full bg-brand-green text-[6px] text-white">✓</span>
+      <span class="text-[6.5px] font-medium text-brand-foreground">New enquiry received</span>
+    </div>
+  </div>
 </div>
+
+<style>
+  .launch-toast {
+    opacity: 0;
+  }
+
+  :global([data-active="true"]) .launch-cursor {
+    animation: launch-cursor 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  :global([data-active="true"]) .launch-cta {
+    animation: launch-cta 5s ease infinite;
+  }
+  :global([data-active="true"]) .launch-toast {
+    animation: launch-toast 5s ease infinite;
+  }
+  :global([data-active="true"]) .launch-pulse {
+    animation: launch-pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes launch-cursor {
+    0% { left: 82%; top: 88%; }
+    35%, 42% { left: 22%; top: 60%; transform: none; }
+    38% { transform: scale(0.8); }
+    80% { left: 22%; top: 60%; }
+    100% { left: 82%; top: 88%; }
+  }
+  @keyframes launch-cta {
+    0%, 36% { transform: none; }
+    38% { transform: scale(0.92); }
+    42%, 100% { transform: none; }
+  }
+  @keyframes launch-toast {
+    0%, 44% { opacity: 0; transform: translateY(-4px); }
+    50%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes launch-pulse {
+    50% { opacity: 0.3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .launch-cursor, .launch-cta, .launch-toast, .launch-pulse {
+      animation: none !important;
+    }
+    .launch-toast { opacity: 1; }
+  }
+</style>

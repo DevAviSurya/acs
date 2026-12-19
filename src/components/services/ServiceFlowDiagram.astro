@@ -1,20 +1,14 @@
 ---
-// Node-based "flow diagram" presentation of a service's process stages,
-// styled after elevenlabs.io/flows (chrome-styled cards connected by curved
-// lines over a dotted, full-width canvas). The reference diagram
-// branches/merges nodes for an AI tool-chaining use case; our stages are
-// strictly sequential, so the topology here is a left-to-right zigzag chain
-// instead, with the same card chrome, connector/dot styling, and dotted
-// canvas that bleeds to the full viewport width.
+// Process stages: a selectable step list (styled after the "How we build it"
+// list in AIIntegrationProcess.astro) next to the original dotted flow canvas,
+// which shows the active step's ServiceFlowCard joined to the previous and
+// next steps by connector lines.
 //
-// Animation: desktop plays a one-time sequential reveal (card, then the line
-// drawing to the next card, then the next card, …) the first time the canvas
-// scrolls into view. Mobile pins a single-card "frame" and crossfades through
-// the steps as the user scrolls, with a small progress line growing beneath
-// it. Markup renders fully visible/static by default (and whenever
-// prefers-reduced-motion is set) — the script below only progressively
-// enhances it, following the same guard/lifecycle pattern as
-// ServiceProcessSteps.astro.
+// Steps auto-advance on an interval once the section scrolls into view
+// (paused while off-screen or when the tab is hidden). Clicking a step jumps
+// to it and restarts the timer. Nothing is pinned or scroll-driven. With
+// prefers-reduced-motion there is no autoplay; clicking still works. Markup
+// renders with step 1 active, so it reads fine without JS.
 import type { AstroComponent } from "@lucide/astro";
 import ServiceFlowCard from "./ServiceFlowCard.astro";
 
@@ -34,93 +28,25 @@ interface Props {
 }
 
 const { eyebrow, heading, intro, steps } = Astro.props;
-
-const CARD_W = 200;
-const CARD_H = 236;
-const GAP_X = 260;
-const PADDING = 56;
-const AMPLITUDE = 180;
-// Relative vertical-offset multipliers, cycled via modulo for longer lists —
-// a gentle zigzag so the connecting curves stay smooth rather than kinked.
-const OFFSET_PATTERN = [0.5, 0, 0.9, 0.15, 0.65];
-
-const cards = steps.map((step, i) => ({
-  ...step,
-  x: i * GAP_X + PADDING,
-  y: OFFSET_PATTERN[i % OFFSET_PATTERN.length] * AMPLITUDE + PADDING,
-}));
-
-const canvasWidth = (cards.length - 1) * GAP_X + CARD_W + PADDING * 2;
-const canvasHeight = Math.max(...cards.map((c) => c.y)) + CARD_H + PADDING;
-
-// Evaluate a cubic bezier at t, so connector dots can sit precisely on the
-// curve near each end rather than at a hand-guessed point.
-function bezierPoint(
-  p0: number[],
-  p1: number[],
-  p2: number[],
-  p3: number[],
-  t: number,
-) {
-  const mt = 1 - t;
-  const x =
-    mt ** 3 * p0[0] +
-    3 * mt ** 2 * t * p1[0] +
-    3 * mt * t ** 2 * p2[0] +
-    t ** 3 * p3[0];
-  const y =
-    mt ** 3 * p0[1] +
-    3 * mt ** 2 * t * p1[1] +
-    3 * mt * t ** 2 * p2[1] +
-    t ** 3 * p3[1];
-  return [x, y];
-}
-
-const connectors = cards.slice(0, -1).map((card, i) => {
-  const next = cards[i + 1];
-  const x1 = card.x + CARD_W;
-  const y1 = card.y + CARD_H / 2;
-  const x2 = next.x;
-  const y2 = next.y + CARD_H / 2;
-  const cx = (x1 + x2) / 2;
-
-  const p0 = [x1, y1];
-  const p1 = [cx, y1];
-  const p2 = [cx, y2];
-  const p3 = [x2, y2];
-
-  return {
-    d: `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`,
-    dotA: bezierPoint(p0, p1, p2, p3, 0.15),
-    dotB: bezierPoint(p0, p1, p2, p3, 0.85),
-  };
-});
 ---
 
-<section class="bg-brand-surface py-16 sm:py-20" data-flow-section>
-  <div class="mx-auto">
+<section data-flow-process class="bg-brand-surface py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
     <header>
       <p
-        class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent font-heading text-center text-brand-muted"
+        class="text-sm font-semibold uppercase tracking-[0.2em] font-heading text-center text-brand-muted"
         data-reveal="up"
       >
         {eyebrow}
       </p>
-      <!-- <h2
-        class="mt-5 text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl text-center"
-        data-reveal="text"
-      >
-        {heading}
-      </h2> -->
       <p
         class="mx-auto mt-4 max-w-2xl text-center text-3xl font-normal text-brand-foreground sm:text-4xl tracking-[-0.055em]"
       >
-       {heading}
+        {heading}
       </p>
-
       {intro && (
         <p
-          class="mt-5 max-w-[48ch] text-base leading-relaxed text-brand-muted"
+          class="mx-auto mt-5 max-w-[48ch] text-center text-base leading-relaxed text-brand-muted"
           data-reveal="up"
         >
           {intro}
@@ -128,235 +54,311 @@ const connectors = cards.slice(0, -1).map((card, i) => {
       )}
     </header>
 
-    <div data-flow-mobile-root class="mt-12 lg:hidden">
-      <div data-flow-mobile-stage class="relative min-h-[440px]">
-        {cards.map((card, i) => (
-          <div
-            data-flow-mobile-card
-            class="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-bg"
-          >
-            <ServiceFlowCard
-              icon={card.icon}
-              visual={card.visual}
-              name={card.name}
-              number={card.number}
-              description={card.description}
-              isLast={i === cards.length - 1}
-            />
-          </div>
-        ))}
+    <div class="mt-12 grid items-center gap-8 lg:mt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <!-- Step list: left column on desktop. Below lg only the active step is
+           shown (all steps share one grid cell, so the height stays steady). -->
+      <div class="flow-list order-2 lg:order-1 lg:space-y-1" role="group" aria-label="Process stages">
+        {steps.map((step, i) => {
+          const Icon = step.icon;
+          return (
+            <button
+              type="button"
+              data-stage={i}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="group relative flex w-full gap-4 rounded-xl px-4 py-4 text-left transition-colors hover:bg-brand-bg focus-visible:outline-2 focus-visible:outline-brand-accent aria-pressed:bg-brand-bg"
+            >
+              <span class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand-border/70 bg-brand-bg text-brand-muted transition-colors group-aria-pressed:border-brand-accent group-aria-pressed:bg-brand-accent group-aria-pressed:text-brand-accent-foreground">
+                <Icon class="h-5 w-5" stroke-width={1.5} aria-hidden="true" />
+              </span>
+              <span class="flex-1">
+                <span class="block font-mono text-xs tracking-widest text-brand-muted/70">
+                  {step.number}
+                </span>
+                <span class="mt-1 block text-base font-semibold text-brand-foreground">
+                  {step.name}
+                </span>
+                <span class="mt-1 block text-sm leading-relaxed text-brand-muted">
+                  {step.description}
+                </span>
+              </span>
+              <span class="absolute inset-y-4 left-0 w-0.5 rounded-full bg-brand-accent opacity-0 transition-opacity group-aria-pressed:opacity-100"></span>
+            </button>
+          );
+        })}
       </div>
 
-      <div
-        class="mt-6 flex items-center justify-center gap-1.5"
-        aria-hidden="true"
-      >
-        {cards.slice(0, -1).map(() => (
-          <span class="h-1 w-8 overflow-hidden rounded-full bg-brand-border/70">
-            <span
-              data-flow-mobile-line
-              class="block h-full w-full origin-left scale-x-0 rounded-full bg-brand-accent"
-            ></span>
-          </span>
-        ))}
-      </div>
-    </div>
-  </div>
+      <!-- Dotted flow canvas (first on mobile so it sits above the steps) -->
+      <div class="order-1 min-w-0 lg:order-2">
+        <div aria-hidden="true" class="flow-canvas relative aspect-square w-full overflow-hidden rounded-3xl border border-brand-border/70 sm:aspect-[5/4] lg:aspect-[6/5]">
+          {steps.map((step, i) => {
+            const prev = steps[i - 1];
+            const next = steps[i + 1];
+            const PrevIcon = prev?.icon;
+            const NextIcon = next?.icon;
+            return (
+              <div
+                data-panel={i}
+                data-active={i === 0 ? "true" : "false"}
+                class="absolute inset-0 flex flex-col items-center justify-center px-4"
+              >
+                <div class="hidden flex-col items-center sm:flex">
+                  {prev ? (
+                    <span class="flex items-center gap-1.5 rounded-full border border-brand-border/70 bg-brand-bg px-3 py-1.5 text-xs text-brand-muted">
+                      <PrevIcon class="h-3.5 w-3.5" stroke-width={2} />
+                      {prev.name}
+                    </span>
+                  ) : (
+                    <span class="rounded-full bg-brand-foreground px-3 py-1.5 text-xs text-brand-bg">
+                      Start
+                    </span>
+                  )}
+                  <span class="h-6 w-px bg-brand-muted/40"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-brand-foreground"></span>
+                  <span class="h-4 w-px bg-brand-muted/40"></span>
+                </div>
 
-  <div class="relative left-1/2 mt-14 hidden w-screen -translate-x-1/2 overflow-x-auto lg:block">
-    <div
-      style={`height:${canvasHeight}px; width:max(100%, ${canvasWidth}px); background-image: radial-gradient(var(--color-brand-border) 1px, transparent 1px); background-size: 24px 24px; background-color: var(--color-brand-surface);`}
-    >
-      <div
-        data-flow-stage
-        class="relative mx-auto"
-        style={`width:${canvasWidth}px; height:${canvasHeight}px;`}
-      >
-        <svg
-          class="pointer-events-none absolute inset-0"
-          width={canvasWidth}
-          height={canvasHeight}
-          viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
-          fill="none"
-          aria-hidden="true"
-        >
-          {connectors.map((connector) => (
-            <g data-flow-connector>
-              <path
-                data-flow-path
-                d={connector.d}
-                class="stroke-brand-muted/40"
-                stroke-width="1.5"
-              />
-              <circle
-                cx={connector.dotA[0]}
-                cy={connector.dotA[1]}
-                r="5"
-                class="fill-brand-foreground"
-              />
-              <circle
-                cx={connector.dotB[0]}
-                cy={connector.dotB[1]}
-                r="5"
-                class="fill-brand-foreground"
-              />
-            </g>
+                <div class="flow-card w-[230px] overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-bg shadow-[0_1px_2px_rgba(13,13,13,0.06)] sm:w-[260px]">
+                  <ServiceFlowCard
+                    icon={step.icon}
+                    visual={step.visual}
+                    name={step.name}
+                    number={step.number}
+                    description={step.description}
+                    isLast={i === steps.length - 1}
+                  />
+                </div>
+
+                <div class="hidden flex-col items-center sm:flex">
+                  <span class="h-4 w-px bg-brand-muted/40"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-brand-foreground"></span>
+                  <span class="h-6 w-px bg-brand-muted/40"></span>
+                  {next ? (
+                    <span class="flex items-center gap-1.5 rounded-full border border-brand-border/70 bg-brand-bg px-3 py-1.5 text-xs text-brand-muted">
+                      <NextIcon class="h-3.5 w-3.5" stroke-width={2} />
+                      {next.name}
+                    </span>
+                  ) : (
+                    <span class="rounded-full bg-brand-foreground px-3 py-1.5 text-xs text-brand-bg">
+                      Done
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="mt-2 flex gap-1.5">
+          {steps.map((step, i) => (
+            <button
+              type="button"
+              data-goto={i}
+              aria-label={`Go to step ${step.number}: ${step.name}`}
+              class="flex-1 cursor-pointer rounded py-2 focus-visible:outline-2 focus-visible:outline-brand-accent"
+            >
+              <span class="block h-1 overflow-hidden rounded-full bg-brand-border/70">
+                <span
+                  data-progress={i}
+                  class:list={["flow-progress block h-full w-full rounded-full bg-brand-accent", i === 0 && "is-active"]}
+                ></span>
+              </span>
+            </button>
           ))}
-        </svg>
-
-        {cards.map((card, i) => (
-          <div
-            data-flow-card
-            class="absolute flex flex-col overflow-hidden rounded-2xl border border-brand-border/70 bg-brand-bg shadow-[0_1px_2px_rgba(13,13,13,0.06)]"
-            style={`left:${card.x}px; top:${card.y}px; width:${CARD_W}px;`}
-          >
-            <ServiceFlowCard
-              icon={card.icon}
-              visual={card.visual}
-              name={card.name}
-              number={card.number}
-              description={card.description}
-              isLast={i === cards.length - 1}
-            />
-          </div>
-        ))}
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(ScrollTrigger);
-
+  const STEP_MS = 5000;
   let cleanup: (() => void) | undefined;
 
-  function initServiceFlowDiagram() {
+  function setupFlowProcess() {
     cleanup?.();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const disposers: (() => void)[] = [];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const contexts: ReturnType<typeof gsap.context>[] = [];
-
-    // Desktop: card appears, then the line to the next card draws, then
-    // that card appears — once, the first time the canvas scrolls into view.
     document
-      .querySelectorAll<HTMLElement>("[data-flow-stage]")
-      .forEach((stage) => {
-        const cards = Array.from(
-          stage.querySelectorAll<HTMLElement>("[data-flow-card]"),
-        );
-        const connectors = Array.from(
-          stage.querySelectorAll<SVGGElement>("[data-flow-connector]"),
-        );
-        if (cards.length < 2) return;
-
-        contexts.push(
-          gsap.context(() => {
-            cards.slice(1).forEach((card) => {
-              card.style.opacity = "0";
-              card.style.transform = "translateY(14px)";
-            });
-
-            connectors.forEach((g) => {
-              g.style.opacity = "0";
-              const path = g.querySelector<SVGPathElement>("[data-flow-path]");
-              if (!path) return;
-              const length = path.getTotalLength();
-              path.style.strokeDasharray = String(length);
-              path.style.strokeDashoffset = String(length);
-            });
-
-            ScrollTrigger.create({
-              trigger: stage,
-              start: "top 75%",
-              once: true,
-              onEnter: () => {
-                const tl = gsap.timeline();
-                connectors.forEach((g, i) => {
-                  const path =
-                    g.querySelector<SVGPathElement>("[data-flow-path]");
-                  tl.to(g, { opacity: 1, duration: 0.35, ease: "power1.out" });
-                  if (path)
-                    tl.to(
-                      path,
-                      {
-                        strokeDashoffset: 0,
-                        duration: 0.55,
-                        ease: "power2.inOut",
-                      },
-                      "<",
-                    );
-                  tl.to(
-                    cards[i + 1],
-                    { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
-                    "-=0.15",
-                  );
-                });
-              },
-            });
-          }, stage),
-        );
-      });
-
-    // Mobile: pin a single-card frame and crossfade through the steps as the
-    // user scrolls, with a small progress line growing beneath it.
-    document
-      .querySelectorAll<HTMLElement>("[data-flow-mobile-root]")
+      .querySelectorAll<HTMLElement>("[data-flow-process]")
       .forEach((root) => {
-        const stage = root.querySelector<HTMLElement>(
-          "[data-flow-mobile-stage]",
+        const buttons = Array.from(
+          root.querySelectorAll<HTMLButtonElement>("[data-stage]"),
         );
-        const cards = stage
-          ? Array.from(
-              stage.querySelectorAll<HTMLElement>("[data-flow-mobile-card]"),
-            )
-          : [];
-        const lines = Array.from(
-          root.querySelectorAll<HTMLElement>("[data-flow-mobile-line]"),
+        const panels = Array.from(
+          root.querySelectorAll<HTMLElement>("[data-panel]"),
         );
-        if (!stage || cards.length < 2) return;
-
-        contexts.push(
-          gsap.context(() => {
-            cards.forEach((card) => card.classList.add("absolute", "inset-0"));
-            cards.slice(1).forEach((card) => {
-              card.style.opacity = "0";
-            });
-
-            ScrollTrigger.create({
-              trigger: stage,
-              start: "top top+=96",
-              end: `+=${(cards.length - 1) * 320}`,
-              pin: true,
-              scrub: 0.6,
-              onUpdate: (self) => {
-                const raw = self.progress * (cards.length - 1);
-                const idx = Math.min(cards.length - 2, Math.floor(raw));
-                const t = raw - idx;
-
-                cards.forEach((card, i) => {
-                  if (i < idx) card.style.opacity = "0";
-                  else if (i === idx) card.style.opacity = String(1 - t);
-                  else if (i === idx + 1) card.style.opacity = String(t);
-                  else card.style.opacity = "0";
-                });
-
-                lines.forEach((line, i) => {
-                  const fill = i < idx ? 1 : i === idx ? t : 0;
-                  line.style.transform = `scaleX(${fill})`;
-                });
-              },
-            });
-          }, root),
+        const progress = Array.from(
+          root.querySelectorAll<HTMLElement>("[data-progress]"),
         );
+        if (buttons.length === 0) return;
+
+        root.style.setProperty("--flow-step-ms", `${STEP_MS}ms`);
+
+        let active = 0;
+        let timer: number | undefined;
+        let visible = false;
+        let started = false;
+        const autoplay = !reduced.matches;
+
+        function select(index: number) {
+          active = index;
+          buttons.forEach((b, i) =>
+            b.setAttribute("aria-pressed", String(i === index)),
+          );
+          panels.forEach((p, i) => {
+            p.dataset.active = String(i === index);
+          });
+          // Earlier segments stay full, later ones empty; the active one
+          // restarts its fill animation.
+          progress.forEach((p, i) => {
+            p.classList.remove("is-active", "is-done");
+            if (i < index) p.classList.add("is-done");
+          });
+          void root.offsetWidth;
+          progress[index]?.classList.add("is-active");
+        }
+
+        function sync() {
+          window.clearInterval(timer);
+          timer = undefined;
+          const running = autoplay && visible && !document.hidden;
+          root.dataset.running = String(running);
+          if (running)
+            timer = window.setInterval(
+              () => select((active + 1) % buttons.length),
+              STEP_MS,
+            );
+        }
+
+        // Step buttons and progress segments both jump to a step.
+        const gotos = Array.from(
+          root.querySelectorAll<HTMLButtonElement>("[data-goto]"),
+        );
+        [...buttons, ...gotos].forEach((b) => {
+          const i = Number(b.dataset.stage ?? b.dataset.goto);
+          const onClick = () => {
+            select(i);
+            sync(); // restart the timer from this step
+          };
+          b.addEventListener("click", onClick);
+          disposers.push(() => b.removeEventListener("click", onClick));
+        });
+
+        const onVisibility = () => sync();
+        document.addEventListener("visibilitychange", onVisibility);
+        disposers.push(() =>
+          document.removeEventListener("visibilitychange", onVisibility),
+        );
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible && !started) {
+              started = true;
+              select(0);
+            }
+            sync();
+          },
+          { threshold: 0.15 },
+        );
+        observer.observe(root);
+        disposers.push(() => {
+          observer.disconnect();
+          window.clearInterval(timer);
+        });
+
+        sync();
       });
 
-    cleanup = () => contexts.forEach((ctx) => ctx.revert());
+    cleanup = () => {
+      disposers.forEach((d) => d());
+      cleanup = undefined;
+    };
   }
 
-  initServiceFlowDiagram();
-  document.addEventListener("astro:page-load", initServiceFlowDiagram);
+  setupFlowProcess();
+  document.addEventListener("astro:page-load", setupFlowProcess);
   document.addEventListener("astro:before-swap", () => cleanup?.());
 </script>
+
+<style>
+  .flow-canvas {
+    background-color: var(--color-brand-surface);
+    background-image: radial-gradient(var(--color-brand-border) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  [data-panel] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.55s;
+  }
+  [data-panel][data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    z-index: 1;
+    transition-delay: 0.1s, 0.1s, 0s;
+  }
+
+  /* Below lg: show only the active step. Every step sits in the same grid
+     cell, so the block keeps the tallest step's height and nothing jumps. */
+  @media (max-width: 1023.98px) {
+    .flow-list {
+      display: grid;
+    }
+    .flow-list > [data-stage] {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition:
+        opacity 0.4s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.5s;
+    }
+    .flow-list > [data-stage][aria-pressed="true"] {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0.1s, 0.1s, 0s;
+    }
+  }
+
+  /* Progress segments: done = full, active = fills over one step, rest empty */
+  .flow-progress {
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .flow-progress.is-done,
+  .flow-progress.is-active {
+    transform: scaleX(1);
+  }
+  [data-running="true"] .flow-progress.is-active {
+    animation: flow-fill var(--flow-step-ms, 5000ms) linear both;
+  }
+  @keyframes flow-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-panel],
+    .flow-list > [data-stage] {
+      transition: none !important;
+      transform: none !important;
+    }
+    .flow-progress.is-active {
+      animation: none !important;
+    }
+  }
+</style>

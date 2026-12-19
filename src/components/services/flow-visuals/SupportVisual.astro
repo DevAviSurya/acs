@@ -1,19 +1,109 @@
 ---
-// Small decorative "status + uptime" mockup standing in for the support phase.
+// Code editor mockup for the support phase: an existing line is replaced by
+// an update (diff red → green, typed in), then the status bar reports the
+// change shipped.
 ---
 
-<div class="flex h-full w-full flex-col justify-center gap-3 px-5" aria-hidden="true">
-	<div class="flex items-center gap-2">
-		<span class="h-2 w-2 rounded-full bg-brand-green"></span>
-		<span class="h-2 w-28 rounded-full bg-brand-border"></span>
-	</div>
-	<svg viewBox="0 0 100 30" class="h-8 w-full text-brand-accent/70" fill="none">
-		<polyline
-			points="0,22 15,18 30,20 45,10 60,14 75,6 90,10 100,8"
-			stroke="currentColor"
-			stroke-width="2"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		></polyline>
-	</svg>
+<div class="flex h-full w-full flex-col bg-[#1e1e2e] font-mono text-[7px] leading-[1.55]" aria-hidden="true">
+  <div class="flex items-end gap-px border-b border-white/10 bg-[#181825] px-1.5 pt-1">
+    <span class="rounded-t-[3px] bg-[#1e1e2e] px-1.5 py-[2px] text-white/85">Hero.astro</span>
+    <span class="px-1.5 py-[2px] text-white/40">styles.css</span>
+  </div>
+
+  <div class="flex-1 overflow-hidden py-1">
+    <p class="px-1.5"><span class="ln">1</span><span class="text-[#cba6f7]">const</span> <span class="text-[#89b4fa]">title</span> <span class="text-white/60">=</span></p>
+    <p class="support-old px-1.5"><span class="ln">2</span><span class="text-white/40">-</span> <span class="text-[#a6e3a1]">"Welcome"</span><span class="text-white/60">;</span></p>
+    <p class="support-new px-1.5"><span class="ln">2</span><span class="text-white/40">+</span> <span class="support-type text-[#a6e3a1]">"Grow online today"</span><span class="text-white/60">;</span></p>
+    <p class="px-1.5"><span class="ln">3</span><span class="text-white/40">&nbsp;</span></p>
+    <p class="px-1.5"><span class="ln">4</span><span class="text-white/60">&lt;</span><span class="text-[#f38ba8]">h1</span> <span class="text-[#fab387]">class</span><span class="text-white/60">=</span><span class="text-[#a6e3a1]">"hero"</span><span class="text-white/60">&gt;</span></p>
+    <p class="px-1.5"><span class="ln">5</span>&nbsp;&nbsp;<span class="text-white/60">{"{"}</span><span class="text-[#89b4fa]">title</span><span class="text-white/60">{"}"}</span></p>
+    <p class="px-1.5"><span class="ln">6</span><span class="text-white/60">&lt;/</span><span class="text-[#f38ba8]">h1</span><span class="text-white/60">&gt;</span></p>
+  </div>
+
+  <div class="relative flex items-center gap-1.5 bg-brand-purple px-1.5 py-[2px] text-[6.5px] text-white">
+    <span>⎇ main</span>
+    <span class="support-saving ml-auto">● Updating…</span>
+    <span class="support-shipped absolute right-1.5">✓ Deployed v1.4.2</span>
+  </div>
 </div>
+
+<style>
+  .ln {
+    display: inline-block;
+    width: 1.4em;
+    margin-right: 0.4em;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.25);
+  }
+  .support-type {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    border-right: 1px solid transparent;
+  }
+  .support-old {
+    background: rgba(243, 139, 168, 0.14);
+  }
+  .support-new {
+    background: rgba(166, 227, 161, 0.14);
+  }
+  .support-shipped {
+    opacity: 0;
+  }
+
+  :global([data-active="true"]) .support-old {
+    animation: support-old 5s ease infinite;
+  }
+  :global([data-active="true"]) .support-new {
+    animation: support-new 5s ease infinite;
+  }
+  :global([data-active="true"]) .support-type {
+    animation:
+      support-type 5s steps(19, end) infinite,
+      support-caret 0.6s step-end infinite;
+  }
+  :global([data-active="true"]) .support-saving {
+    animation: support-saving 5s ease infinite;
+  }
+  :global([data-active="true"]) .support-shipped {
+    animation: support-shipped 5s ease infinite;
+  }
+
+  /* Old line is highlighted red, then the new line types in below it */
+  @keyframes support-old {
+    0%, 10% { background: transparent; opacity: 1; }
+    16%, 85% { background: rgba(243, 139, 168, 0.18); opacity: 0.6; }
+    100% { background: transparent; opacity: 1; }
+  }
+  @keyframes support-new {
+    0%, 16% { opacity: 0; }
+    18%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes support-type {
+    0%, 18% { max-width: 0; }
+    50%, 100% { max-width: 12em; }
+  }
+  @keyframes support-caret {
+    50% { border-color: #f5e0dc; }
+  }
+  @keyframes support-saving {
+    0%, 55% { opacity: 1; }
+    60%, 90% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes support-shipped {
+    0%, 58% { opacity: 0; }
+    64%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .support-old, .support-new, .support-type, .support-saving, .support-shipped {
+      animation: none !important;
+    }
+    .support-saving { opacity: 0; }
+    .support-shipped { opacity: 1; }
+  }
+</style>

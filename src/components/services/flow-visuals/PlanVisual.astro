@@ -1,25 +1,94 @@
 ---
-// Small decorative "notes / checklist" mockup standing in for the planning phase.
+// "Project notes" mockup for the planning phase: a notes doc for the web
+// project whose checklist items tick off one by one while the step is active.
+const items = [
+  "Goals & target audience",
+  "Sitemap: Home · About · Services",
+  "Content & copy outline",
+  "Features & integrations",
+];
 ---
 
-<div class="flex h-full w-full flex-col justify-center gap-2.5 px-5" aria-hidden="true">
-	<div class="flex items-center gap-2.5">
-		<span class="h-3.5 w-3.5 shrink-0 rounded-[4px] border-[1.5px] border-brand-accent/70"></span>
-		<span class="h-2 w-24 rounded-full bg-brand-border"></span>
-	</div>
-	<div class="flex items-center gap-2.5">
-		<span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] bg-brand-accent">
-			<span class="block h-1.5 w-2 -translate-y-px rotate-[-45deg] border-b-[1.5px] border-l-[1.5px] border-brand-accent-foreground"
-			></span>
-		</span>
-		<span class="h-2 w-32 rounded-full bg-brand-border"></span>
-	</div>
-	<div class="flex items-center gap-2.5">
-		<span class="h-3.5 w-3.5 shrink-0 rounded-[4px] border-[1.5px] border-brand-accent/70"></span>
-		<span class="h-2 w-20 rounded-full bg-brand-border"></span>
-	</div>
-	<div class="flex items-center gap-2.5">
-		<span class="h-3.5 w-3.5 shrink-0 rounded-[4px] border-[1.5px] border-brand-accent/70"></span>
-		<span class="h-2 w-28 rounded-full bg-brand-border"></span>
-	</div>
+<div class="flex h-full w-full flex-col bg-brand-bg text-[8px] leading-tight" aria-hidden="true">
+  <div class="flex items-center gap-1.5 border-b border-brand-border/70 px-2.5 py-1.5">
+    <span class="h-1.5 w-1.5 rounded-full bg-[#ff5f57]"></span>
+    <span class="h-1.5 w-1.5 rounded-full bg-[#febc2e]"></span>
+    <span class="h-1.5 w-1.5 rounded-full bg-[#28c840]"></span>
+    <span class="ml-1.5 font-medium text-brand-muted">Notes</span>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-1.5 px-3 py-2">
+    <div>
+      <p class="text-[10px] font-semibold text-brand-foreground">Website brief</p>
+      <p class="mt-0.5 text-[7px] text-brand-muted">Kick-off · Discovery call</p>
+    </div>
+
+    <ul class="flex flex-col gap-1">
+      {items.map((item, i) => (
+        <li class="plan-item flex items-center gap-1.5 text-brand-foreground" style={`--i:${i}`}>
+          <span class="plan-box relative flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-[3px] border border-brand-muted/50">
+            <svg viewBox="0 0 10 10" class="plan-tick h-2 w-2 text-brand-bg" fill="none">
+              <path d="M2 5.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="plan-text">{item}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="plan-sticky mt-auto self-end rotate-[-3deg] rounded-sm bg-[#fff3b0] px-1.5 py-1 text-[7px] text-[#7a6200] shadow-sm">
+      Launch target: 6 weeks
+    </div>
+  </div>
 </div>
+
+<style>
+  .plan-tick {
+    opacity: 0;
+  }
+
+  :global([data-active="true"]) .plan-box {
+    animation: plan-box 5s ease infinite;
+    animation-delay: calc(0.5s + var(--i) * 0.7s);
+  }
+  :global([data-active="true"]) .plan-tick {
+    animation: plan-tick 5s ease infinite;
+    animation-delay: calc(0.5s + var(--i) * 0.7s);
+  }
+  :global([data-active="true"]) .plan-text {
+    animation: plan-text 5s ease infinite;
+    animation-delay: calc(0.5s + var(--i) * 0.7s);
+  }
+  :global([data-active="true"]) .plan-sticky {
+    animation: plan-sticky 5s ease infinite;
+  }
+
+  @keyframes plan-box {
+    0%, 4% { background: transparent; border-color: color-mix(in srgb, var(--color-brand-muted) 50%, transparent); }
+    8%, 85% { background: var(--color-brand-foreground); border-color: var(--color-brand-foreground); }
+    100% { background: transparent; }
+  }
+  @keyframes plan-tick {
+    0%, 4% { opacity: 0; }
+    8%, 85% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes plan-text {
+    0%, 4% { color: var(--color-brand-foreground); }
+    8%, 85% { color: var(--color-brand-muted); }
+    100% { color: var(--color-brand-foreground); }
+  }
+  @keyframes plan-sticky {
+    0%, 55% { opacity: 0; transform: translateY(4px) rotate(-3deg); }
+    62%, 90% { opacity: 1; transform: rotate(-3deg); }
+    100% { opacity: 0; transform: rotate(-3deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan-box, .plan-tick, .plan-text, .plan-sticky {
+      animation: none !important;
+    }
+    .plan-tick { opacity: 1; }
+    .plan-box { background: var(--color-brand-foreground); border-color: var(--color-brand-foreground); }
+  }
+</style>

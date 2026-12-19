@@ -1,17 +1,123 @@
 ---
-// Small decorative "design tool" mockup (Figma-like toolbar + artboard) standing in for the design phase.
+// Figma-style editor mockup for the design phase: layers panel on the left,
+// a web page layout on the canvas, and a collaborator cursor that selects
+// the hero button while the step is active.
+const layers = ["Home", "Nav", "Hero", "Button", "Cards"];
 ---
 
-<div class="flex h-full w-full flex-col" aria-hidden="true">
-	<div class="flex items-center gap-1.5 border-b border-brand-border/70 px-3 py-2">
-		<span class="h-2.5 w-2.5 rounded-full bg-brand-blue"></span>
-		<span class="h-2.5 w-2.5 rounded-full bg-brand-purple"></span>
-		<span class="h-2.5 w-2.5 rounded-full bg-brand-green"></span>
-		<span class="ml-auto h-2 w-10 rounded-full bg-brand-border"></span>
-	</div>
-	<div class="relative flex-1">
-		<span class="absolute left-4 top-3 h-10 w-14 rounded-md border-[1.5px] border-brand-accent/60"></span>
-		<span class="absolute left-9 top-7 h-9 w-12 rounded-full bg-brand-blue/15"></span>
-		<span class="absolute bottom-3 right-4 h-8 w-10 rounded-md bg-brand-purple/15"></span>
-	</div>
+<div class="flex h-full w-full flex-col bg-[#2c2c2c] text-[7px] leading-tight" aria-hidden="true">
+  <div class="flex items-center gap-1.5 border-b border-white/10 px-2 py-1">
+    <span class="h-2 w-2 rounded-[2px] bg-brand-purple"></span>
+    <span class="text-white/80">Website / Home</span>
+    <span class="ml-auto rounded bg-brand-blue px-1 py-px text-[6px] font-semibold text-white">Share</span>
+  </div>
+
+  <div class="flex min-h-0 flex-1">
+    <!-- Layers -->
+    <div class="w-[30%] border-r border-white/10 px-1.5 py-1.5">
+      <p class="mb-1 text-[6px] uppercase tracking-wider text-white/40">Layers</p>
+      {layers.map((l, i) => (
+        <p
+          class:list={[
+            "truncate rounded-[2px] px-1 py-0.5",
+            i === 0 ? "text-white/80" : "pl-2 text-white/55",
+            l === "Button" && "design-layer",
+          ]}
+        >
+          {i === 0 ? "▢" : "–"} {l}
+        </p>
+      ))}
+    </div>
+
+    <!-- Canvas -->
+    <div class="relative flex-1 bg-[#1e1e1e] p-2">
+      <div class="relative h-full w-full overflow-hidden rounded-[3px] bg-white">
+        <div class="flex items-center justify-between border-b border-black/5 px-1.5 py-1">
+          <span class="h-1.5 w-5 rounded-full bg-brand-foreground"></span>
+          <span class="flex gap-1">
+            <span class="h-1 w-2.5 rounded-full bg-black/20"></span>
+            <span class="h-1 w-2.5 rounded-full bg-black/20"></span>
+            <span class="h-1 w-2.5 rounded-full bg-black/20"></span>
+          </span>
+        </div>
+        <div class="px-1.5 pt-1.5">
+          <span class="block h-1.5 w-3/4 rounded-full bg-brand-foreground/85"></span>
+          <span class="mt-1 block h-1 w-1/2 rounded-full bg-black/20"></span>
+          <span class="design-btn relative mt-1.5 inline-block rounded-[3px] bg-brand-purple px-1.5 py-[2px] text-[5.5px] font-semibold text-white">
+            Get started
+            <span class="design-select pointer-events-none absolute -inset-[3px] border border-brand-blue">
+              <span class="absolute -left-[2px] -top-[2px] h-[4px] w-[4px] border border-brand-blue bg-white"></span>
+              <span class="absolute -right-[2px] -top-[2px] h-[4px] w-[4px] border border-brand-blue bg-white"></span>
+              <span class="absolute -bottom-[2px] -left-[2px] h-[4px] w-[4px] border border-brand-blue bg-white"></span>
+              <span class="absolute -bottom-[2px] -right-[2px] h-[4px] w-[4px] border border-brand-blue bg-white"></span>
+            </span>
+          </span>
+        </div>
+        <div class="absolute inset-x-1.5 bottom-1.5 grid grid-cols-3 gap-1">
+          <span class="h-5 rounded-[2px] bg-black/[0.06]"></span>
+          <span class="h-5 rounded-[2px] bg-black/[0.06]"></span>
+          <span class="h-5 rounded-[2px] bg-black/[0.06]"></span>
+        </div>
+      </div>
+
+      <!-- Collaborator cursor -->
+      <span class="design-cursor absolute left-[70%] top-[75%] flex items-start">
+        <svg viewBox="0 0 12 12" class="h-2.5 w-2.5 text-brand-blue" fill="currentColor">
+          <path d="M1 1l9 4-4 1.2L4.6 10.5z" stroke="white" stroke-width="0.8" />
+        </svg>
+        <span class="-ml-0.5 mt-2 rounded-[2px] bg-brand-blue px-1 py-px text-[5.5px] font-semibold text-white">Designer</span>
+      </span>
+    </div>
+  </div>
 </div>
+
+<style>
+  .design-select {
+    opacity: 0;
+  }
+
+  :global([data-active="true"]) .design-cursor {
+    animation: design-cursor 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  :global([data-active="true"]) .design-select {
+    animation: design-select 5s ease infinite;
+  }
+  :global([data-active="true"]) .design-layer {
+    animation: design-layer 5s ease infinite;
+  }
+  :global([data-active="true"]) .design-btn {
+    animation: design-btn 5s ease infinite;
+  }
+
+  /* Cursor travels from the cards up to the hero button, clicks, lingers */
+  @keyframes design-cursor {
+    0% { left: 72%; top: 78%; }
+    35% { left: 34%; top: 48%; }
+    40% { transform: scale(0.85); }
+    45%, 80% { left: 34%; top: 48%; transform: none; }
+    100% { left: 72%; top: 78%; }
+  }
+  @keyframes design-select {
+    0%, 38% { opacity: 0; }
+    42%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes design-layer {
+    0%, 38% { background: transparent; color: rgba(255, 255, 255, 0.55); }
+    42%, 88% { background: var(--color-brand-blue); color: #fff; }
+    100% { background: transparent; }
+  }
+  /* After selecting, the button colour is tweaked (purple → near-black) */
+  @keyframes design-btn {
+    0%, 55% { background: var(--color-brand-purple); }
+    62%, 90% { background: var(--color-brand-foreground); }
+    100% { background: var(--color-brand-purple); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .design-cursor, .design-select, .design-layer, .design-btn {
+      animation: none !important;
+    }
+    .design-select { opacity: 1; }
+  }
+</style>

@@ -17,6 +17,8 @@ npm run check     # astro check — type/diagnostics only, no build
 
 There is no lint script and no automated test runner — `astro check` is the only verification command. `playwright` is a devDependency used solely by `capture-ascend.mjs`, a one-off screenshot script (not a test suite). Prettier (`prettier-plugin-astro`) formats `.astro`/`.ts` files per `.prettierrc`; there's no `format` script, so run `npx prettier --write .` directly if needed.
 
+Run the dev server with `astro dev --background` so it doesn't block the session; manage it with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
 The PHP contact endpoint (`public/api/contact.php`) does not run under `npm run dev`. To exercise it locally, run `php -S localhost:8787 -t public` and set `PUBLIC_CONTACT_ENDPOINT` in `.env` (see `.env.example`); otherwise the form posts to the production-relative path from `src/config/site.ts`.
 
 ## Architecture
@@ -43,7 +45,7 @@ Follow this same event-driven, guarded-lookup pattern for any new showcase panel
 - `src/scripts/lenis.ts` — one global `Lenis` instance per page load, driven by `gsap.ticker` and synced to `ScrollTrigger.update`. `initLenis()` is idempotent (guards on a module-level `initialized` flag) and is a no-op under `prefers-reduced-motion`. Called once from `BaseLayout.astro`'s inline script — don't call it again from individual pages/components.
 - `src/scripts/scroll-reveal.ts` — declarative scroll reveals via `data-reveal` attributes instead of per-component GSAP code: `data-reveal="text"` (SplitText line-mask reveal), `"up"` (fade+slide), `"stagger"` (direct children or `data-reveal-target` selector), `"image"` (scale+fade). `initScrollReveals()` runs once from `BaseLayout.astro` and is skipped entirely under reduced motion. Prefer adding the right `data-reveal` attribute over writing a new one-off `gsap.from(...)` scroll animation.
 - `src/scripts/hero-scene.ts` / `apple-computer-scene.ts` / `hero-grid-ripple.ts` — Three.js/canvas scenes for hero visuals, kept separate from GSAP sequencing and UI components per the "separate 3D rendering, animation logic, and UI" convention already used across the showcase components.
-- GSAP skills are installed under `.agents/skills/` (`gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, `gsap-frameworks`) — consult them for non-trivial GSAP/ScrollTrigger work.
+- Skills are installed under `.agents/skills/` (`gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, `gsap-frameworks`, `frontend-design`) — consult the GSAP ones for non-trivial GSAP/ScrollTrigger work, `frontend-design` for general UI/visual work.
 
 ### Layout, SEO, and site config
 
@@ -54,6 +56,10 @@ Follow this same event-driven, guarded-lookup pattern for any new showcase panel
 ### Contact form
 
 `src/components/contact/ContactForm.astro` posts to `siteConfig.contact.endpoint` (`public/api/contact.php` in production). Anti-spam measures baked into the form: an `is:inline` script that flips `data-js="true"` (to distinguish JS-enabled submissions), a honeypot field (`contact_hp`), and a hidden `started_at` timestamp — the PHP endpoint presumably checks these, so keep them intact when touching the form.
+
+### Stray duplicate files
+
+`src/pages/services/website_.astro` and `src/components/home/WhyChooseAttribute-.astro` are committed but unreferenced duplicates/earlier drafts of `website.astro` and `WhyChooseAttribute.astro` respectively — nothing imports or routes to them. Don't confuse them with the live file when editing the website service page or the homepage "why choose us" section.
 
 ### Assets
 
